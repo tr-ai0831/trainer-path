@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>診断｜トレーナーキャリア道場</title>
+<meta name="description" content="トレーナーキャリア道場の無料診断。就職先に迷う学生向けの「就職先診断」と、働いている人向けの「本質発見診断」があります。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#211C17; --surface:#2A241D; --gold:#C6A651; --gold-soft:#E4D7AE; --ivory:#EAE0CB; --muted:#A79C87; --line:#3D362C; }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ivory); font-family:'Noto Sans JP', sans-serif; display:flex; justify-content:center; padding:48px 16px 80px; }
+  .app{ width:100%; max-width:480px; text-align:center; }
+  .hanko{ width:26px; height:26px; background:#A8503E; color:#F4EFE4; display:flex; align-items:center; justify-content:center; font-family:'Shippori Mincho', serif; font-weight:600; font-size:14px; margin:0 auto 14px; border-radius:3px; transform:rotate(-3deg); }
+  .kicker{ font-size:13px; letter-spacing:.26em; color:var(--gold); }
+  h1{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:26px; line-height:1.6; margin:16px 0 8px; }
+  .lead{ font-size:13.5px; color:var(--muted); line-height:2; margin:0 0 30px; }
+  a.choice{ display:block; text-align:left; text-decoration:none; color:inherit; background:var(--surface); border:1px solid var(--line); padding:24px 22px; margin-bottom:14px; transition:border-color .2s; }
+  a.choice:hover, a.choice:focus-visible{ border-color:var(--gold); outline:none; }
+  .who{ font-size:11px; letter-spacing:.16em; color:var(--gold); }
+  .name{ font-family:'Shippori Mincho', serif; font-size:21px; font-weight:600; margin:6px 0 8px; }
+  .desc{ font-size:13px; color:var(--muted); line-height:1.9; margin:0; }
+  .go{ display:block; margin-top:12px; font-size:12.5px; color:var(--gold-soft); }
+  .back{ display:inline-block; margin-top:22px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="hanko">道</div>
+  <span class="kicker">トレーナーキャリア道場</span>
+  <h1>あなたに合う診断を<br>選んでください</h1>
+  <p class="lead">どちらも無料です。回答は保存されません。</p>
+
+  <a class="choice" href="first-job.html">
+    <span class="who">就職先に迷っている学生の方</span>
+    <div class="name">就職先診断</div>
+    <p class="desc">スポーツかフィットネスか、トレーナーかインストラクターか。あなたに合う道と、面接先の選び方が分かります。約4分。</p>
+    <span class="go">診断をはじめる →</span>
+  </a>
+
+  <a class="choice" href="trainer-career.html">
+    <span class="who">トレーナーとして働いている方</span>
+    <div class="name">本質発見診断</div>
+    <p class="desc">31の問いと現在地の棚卸しから、キャリアの本当のボトルネックを見つけます。約5分。</p>
+    <span class="go">診断をはじめる →</span>
+  </a>
+
+  <a class="back" href="https://trainer-dojo.com/">トレーナーキャリア道場へ戻る</a>
+</main>
+</body>
+</html>

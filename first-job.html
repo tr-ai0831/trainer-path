@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>就職先診断｜トレーナーキャリア道場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#211C17; --surface:#2A241D; --surface-alt:#2E2820;
+    --gold:#C6A651; --gold-soft:#E4D7AE; --ivory:#EAE0CB; --muted:#A79C87;
+    --line:#3D362C; --brick:#A85B4E; --sage:#7A8468;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ivory); font-family:'Noto Sans JP', sans-serif; display:flex; justify-content:center; padding:40px 16px 90px; }
+  .app{ width:100%; max-width:480px; }
+  .brand{ text-align:center; margin-bottom:24px; }
+  .brand .kicker{ font-size:10.5px; letter-spacing:.28em; color:var(--gold); font-weight:500; }
+  .brand h1{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:23px; margin:10px 0 0; }
+  .phase-label{ text-align:center; font-size:10px; color:var(--muted); margin-bottom:14px; letter-spacing:.18em; }
+  .progress-track{ height:1px; background:var(--line); margin:0 0 28px; }
+  .progress-fill{ height:1px; background:var(--gold); transition:width .3s ease; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:2px; padding:30px 22px 26px; margin-bottom:16px; }
+  .qnum{ text-align:center; font-family:'Shippori Mincho', serif; font-size:30px; color:var(--line); font-weight:600; margin-bottom:6px; }
+  .question{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:18px; text-align:center; margin:0 0 10px; line-height:1.7; }
+  .qnote{ text-align:center; font-size:12px; color:var(--muted); line-height:1.8; margin:0 0 20px; }
+  .answer{ display:block; width:100%; background:none; border:0; border-top:1px solid var(--line); padding:15px 4px; cursor:pointer; text-align:left; color:var(--muted); font-size:14px; line-height:1.6; font-family:inherit; transition:padding-left .2s, color .2s; }
+  .answer:last-of-type{ border-bottom:1px solid var(--line); }
+  .answer::before{ content:'―'; color:var(--line); margin-right:10px; }
+  .answer:hover, .answer:focus-visible{ padding-left:14px; color:var(--ivory); outline:none; }
+  .answer.on{ color:var(--gold-soft); }
+  .answer.on::before{ content:'◆'; color:var(--gold); }
+  .btn{ display:block; width:100%; padding:16px; border-radius:2px; border:1px solid var(--gold); background:var(--gold); color:var(--bg); font-weight:600; font-size:14px; letter-spacing:.14em; cursor:pointer; font-family:inherit; margin-top:22px; text-align:center; text-decoration:none; }
+  .btn:disabled{ opacity:.35; cursor:default; }
+  .btn.ghost{ background:transparent; color:var(--muted); border-color:var(--line); font-size:12.5px; }
+  .back{ background:none; border:0; color:var(--muted); font-size:12px; cursor:pointer; margin-top:16px; font-family:inherit; }
+  .note{ margin-top:24px; font-size:10.5px; color:#5A5347; text-align:center; line-height:1.9; }
+  a{ color:var(--gold-soft); }
+
+  .hero-frame{ position:relative; border:1px solid var(--line); padding:44px 24px 34px; text-align:center; }
+  .hero-frame::before{ content:''; position:absolute; inset:7px; border:1px solid rgba(198,166,81,.32); pointer-events:none; }
+  .hanko{ width:26px; height:26px; background:#A8503E; color:#F4EFE4; display:flex; align-items:center; justify-content:center; font-family:'Shippori Mincho', serif; font-weight:700; font-size:14px; margin:0 auto 14px; border-radius:3px; transform:rotate(-3deg); }
+  .hkicker{ font-size:13px; letter-spacing:.26em; color:var(--gold); }
+  .hero-frame h1{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:29px; line-height:1.55; margin:18px 0 0; }
+  .hero-frame h1 .accent{ color:var(--gold); }
+  .hsub{ font-size:13.5px; line-height:2; color:var(--muted); margin:20px auto 0; max-width:360px; }
+  .learn{ position:relative; text-align:left; border:1px solid var(--line); padding:16px 18px; margin:26px 0 4px; font-size:13px; line-height:1.9; }
+  .learn b{ display:block; color:var(--gold); font-size:11px; letter-spacing:.16em; margin-bottom:6px; font-weight:500; }
+
+  .r-kicker{ font-size:10.5px; letter-spacing:.2em; color:var(--gold); margin-bottom:8px; }
+  .r-title{ font-family:'Shippori Mincho', serif; font-size:21px; font-weight:600; margin:0 0 12px; line-height:1.6; }
+  .r-text{ font-size:13.5px; line-height:2; margin:0; }
+  .r-text + .r-text{ margin-top:10px; }
+  .muted{ color:var(--muted); }
+  .route{ display:flex; flex-direction:column; align-items:center; gap:6px; margin:16px 0 8px; }
+  .route-row{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .pill{ border:1px solid var(--line); color:#5A5347; padding:7px 14px; font-size:12.5px; border-radius:99px; }
+  .pill.on{ border-color:var(--gold); color:var(--bg); background:var(--gold); font-weight:600; }
+  .arrow{ color:var(--gold); font-size:12px; line-height:1; }
+  .sub{ border-top:1px solid var(--line); padding-top:14px; margin-top:14px; }
+  .sub h3{ font-family:'Shippori Mincho', serif; font-size:16px; margin:0 0 4px; color:var(--gold-soft); }
+  .meter{ position:relative; height:8px; background:linear-gradient(90deg, var(--sage), var(--line) 50%, var(--gold)); margin:18px 0 6px; }
+  .meter .dot{ position:absolute; top:50%; width:16px; height:16px; border-radius:50%; background:var(--ivory); border:3px solid var(--bg); transform:translate(-50%,-50%); }
+  .axis{ display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
+  .cond{ border-top:1px solid var(--line); padding:12px 0 0; margin-top:12px; font-size:13px; line-height:1.8; }
+  .cond .top{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .cond .name{ color:var(--gold-soft); font-weight:500; }
+  .tag{ font-size:10.5px; border:1px solid var(--line); padding:1px 8px; border-radius:99px; color:var(--muted); white-space:nowrap; }
+  .tag.stat{ border-color:var(--gold); color:var(--gold); }
+  ol.steps, ul.qs{ margin:8px 0 0; padding-left:20px; font-size:13.5px; line-height:1.9; }
+  ol.steps li + li, ul.qs li + li{ margin-top:6px; }
+  table.cmp{ width:100%; border-collapse:collapse; font-size:12px; margin-top:12px; }
+  table.cmp th, table.cmp td{ border:1px solid var(--line); padding:7px 6px; text-align:left; vertical-align:top; }
+  table.cmp th{ color:var(--gold); font-weight:500; width:30%; }
+  .cta{ border-color:var(--gold); }
+</style>
+</head>
+<body>
+<main class="app" id="app"></main>
+
+<script>
+// 説明会の申し込みURL（空のままだと、結果画面の説明会カードは表示されません）
+const SETSUMEIKAI_URL = '';
+const CAREER_DIAG_URL = 'trainer-career.html';
+
+const SRC_WAGE = 'https://www.mhlw.go.jp/toukei/list/chinginkouzou.html';
+const SRC_TURNOVER = 'https://www.mhlw.go.jp/stf/houdou/0000177553_00011.html';
+
+// ===== 点数の判定 =====
+const g = (s, k) => s.sc[k] || 0;
+const isBack = s => g(s,'back') > g(s,'field');
+const isSport = s => g(s,'sport') > g(s,'fit');
+const isInst = s => g(s,'inst') > g(s,'trainer');
+const inTrainer = s => !isBack(s) && !isInst(s);
+const inInst = s => !isBack(s) && isInst(s);
+const T_ORDER = ['phys','med','nut','mental'];
+function trainerMain(s){
+  const top = T_ORDER.reduce((a, b) => g(s,b) > g(s,a) ? b : a);
+  // 国家資格がないと、メディカル・栄養を本業にするのは難しいので、主軸はフィジカルにする
+  const main = (top === 'med' && s.flags.national) ? 'med' : (top === 'nut' && s.flags.dietitian) ? 'nut' : 'phys';
+  return { main, strength: (main === 'phys' && top !== 'phys') ? top : null };
+}
+const I_ORDER = ['calm','music','fight','water','kidsenior'];
+const instMain = s => I_ORDER.reduce((a, b) => g(s,b) > g(s,a) ? b : a);
+
+// ===== 条件面 =====
+// lean: big=大手寄り / small=中小寄り / null=会社次第（点数にしない）
+const CONDS = [
+  { k:'pay', t:'給料', ev:'stat', evText:`平均の給料は、大手のほうが高い傾向です（<a href="${SRC_WAGE}" target="_blank" rel="noopener">厚生労働省 賃金構造基本統計調査</a>）。`,
+    q:'給料の決まり方は、どっちがいい？',
+    opts:[ { t:'毎月同じ額で、安心したい', lean:'big' }, { t:'がんばった分だけ、上がってほしい', lean:null, note:'固定給と歩合（成果に応じた上乗せ）の割合は、会社ごとに違います。' } ],
+    qs:['給料は固定給と歩合、どちらが中心ですか？','入社3年目の先輩は、どのくらいの収入ですか？'] },
+  { k:'holiday', t:'休み', ev:'none', evText:'',
+    q:'休みで、いちばん大事なのは？',
+    opts:[ { t:'年間休日が多いこと', lean:null }, { t:'土日に休めること', lean:null, note:'ジムやスタジオは土日も営業しています。土日に休めるかは、会社ごとに確認しましょう。' }, { t:'平日休みでもOK', lean:null } ],
+    qs:['年間休日は何日ですか？','土日に休める日はありますか？シフトはどう決まりますか？'] },
+  { k:'relation', t:'人間関係', ev:'general', evText:'',
+    q:'上司との距離は、どっちがいい？',
+    opts:[ { t:'代表や上司に、何でも相談したい', lean:'small' }, { t:'ほどよい距離がいい', lean:'big' } ],
+    qs:['上司と1対1で話す時間（面談）は、どのくらいありますか？','見学のとき、スタッフ同士の雰囲気を見せてもらえますか？'] },
+  { k:'growth', t:'成長環境', ev:'general', evText:'研修の量や中身は、同じ規模の会社でも大きく違います。',
+    q:'どうやって育ちたい？',
+    opts:[ { t:'決まった研修で、順番に学びたい', lean:'big' }, { t:'早く現場に立って、覚えたい', lean:'small' }, { t:'研修も手厚く、現場にも早く出たい', lean:null } ],
+    qs:['新卒研修は何ヶ月で、どんな内容ですか？','1人でお客さんを担当するのは、入社何ヶ月目くらいですか？'] },
+  { k:'area', t:'地域', ev:'general', evText:'店舗が多い会社ほど、異動や転勤の可能性があります。',
+    q:'働く場所は、どうしたい？',
+    opts:[ { t:'地元や、決まったエリアで働きたい', lean:'small' }, { t:'全国どこでもOK', lean:'big' }, { t:'都市部で働きたい', lean:null } ],
+    qs:['勤務地はどこですか？転勤や異動はありますか？','勤務地の希望は出せますか？'] },
+  { k:'stable', t:'安定', ev:'stat', evText:`会社の規模が大きいほど、3年以内に辞める人の割合が低い傾向です（<a href="${SRC_TURNOVER}" target="_blank" rel="noopener">厚生労働省 新規学卒者の離職状況</a>）。`,
+    q:'あなたにとって「安定」とは？',
+    opts:[ { t:'会社がつぶれにくいこと', lean:'big' }, { t:'長く働いている先輩が多いこと', lean:'big' }, { t:'どこでも通用する力がつくこと', lean:null } ],
+    qs:['社員は、平均で何年くらい働いていますか？','社会保険や退職金など、福利厚生はどこまでありますか？'] },
+  { k:'work', t:'仕事内容の割合', ev:'none', evText:'会社の規模で決まるというデータは見つかっていません。面接で確かめましょう。',
+    q:'1日の仕事の中身は、どっちがいい？',
+    opts:[ { t:'できるだけ、指導をしていたい', lean:null }, { t:'受付や運営など、いろいろやりたい', lean:null, note:'いろいろな仕事を経験したいなら、総合フィットネスが候補になります。' } ],
+    qs:['1日のうち、指導している時間はどのくらいですか？','受付・清掃・事務は、誰が担当していますか？'] },
+  { k:'future', t:'将来の選択肢', ev:'general', evText:'',
+    q:'5年後、どうなっていたい？',
+    opts:[ { t:'店長や本社など、組織の中で上を目指す', lean:'big' }, { t:'独立・フリーランスになる', lean:'small' }, { t:'専門家として、現場一筋', lean:null } ],
+    qs:['この会社から独立した先輩や、店長になった先輩はいますか？','接客や経営のことも学べますか？'] },
+  { k:'style', t:'働き方', ev:'company', evText:'',
+    q:'雇用の形は、どう考えている？',
+    opts:[ { t:'正社員で、安定して働きたい', lean:null }, { t:'業務委託（個人事業主として契約）も考えたい', lean:null, note:'正社員か業務委託かを選べるかは、会社によって違います。' } ],
+    qs:['正社員と業務委託、雇用の形は選べますか？','業務委託でも、研修は受けられますか？'] },
+  { k:'sales', t:'営業・ノルマ', ev:'company', evText:'',
+    q:'契約を提案する役割について、どう思う？',
+    opts:[ { t:'相手のためになるなら、やりたい', lean:null }, { t:'ノルマはない方がいい', lean:null } ],
+    qs:['売上の目標やノルマはありますか？','お客さんへの契約の提案は、誰がしていますか？'] }
+];
+const EV_LABEL = { stat:'統計あり', general:'一般論', company:'会社次第', none:'データなし' };
+
+// ===== 質問 =====
+// a: 加点 / f: フラグ / v: 値として保存（s[id] に入る）
+const always = () => true;
+const STEPS = [
+  { id:'school', ch:'序章 — あなたについて', show:always,
+    text:'いま通っている（卒業した）学校は？',
+    opts:[
+      { t:'2年制の専門学校（スポーツ・トレーナー系）', v:'two' },
+      { t:'3年制以上の専門学校（鍼灸・柔整・あマ指・理学療法などの国家資格課程）', v:'nat', f:'national' },
+      { t:'4年制大学（体育・スポーツ・健康系）', v:'univSport' },
+      { t:'4年制大学（それ以外）', v:'other' },
+      { t:'その他', v:'other' }
+    ]},
+  { id:'q1', ch:'第一章 — スポーツ or フィットネス', show:always,
+    text:'あなたが支えたいのは、どんな人？',
+    opts:[
+      { t:'試合で勝ちたい選手やチーム', a:{sport:2} },
+      { t:'健康になりたい人、体を変えたい人', a:{fit:2} },
+      { t:'どちらも同じくらい', a:{sport:1, fit:1} }
+    ]},
+  { id:'q2', ch:'第一章 — スポーツ or フィットネス', show:always,
+    text:'いちばんうれしい瞬間は？',
+    opts:[
+      { t:'担当した選手が、試合で結果を出したとき', a:{sport:2} },
+      { t:'お客さんの体や毎日の生活が、目に見えて変わったとき', a:{fit:2} }
+    ]},
+  { id:'q3', ch:'第一章 — スポーツ or フィットネス', show:always,
+    text:'働き方のイメージに近いのは？',
+    opts:[
+      { t:'試合や遠征に合わせて動く。土日や遠征があっても平気', a:{sport:2} },
+      { t:'決まった施設で、お客さんを迎えて働く', a:{fit:2} }
+    ]},
+  { id:'q4', ch:'第二章 — 現場 or 裏方', show:always,
+    text:'人を支えるなら、どっちのやり方がいい？',
+    opts:[
+      { t:'自分の体を動かして、目の前の人に直接教えたい', a:{field:2} },
+      { t:'企画や仕組みづくりで、たくさんの人を支えたい', a:{back:2} }
+    ]},
+  { id:'q5', ch:'第二章 — 現場 or 裏方', show:always,
+    text:'1日の過ごし方として、楽しそうなのは？',
+    opts:[
+      { t:'お客さんや選手と、向き合う時間が長い', a:{field:2} },
+      { t:'パソコン・電話・打ち合わせが中心', a:{back:2} },
+      { t:'どちらもやってみたい', a:{field:1, back:1} }
+    ]},
+  { id:'ura', type:'info', ch:'第二章 — 現場 or 裏方', show:isBack,
+    title:'あなたは「裏方」の道にも向いています',
+    body:'現場で指導するだけが、スポーツ・フィットネスの仕事ではありません。たとえば、こんな仕事があります。',
+    list:['施設運営・店長候補（ジムの運営や、スタッフのまとめ役）','営業・広報（会社やサービスを広める）','スポーツ用品・器具のメーカー','スポーツイベントの企画・運営','チームスタッフ（マネージャー、データ分析など）'],
+    after:'このあとは、働くうえでの条件について聞いていきます。' },
+  { id:'q6', ch:'第三章 — トレーナー or インストラクター', show:s => !isBack(s),
+    text:'ワクワクするのはどっち？',
+    note:'トレーナー＝主に1対1で指導する人。インストラクター＝主に集団レッスンを教える人。',
+    opts:[
+      { t:'1人の人と、じっくり向き合う', a:{trainer:2} },
+      { t:'大勢を、一気に盛り上げる', a:{inst:2} }
+    ]},
+  { id:'q7', ch:'第三章 — トレーナー or インストラクター', show:s => !isBack(s),
+    text:'大勢の前で、マイクや音楽を使って動くのは？',
+    opts:[
+      { t:'ワクワクする', a:{inst:2} },
+      { t:'慣れればできそう', a:{inst:1} },
+      { t:'できれば避けたい', a:{trainer:2} }
+    ]},
+  { id:'q8', ch:'第四章 — トレーナーの専門分野', show:inTrainer,
+    text:'相手の悩みで、いちばん力になりたいのは？',
+    opts:[
+      { t:'体力がない、思うように動けない', a:{phys:2} },
+      { t:'ケガや体の痛み', a:{med:2} },
+      { t:'食事や体重のこと', a:{nut:2} },
+      { t:'緊張しやすい、やる気が続かない', a:{mental:2} }
+    ]},
+  { id:'q9', ch:'第四章 — トレーナーの専門分野', show:inTrainer,
+    text:'学校の授業で、いちばん好きなのは？',
+    opts:[
+      { t:'トレーニング論や実技', a:{phys:2} },
+      { t:'解剖学や生理学（体の仕組み）、ケアやテーピング', a:{med:2} },
+      { t:'栄養学', a:{nut:2} },
+      { t:'心理学やコーチング', a:{mental:2} }
+    ]},
+  { id:'q10', ch:'第四章 — トレーナーの専門分野', show:inTrainer,
+    text:'資格について、いまの状況に近いのは？',
+    note:'国家資格＝国が認める資格。民間資格＝団体が認める資格です。',
+    opts:[
+      { t:'鍼灸師・柔道整復師・あん摩マッサージ指圧師・理学療法士を持っている／取る予定', a:{med:2}, f:'national' },
+      { t:'管理栄養士を持っている／取る予定', a:{nut:2}, f:'dietitian' },
+      { t:'民間資格（NSCA・NESTAなど）を取りたい', a:{phys:1} },
+      { t:'まだ考えていない' }
+    ]},
+  { id:'q11', ch:'第四章 — トレーナーの専門分野', show:s => inTrainer(s) && !isSport(s) && trainerMain(s).main === 'phys',
+    text:'お客さんの、どんな変化を見たい？',
+    opts:[
+      { t:'体が引き締まる、筋肉がつく（ボディメイク）', v:'bodymake' },
+      { t:'姿勢がよくなる、痛みが出にくくなる（機能改善）', v:'function' }
+    ]},
+  { id:'i8', ch:'第四章 — インストラクターのジャンル', show:inInst,
+    text:'自分が体を動かすなら、どれが好き？',
+    opts:[
+      { t:'呼吸に合わせて、静かにじっくり', a:{calm:2} },
+      { t:'音楽に乗って、思いきり動く', a:{music:2} },
+      { t:'パンチやキックで、スカッとする', a:{fight:2} },
+      { t:'水の中で、泳ぐ・動く', a:{water:2} }
+    ]},
+  { id:'i9', ch:'第四章 — インストラクターのジャンル', show:inInst,
+    text:'教えてみたい相手は？',
+    opts:[
+      { t:'大人（仕事帰りの人、体を変えたい人）', v:'adult' },
+      { t:'子ども', a:{kidsenior:3}, v:'子ども' },
+      { t:'シニア（60代以上）', a:{kidsenior:3}, v:'シニア' }
+    ]},
+  { id:'values', type:'multi', ch:'第五章 — 働く条件', show:always },
+  ...CONDS.map(c => ({ id:'c_' + c.k, ch:'第五章 — 働く条件：' + c.t, show:s => s.picked.includes(c.k), text:c.q, opts:c.opts }))
+];
+
+// ===== 回答から状態を計算（戻って答えを変えても、通らなくなった質問の点は数えない） =====
+let ans = {}, cur = -1, hist = [];
+function compute(){
+  const s = { sc:{}, flags:{}, picked: ans.values || [] };
+  for(const st of STEPS){
+    if(!st.show(s) || !st.opts || ans[st.id] === undefined) continue;
+    const o = st.opts[ans[st.id]];
+    for(const k in (o.a || {})) s.sc[k] = (s.sc[k] || 0) + o.a[k];
+    if(o.f) s.flags[o.f] = true;
+    if(o.v) s[st.id] = o.v;
+  }
+  return s;
+}
+function nextIndexFrom(from, s){ for(let i = from + 1; i < STEPS.length; i++) if(STEPS[i].show(s)) return i; return -1; }
+function go(){ const n = nextIndexFrom(cur, compute()); hist.push(cur); cur = n; render(); }
+function back(){ cur = hist.pop(); render(); }
+
+const app = document.getElementById('app');
+
+function hero(){
+  ans = {}; cur = -1; hist = [];
+  app.innerHTML = `
+    <div class="hero-frame">
+      <div class="hanko">道</div>
+      <span class="hkicker">トレーナーキャリア道場</span>
+      <h1>どこで働くか、<br>迷ったら。<br><span class="accent">就職先診断</span></h1>
+      <p class="hsub">スポーツか、フィットネスか。トレーナーか、インストラクターか。約17の問いで、あなたに合う道と、面接先の選び方が分かります。</p>
+      <div class="learn"><b>この診断でわかること</b>
+        ・あなたに合う道（スポーツ／フィットネス、現場／裏方、トレーナー／インストラクター）<br>
+        ・向いていそうな専門分野・ジャンルと、資格の考え方<br>
+        ・大事にしたい条件から見た、大手と中小の相性<br>
+        ・面接で聞くべき質問と、面接先の探し方</div>
+      <button class="btn" id="start">診断をはじめる（約4分）</button>
+      <p class="note">回答は保存されません。直感で答えてください。<br>
+        すでに働いている方は <a href="${CAREER_DIAG_URL}">本質発見診断（キャリアアップ向け）</a> へ</p>
+    </div>`;
+  document.getElementById('start').onclick = go;
+}
+
+function frame(st, inner){
+  // 進み具合＝通ってきた数 ÷（通ってきた数＋この先の数）。この先の数は今の答えから見積もる
+  let left = 0; for(let i = cur, s = compute(); i !== -1; i = nextIndexFrom(i, s)) left++;
+  const done = hist.length;
+  app.innerHTML = `
+    <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職先診断</h1></div>
+    <div class="phase-label">${st.ch}</div>
+    <div class="progress-track"><div class="progress-fill" style="width:${done / (done + left) * 100}%"></div></div>
+    <div class="card">${inner}${hist.length > 1 ? '<button class="back" id="back">← ひとつ戻る</button>' : ''}</div>`;
+  const b = document.getElementById('back'); if(b) b.onclick = back;
+  window.scrollTo(0, 0);
+}
+
+function render(){
+  if(cur === -1) return renderResult();
+  const st = STEPS[cur];
+  if(st.type === 'info') return renderInfo(st);
+  if(st.type === 'multi') return renderValues(st);
+  frame(st, `
+    <div class="qnum">${String(hist.length).padStart(2, '0')}</div>
+    <p class="question">${st.text}</p>
+    ${st.note ? `<p class="qnote">${st.note}</p>` : '<div style="height:12px"></div>'}
+    ${st.opts.map((o, i) => `<button class="answer${ans[st.id] === i ? ' on' : ''}" data-i="${i}">${o.t}</button>`).join('')}`);
+  app.querySelectorAll('.answer').forEach(b => b.onclick = () => { ans[st.id] = +b.dataset.i; go(); });
+}
+
+function renderInfo(st){
+  frame(st, `
+    <p class="question">${st.title}</p>
+    <p class="r-text">${st.body}</p>
+    <ul class="qs">${st.list.map(x => `<li>${x}</li>`).join('')}</ul>
+    <p class="r-text muted" style="margin-top:14px">${st.after}</p>
+    <button class="btn" id="cont">次へ</button>`);
+  document.getElementById('cont').onclick = go;
+}
+
+function renderValues(st){
+  const picked = ans.values || [];
+  frame(st, `
+    <div class="qnum">${String(hist.length).padStart(2, '0')}</div>
+    <p class="question">働くうえで、大事にしたいことを<br>3つまで選んでください。</p>
+    <p class="qnote">正解はありません。「これがないと嫌だ」と思うものを選びましょう。</p>
+    ${CONDS.map(c => `<button class="answer${picked.includes(c.k) ? ' on' : ''}" data-k="${c.k}" aria-pressed="${picked.includes(c.k)}">${c.t}</button>`).join('')}
+    <button class="btn" id="done" ${picked.length ? '' : 'disabled'}>次へ（${picked.length}/3）</button>`);
+  app.querySelectorAll('.answer').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    ans.values = picked.includes(k) ? picked.filter(x => x !== k) : picked.length < 3 ? [...picked, k] : picked;
+    renderValues(st);
+  });
+  document.getElementById('done').onclick = go;
+}
+
+// ===== 結果の文章 =====
+const TRAINER_TEXT = {
+  phys_sport:{ name:'フィジカル（競技のための体づくり）', desc:'選手の筋力・スピード・持久力を高め、ケガをしにくい体をつくる仕事です。S&C（ストレングス＆コンディショニング）とも呼ばれます。', place:'社会人・学生チーム、アスリート向けのジム', lic:'NSCA-CSCS、JSPO-AT（アスレティックトレーナー）など' },
+  bodymake:{ name:'フィジカル（ボディメイク）', desc:'ダイエットや筋肉づくりを支える仕事です。体の変化が目に見えるので、成果が分かりやすい分野です。', place:'パーソナルジム、総合フィットネス', lic:'NSCA-CPT、NESTA-PFTなど' },
+  function:{ name:'フィジカル（機能改善）', desc:'姿勢の崩れや体の痛み、動きにくさを改善する仕事です。体の仕組み（解剖学）の知識が欠かせません。', place:'機能改善が得意なパーソナルジム、総合フィットネス', lic:'NSCA-CPT、NESTA-PFTなど＋解剖学の学び' },
+  med:{ name:'メディカル', desc:'ケガや痛みのケア、ケガからの復帰を支える仕事です。国家資格を持つ人だからこそ任される分野です。', place:'治療院・整骨院、機能改善が得意なジム、チームのケア担当', lic:'鍼灸師、柔道整復師、あん摩マッサージ指圧師、理学療法士' },
+  nut:{ name:'栄養', desc:'食事の面から、体づくりやコンディションを支える仕事です。', place:'ジムの食事指導、チームの栄養サポート、食品会社など', lic:'管理栄養士、公認スポーツ栄養士' }
+};
+const STRENGTH_TEXT = {
+  med:'ケガや痛みの知識は、あなたの強みになります。解剖学を深めておくと、お客さんの不安に答えられるトレーナーになれます。',
+  nut:'食事のアドバイスは、トレーナーの大きな武器になります。栄養の勉強を続けると、指導の幅が広がります。',
+  mental:'相手のやる気を支える力は、指導を続けてもらうことに直結します。心理学やコーチングを学ぶと、さらに武器になります。'
+};
+const STRENGTH_NAME = { med:'メディカルの知識', nut:'栄養の知識', mental:'メンタルサポート' };
+const INST_TEXT = {
+  calm:{ name:'ヨガ・ピラティス', desc:'呼吸と姿勢を整えるレッスンです。ヨガは流派ごとに団体の資格があります。ピラティスには、マットで行うものと専用マシンを使うものがあります。', place:'ヨガ・ピラティスの専門スタジオ、総合フィットネスのスタジオ' },
+  music:{ name:'エアロビクス・ダンス・バイク', desc:'音楽に合わせて、大勢のレッスンを盛り上げる仕事です。体力と表現力が武器になります。', place:'総合フィットネスのスタジオ、ダンスやバイクの専門スタジオ' },
+  fight:{ name:'格闘系エクササイズ', desc:'ボクササイズやキックボクシングの動きで、楽しく体を動かすレッスンです。', place:'総合フィットネスのスタジオ、格闘系の専門スタジオ' },
+  water:{ name:'スイミング・アクア', desc:'泳ぎ方の指導や、水中での運動（アクア）を教える仕事です。お客さんの安全を守ることも、大切な役割です。', place:'総合フィットネスのプール、スイミングスクール' },
+  kidsenior:{ name:'子ども・シニアの運動指導', desc:'TARGETが楽しく、安全に体を動かせるように教える仕事です。相手に合わせた声かけや、安全への気配りが求められます。', place:'キッズの運動・水泳スクール、自治体の健康教室、総合フィットネス' }
+};
+const SCHOOL_TEXT = {
+  two:'NSCA-CPTやNESTA-PFTなどの民間資格が入口です。入社してから取る人も多いので、受験費用の補助や勉強会があるか、面接で聞きましょう。',
+  nat:'国家資格は、体の専門家である証明です。治療院・整骨院や、機能改善が得意なジムで強みになります。資格手当や、資格を活かせる仕事があるかを確認しましょう。',
+  univSport:'大学によっては、健康運動指導士などの受験資格が得られます。自分の大学で取れる資格を、キャリアセンターや先生に確認しましょう。民間資格と組み合わせるのもおすすめです。',
+  other:'トレーナー系の学校でなくても、民間資格から目指せます。入社後の研修や、資格取得の支援が手厚い会社を選ぶと安心です。'
+};
+
+function pills(opts, on){ return `<div class="route-row">${opts.map(o => `<span class="pill${o === on ? ' on' : ''}">${o}</span>`).join('')}</div>`; }
+
+function renderResult(){
+  const s = compute();
+  const sport = isSport(s), backSide = isBack(s), inst = isInst(s);
+  const close = [];
+  if(Math.abs(g(s,'sport') - g(s,'fit')) <= 1) close.push(sport ? 'フィットネス' : 'スポーツ');
+  if(Math.abs(g(s,'field') - g(s,'back')) <= 1) close.push(backSide ? '現場' : '裏方');
+  if(!backSide && Math.abs(g(s,'trainer') - g(s,'inst')) <= 1) close.push(inst ? 'トレーナー' : 'インストラクター');
+
+  // 分野・ジャンル
+  let leaf = '', detail = '';
+  if(backSide){
+    leaf = '裏方';
+    detail = `<h2 class="r-title">裏方の仕事</h2><ul class="qs">${STEPS.find(x => x.id === 'ura').list.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  } else if(!inst){
+    const tm = trainerMain(s);
+    const key = tm.main === 'phys' ? (sport ? 'phys_sport' : s.q11) : tm.main;
+    const t = TRAINER_TEXT[key];
+    leaf = t.name + (tm.strength ? ' ＋ ' + STRENGTH_NAME[tm.strength] : '');
+    detail = `<h2 class="r-title">${t.name}</h2><p class="r-text">${t.desc}</p>
+      <p class="r-text"><span class="muted">主な職場：</span>${t.place}<br><span class="muted">資格の例：</span>${t.lic}</p>
+      ${tm.strength ? `<div class="sub"><h3>強みとして：${STRENGTH_NAME[tm.strength]}</h3><p class="r-text">${STRENGTH_TEXT[tm.strength]}</p></div>` : ''}`;
+  } else {
+    const t = INST_TEXT[instMain(s)];
+    leaf = t.name;
+    detail = `<h2 class="r-title">${t.name}</h2><p class="r-text">${t.desc.replace('TARGET', s.i9 === 'シニア' ? 'シニアの方' : '子どもたち')}</p>
+      <p class="r-text"><span class="muted">主な職場：</span>${t.place}</p>
+      ${sport ? '<p class="r-text muted">スポーツ寄りの人なら、キッズの運動スクールや競技スクールのコーチも候補です。</p>' : ''}`;
+  }
+
+  // 条件面
+  const conds = CONDS.filter(c => s.picked.includes(c.k)).map(c => ({ c, o: c.opts[ans['c_' + c.k]] }));
+  const big = conds.filter(x => x.o.lean === 'big').length, small = conds.filter(x => x.o.lean === 'small').length;
+  const pos = big + small ? small / (big + small) : 0.5;
+  const leanText = !(big + small) ? 'あなたの条件は、大手か中小かでは決まりません。会社ごとに確かめるのがいちばん大事です。'
+    : pos > 0.5 ? '大事にしたい条件は、中小の会社に多い特徴と合っています。' : pos < 0.5 ? '大事にしたい条件は、大手の会社に多い特徴と合っています。' : '大事にしたい条件は、大手と中小の両方の特徴にまたがっています。';
+
+  app.innerHTML = `
+    <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職先診断 — 結果</h1></div>
+
+    <div class="card">
+      <div class="r-kicker">あなたのルート</div>
+      <div class="route" role="img" aria-label="あなたのルート：${sport ? 'スポーツ' : 'フィットネス'}、${backSide ? '裏方' : '現場、' + (inst ? 'インストラクター' : 'トレーナー')}、${leaf}">
+        ${pills(['スポーツ','フィットネス'], sport ? 'スポーツ' : 'フィットネス')}<span class="arrow">▼</span>
+        ${pills(['現場','裏方'], backSide ? '裏方' : '現場')}
+        ${backSide ? '' : `<span class="arrow">▼</span>${pills(['トレーナー','インストラクター'], inst ? 'インストラクター' : 'トレーナー')}<span class="arrow">▼</span>${pills([leaf], leaf)}`}
+      </div>
+      ${close.length ? `<p class="r-text muted" style="margin-top:12px">「${close.join('」「')}」とも点差がわずかでした。そちらの道も、候補に入れて見比べてみましょう。</p>` : ''}
+    </div>
+
+    ${sport ? `<div class="card">
+      <div class="r-kicker">スポーツの現場に関わるには</div>
+      <p class="r-text">新卒でチーム指導に関わるなら、プロよりも、社会人（実業団・クラブチーム）や学生チーム（大学・高校）のほうがチャンスがあります。</p>
+      <p class="r-text">もう1つの道は「弟子入り」です。チームについているトレーナーのアシスタントとして現場に入り、そばで学びます。</p>
+    </div>` : ''}
+
+    <div class="card">
+      <div class="r-kicker">向いていそうな分野</div>
+      ${detail}
+      <div class="sub"><h3>資格の考え方</h3><p class="r-text">${SCHOOL_TEXT[s.school]}</p></div>
+    </div>
+
+    <div class="card">
+      <div class="r-kicker">条件から見た、大手と中小の相性</div>
+      <div class="meter" role="img" aria-label="大手と中小の相性メーター"><span class="dot" style="left:${(5 + pos * 90).toFixed(1)}%"></span></div>
+      <div class="axis"><span>大手寄り</span><span>中小寄り</span></div>
+      <p class="r-text" style="margin-top:14px">${leanText}</p>
+      ${conds.map(({c, o}) => `<div class="cond">
+        <div class="top"><span class="name">${c.t} — ${o.t}</span><span class="tag${c.ev === 'stat' ? ' stat' : ''}">${o.lean === 'big' ? '大手寄り・' : o.lean === 'small' ? '中小寄り・' : ''}${EV_LABEL[c.ev]}</span></div>
+        ${[o.note, c.evText].filter(Boolean).map(t => `<div class="muted">${t}</div>`).join('')}
+      </div>`).join('')}
+    </div>
+
+    <div class="card">
+      <div class="r-kicker">面接・説明会で聞く質問</div>
+      <p class="r-text">あなたが大事にしたい条件が叶うか、この質問で確かめましょう。</p>
+      ${conds.map(({c}) => `<div class="sub"><h3>${c.t}</h3><ul class="qs">${c.qs.map(q => `<li>${q}</li>`).join('')}</ul></div>`).join('')}
+    </div>
+
+    <div class="card">
+      <div class="r-kicker">面接先の探し方・選び方</div>
+      <ol class="steps">
+        <li><b>ルートで候補をしぼる。</b>上の「主な職場」を中心に探します。</li>
+        <li><b>いろいろな場所で探す。</b>学校の求人票・キャリアセンター、求人サイト、会社の採用ページやSNS、先輩の話、合同説明会など。</li>
+        <li><b>3社以上を比べる。</b>大手と中小の両方を入れると、自分の好みがはっきりします。</li>
+        <li><b>見学・体験に行く。</b>実際に働くトレーナーの表情や、お客さんとの会話を見ましょう。</li>
+        <li><b>質問リストで確かめる。</b>大事にしたい条件が叶うか、上の質問で聞きます。</li>
+        <li><b>表にまとめて決める。</b>下の5項目を、会社ごとに書き出してみましょう。</li>
+      </ol>
+      <table class="cmp">
+        <tr><th>研修</th><td>期間・内容・研修中の給料</td></tr>
+        <tr><th>給料</th><td>固定給と歩合の割合</td></tr>
+        <tr><th>休み</th><td>年間休日・土日休み</td></tr>
+        <tr><th>勤務地</th><td>場所・転勤の有無</td></tr>
+        <tr><th>人</th><td>先輩は何年目が多いか・雰囲気</td></tr>
+      </table>
+    </div>
+
+    ${SETSUMEIKAI_URL ? `<div class="card cta">
+      <div class="r-kicker">比べる1社として</div>
+      <h2 class="r-title">ASKのオンライン説明会</h2>
+      <p class="r-text">トレーナーキャリア道場を運営するASKは、品川駅周辺の中小パーソナルジムです。新卒研修は約6ヶ月。ノルマはなく、正社員か業務委託かを選べます。</p>
+      <p class="r-text">ルートがちがっても、比べる1社として話を聞いてみてください。大人数でも、1対1でも参加できます。</p>
+      <a class="btn" href="${SETSUMEIKAI_URL}">説明会に申し込む</a>
+    </div>` : ''}
+
+    <p class="note">この診断は、あなたの「傾向」を見るものです。同じタイプの会社でも、中身は大きく違います。最後は、自分の目で見て決めましょう。</p>
+    <button class="btn ghost" id="again">もう一度診断する</button>`;
+  document.getElementById('again').onclick = hero;
+  window.scrollTo(0, 0);
+}
+
+hero();
+</script>
+</body>
+</html>
