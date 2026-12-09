@@ -88,8 +88,8 @@
   .type-kicker{ font-size:10px; letter-spacing:.28em; color:var(--gold); font-weight:500; margin-bottom:12px; }
   .type-name{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:24px; color:var(--ivory); margin-bottom:4px; }
   .type-sub{ font-size:11px; color:var(--gold); letter-spacing:.1em; font-family:'Noto Sans JP', sans-serif; }
-  .chara{ margin:4px auto 0; width:170px; }
-  .chara svg{ display:block; width:170px; height:auto; }
+  .chara{ margin:8px auto 0; width:190px; }
+  .chara img{ display:block; width:190px; height:190px; border-radius:50%; }
   .chara-name{ font-family:'Shippori Mincho', serif; font-size:13px; color:var(--muted); margin-top:4px; }
   .chara-name b{ color:var(--gold-soft); font-size:17px; margin-left:2px; }
   .chara-line{ font-family:'Shippori Mincho', serif; font-size:13.5px; color:var(--ivory); margin:6px 0 14px; }
@@ -243,6 +243,9 @@
   .share-btns a, .share-btns button{ display:inline-flex; align-items:center; justify-content:center; gap:7px; }
   .share-btns .sb-line{ background:#06C755; border-color:#06C755; color:#fff; font-weight:600; }
   .share-btns .sb-line:hover{ background:#05B04B; border-color:#05B04B; color:#fff; }
+  .share-btns .sb-ig{ background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF); border:0; color:#fff; font-weight:600; }
+  .share-btns .sb-ig:hover{ background:linear-gradient(45deg,#E07420,#C81F6A 50%,#6F2A99); color:#fff; }
+  .result .share-note{ font-size:10.5px; line-height:1.7; color:#6B6355; margin:8px auto 0; max-width:360px; }
   .share-btns .sb-x{ background:#000; border-color:#000; color:#fff; font-weight:600; }
   .share-btns .sb-x:hover{ background:#2A2A2A; border-color:#2A2A2A; color:#fff; }
   .restart{
@@ -1063,6 +1066,33 @@ const ROLE_TYPES = {
   tatsujin: { name:'スペシャリスト', en:'SPECIALIST', axes:'フォロワー × 現場',
     desc:'現場で技を極め、目の前の一人を変えていく人。「この分野ならこの人」と頼られる、スペシャリストの道です。' }
 };
+// 16タイプのキャラ。絵は chara/<key>.png(画像AIで作成、丸く切り抜き済み)
+const CHARA_PICK = {
+  hayate:   { joshu:'lion',    shihan:'wolf',  gunshi:'panther', tatsujin:'tiger' },
+  taiyo:    { joshu:'penguin', shihan:'shiba', gunshi:'tanuki',  tatsujin:'otter' },
+  hidamari: { joshu:'bear',    shihan:'panda', gunshi:'sheep',   tatsujin:'rabbit' },
+  meikyo:   { joshu:'deer',    shihan:'fox',   gunshi:'owl',     tatsujin:'blackcat' }
+};
+const CHARA = {
+  lion:     { name:'レオン', animal:'ライオン', line:'道は、オレが切り開く。' },
+  wolf:     { name:'ガルフ', animal:'オオカミ', line:'ついてこい。全員で勝つぞ。' },
+  panther:  { name:'ノワール', animal:'クロヒョウ', line:'最短ルートは、もう見えてる。' },
+  tiger:    { name:'タイガ', animal:'トラ', line:'一発で、結果を出す。' },
+  penguin:  { name:'ペンタ', animal:'ペンギン', line:'みんなでやれば、なんだってできる！' },
+  shiba:    { name:'コタロウ', animal:'柴犬', line:'ナイス！ その調子、その調子！' },
+  tanuki:   { name:'ポンきち', animal:'タヌキ', line:'ひらめいた！ こんな作戦はどう？' },
+  otter:    { name:'チャピ', animal:'カワウソ', line:'楽しくやるのが、いちばん上達する。' },
+  bear:     { name:'モカ', animal:'クマ', line:'大丈夫。ここは、みんなの居場所だよ。' },
+  panda:    { name:'パオ', animal:'パンダ', line:'あせらなくていい。一歩ずつ行こう。' },
+  sheep:    { name:'メリー', animal:'ヒツジ', line:'みんなが動きやすいように、整えておくね。' },
+  rabbit:   { name:'ミミ', animal:'ウサギ', line:'あなたの小さな変化も、見逃さないよ。' },
+  deer:     { name:'ルクス', animal:'シカ', line:'仕組みで、みんなを幸せにする。' },
+  fox:      { name:'シエル', animal:'キツネ', line:'根拠のある指導で、迷わせない。' },
+  owl:      { name:'ホウ博士', animal:'フクロウ', line:'データは、うそをつかないのじゃ。' },
+  blackcat: { name:'ノクト', animal:'クロネコ', line:'1ミリのちがいに、こだわる。' }
+};
+function charaOf(tp){ const key = CHARA_PICK[tp.style][tp.role]; return Object.assign({ img:'chara/' + key + '.png' }, CHARA[key]); }
+
 // 軸ごとの合計で、AとBのどちらに寄るかを決める。ちょうど半分なら、その軸の最初の問いで決める
 function decideTypes(ans){
   const side = axis => {
@@ -1749,7 +1779,7 @@ const CAREER_URL = 'https://shindan.trainer-dojo.com/trainer-career.html';
 // 結果を1枚の画像(1080×1350、インスタの縦長サイズ)にする
 async function resultImage(){
   const tp = decideTypes(answersStore.typeAns || []);
-  const st = STYLE_TYPES[tp.style], rl = ROLE_TYPES[tp.role], ch = TrainerCharacters.characterOf(tp.style, tp.role);
+  const st = STYLE_TYPES[tp.style], rl = ROLE_TYPES[tp.role], ch = charaOf(tp);
   const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const x = cv.getContext('2d'), M = "'Shippori Mincho', serif", G = '#C6A651';
   try{ await document.fonts.load("700 40px 'Shippori Mincho'"); }catch(e){}
@@ -1760,17 +1790,17 @@ async function resultImage(){
   x.font = `500 30px ${M}`; x.fillText('トレーナーキャリア道場　キャリアアップ診断', W / 2, 130);
   x.fillStyle = '#A79C87'; x.font = `500 34px ${M}`; x.fillText('わたしのタイプは', W / 2, 200);
   const img = new Image();
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(TrainerCharacters.characterSvg(tp.style, tp.role, 400));
+  img.src = ch.img;
   await img.decode();
-  x.drawImage(img, W / 2 - 230, 230, 460, 529);
-  x.fillStyle = '#A79C87'; x.font = `500 34px ${M}`; x.fillText(ch.animal + 'の', W / 2 - 70, 830);
-  x.fillStyle = '#E4D7AE'; x.font = `700 56px ${M}`; x.fillText(ch.name, W / 2 + 70, 832);
-  x.fillStyle = '#EAE0CB'; x.font = `500 36px ${M}`; x.fillText('「' + ch.line + '」', W / 2, 900);
+  x.drawImage(img, W / 2 - 240, 230, 480, 480);
+  x.textAlign = 'right'; x.fillStyle = '#A79C87'; x.font = `500 34px ${M}`; x.fillText(ch.animal + 'の', W / 2 - 4, 800);
+  x.textAlign = 'left'; x.fillStyle = '#E4D7AE'; x.font = `700 56px ${M}`; x.fillText(ch.name, W / 2 + 4, 802);
+  x.textAlign = 'center'; x.fillStyle = '#EAE0CB'; x.font = `500 36px ${M}`; x.fillText('「' + ch.line + '」', W / 2, 870);
   x.fillStyle = G; x.font = `700 64px ${M}`;
   const name = st.name + ' × ' + rl.name;
-  if(x.measureText(name).width > W - 160){ x.fillText(st.name + ' ×', W / 2, 1010); x.fillText(rl.name, W / 2, 1090); }
-  else x.fillText(name, W / 2, 1040);
-  x.fillStyle = '#A79C87'; x.font = `400 28px ${M}`; x.fillText(st.en + ' × ' + rl.en, W / 2, 1150);
+  if(x.measureText(name).width > W - 160){ x.fillText(st.name + ' ×', W / 2, 970); x.fillText(rl.name, W / 2, 1045); }
+  else x.fillText(name, W / 2, 1000);
+  x.fillStyle = '#A79C87'; x.font = `400 28px ${M}`; x.fillText(st.en + ' × ' + rl.en, W / 2, 1110);
   x.fillStyle = G; x.font = `500 30px ${M}`; x.fillText('あなたも診断してみる → shindan.trainer-dojo.com', W / 2, 1250);
   return new Promise(res => cv.toBlob(res, 'image/png'));
 }
@@ -1794,8 +1824,7 @@ function shareText(){
 function buildTypeReveal(){
   const tp = decideTypes(answersStore.typeAns || []);
   const st = STYLE_TYPES[tp.style], rl = ROLE_TYPES[tp.role];
-  // キャラの部品(characters.js)が読み込めなくても、結果は出す
-  const ch = window.TrainerCharacters ? TrainerCharacters.characterOf(tp.style, tp.role) : null;
+  const ch = charaOf(tp);
   const isLeader = tp.role === 'joshu' || tp.role === 'shihan';
   const leadNote = isLeader
     ? `あなたのリーダーシップの形は、<b>${st.lead}</b>です。`
@@ -1803,9 +1832,9 @@ function buildTypeReveal(){
   return `
     <div class="type-reveal">
       <div class="type-kicker">YOUR TYPE</div>
-      ${ch ? `<div class="chara">${TrainerCharacters.characterSvg(tp.style, tp.role, 170)}</div>
+      <div class="chara"><img src="${ch.img}" alt="${ch.animal}の${ch.name}" width="190" height="190"></div>
       <div class="chara-name">${ch.animal}の<b>${ch.name}</b></div>
-      <div class="chara-line">「${ch.line}」</div>` : ''}
+      <div class="chara-line">「${ch.line}」</div>
       <div class="type-name"><span class="nw">${st.name}</span> × <span class="nw">${rl.name}</span></div>
       <div class="type-sub">— ${st.en} × ${rl.en} —</div>
       <div class="type-pair">
@@ -2206,14 +2235,16 @@ function finishResultRender(coreKey, topKey, coreCluster, coreAxis, aiText, aiFa
         <p>あなたのことをよく知っている人物複数人に、このテストを使ってあなたのことを評価してもらうと、客観的なヒントが得られます。ぜひ、信頼できる先輩や同僚、上司にも一度試してもらってみてください。</p>
       </div>
 
-      ${window.TrainerCharacters ? `<div class="share"><div class="share-title">結果を画像でシェア</div><div class="share-btns"><button type="button" id="shareImg" style="flex-basis:100%;max-width:368px">キャラ入りの結果画像を保存・シェア</button></div></div>` : ''}
+      <div class="share"><div class="share-title">あなたのキャラをシェア</div><div class="share-btns">
+        <button type="button" class="sb-ig" data-img><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>Instagramに投稿</button>
+        <button type="button" data-img>画像を保存</button>
+      </div><p class="share-note">Instagramは、スマホで押すと共有画面が開きます。パソコンでは画像が保存されるので、スマホに送って投稿してください。</p></div>
       ${shareHtml('友だちや先輩にも送る', shareText(), CAREER_URL)}
       <button class="restart" id="restart">もう一度診断する</button>
     </div>
   `;
   bindShare(document, shareText(), CAREER_URL);
-  const si = document.getElementById('shareImg');
-  if(si) si.onclick = e => shareImage(e.currentTarget);
+  document.querySelectorAll('[data-img]').forEach(b => b.onclick = e => shareImage(e.currentTarget));
   document.getElementById('selfCheckBtn').addEventListener('click', evaluateSelfCheck);
   document.getElementById('restart').addEventListener('click', ()=>{
     stepIndex = 0;
