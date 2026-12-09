@@ -47,6 +47,7 @@
   .cta3d:active{ transform:translateY(5px); box-shadow:0 1px 0 #7A6128, 0 3px 8px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35); }
   .cta3d .cta-main{ display:block; font-family:'Shippori Mincho', serif; font-size:21px; font-weight:700; letter-spacing:.3em; padding-left:.3em; }
   .cta3d .cta-sub{ display:block; margin-top:5px; font-size:12.5px; font-weight:600; letter-spacing:.04em; color:#3A2C14; }
+  .job-img{ display:block; width:220px; height:220px; margin:0 auto 18px; border-radius:50%; }
   .card{ background:var(--surface); border:1px solid var(--line); border-radius:2px; padding:30px 22px 26px; margin-bottom:16px; }
   .qnum{ text-align:center; font-family:'Shippori Mincho', serif; font-size:30px; color:var(--line); font-weight:600; margin-bottom:6px; }
   .question{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:18px; text-align:center; margin:0 0 10px; line-height:1.7; }
@@ -394,6 +395,9 @@ const STRENGTH_TEXT = {
   nut:'食事のアドバイスは、トレーナーの大きな武器になります。栄養の勉強を続けると、指導の幅が広がります。',
   mental:'相手のやる気を支える力は、指導を続けてもらうことに直結します。心理学やコーチングを学ぶと、さらに武器になります。'
 };
+// 結果ごとの職業イラスト(job/<名前>.png)
+const JOB_IMG = { phys_sport:'phys-sport', bodymake:'bodymake', function:'function', med:'medical', nut:'nutrition',
+  calm:'yoga', music:'dance', fight:'fight', water:'aqua', kidsenior:'kids-senior' };
 const STRENGTH_NAME = { med:'メディカルの知識', nut:'栄養の知識', mental:'メンタルサポート' };
 const INST_TEXT = {
   calm:{ name:'ヨガ・ピラティス', desc:'呼吸と姿勢を整えるレッスンです。ヨガは流派ごとに団体の資格があります。ピラティスには、マットで行うものと専用マシンを使うものがあります。', place:'ヨガ・ピラティスの専門スタジオ、総合フィットネスのスタジオ' },
@@ -472,13 +476,14 @@ function renderResult(){
   if(!backSide && Math.abs(g(s,'trainer') - g(s,'inst')) <= 1) close.push(inst ? 'トレーナー' : 'インストラクター');
 
   // 分野・ジャンル
-  let leaf = '', detail = '';
+  let leaf = '', detail = '', job = '';
   if(backSide){
-    leaf = '裏方';
+    leaf = '裏方'; job = 'backoffice';
     detail = `<h2 class="r-title">裏方の仕事</h2><ul class="qs">${STEPS.find(x => x.id === 'ura').list.map(x => `<li>${x}</li>`).join('')}</ul>`;
   } else if(!inst){
     const tm = trainerMain(s);
     const key = tm.main === 'phys' ? (sport ? 'phys_sport' : s.q11) : tm.main;
+    job = JOB_IMG[key];
     const t = TRAINER_TEXT[key];
     leaf = t.name + (tm.strength ? ' ＋ ' + STRENGTH_NAME[tm.strength] : '');
     detail = `<h2 class="r-title">${t.name}</h2><p class="r-text">${t.desc}</p>
@@ -486,6 +491,7 @@ function renderResult(){
       ${tm.strength ? `<div class="sub"><h3>強みとして：${STRENGTH_NAME[tm.strength]}</h3><p class="r-text">${STRENGTH_TEXT[tm.strength]}</p></div>` : ''}`;
   } else {
     const t = INST_TEXT[instMain(s)];
+    job = JOB_IMG[instMain(s)];
     leaf = t.name;
     detail = `<h2 class="r-title">${t.name}</h2><p class="r-text">${t.desc.replace('TARGET', s.i9 === 'シニア' ? 'シニアの方' : '子どもたち')}</p>
       <p class="r-text"><span class="muted">主な職場：</span>${t.place}</p>
@@ -505,6 +511,7 @@ function renderResult(){
     <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職・転職先診断 — 結果</h1></div>
 
     <div class="card">
+      ${job ? `<img class="job-img" src="job/${job}.png" alt="${leaf}の仕事のイメージ" width="220" height="220">` : ''}
       <div class="r-kicker">あなたのルート</div>
       <div class="route" role="img" aria-label="あなたのルート：${sport ? 'スポーツ' : 'フィットネス'}、${backSide ? '裏方' : '現場、' + (inst ? 'インストラクター' : 'トレーナー')}、${leaf}">
         ${pills(['スポーツ','フィットネス'], sport ? 'スポーツ' : 'フィットネス')}<span class="arrow">▼</span>
