@@ -383,6 +383,58 @@ const SCHOOL_TEXT = {
   other:'トレーナー系の学校でなくても、民間資格から目指せます。入社後の研修や、資格取得の支援が手厚い会社を選ぶと安心です。'
 };
 
+// ===== 結果に合わせた、おすすめ記事 =====
+// 道場サイト（WordPress）の記事に「診断-給料」のようなタグを付けると、ここに自動で出る。
+// 下の FALLBACK は、タグがまだ無いときや読み込めないときの予備。
+const ARTICLE_BASE = 'https://trainer-dojo.com/';
+const FALLBACK = [
+  ['trainer-self-analysis-with-others', '自分のことは、人に聞くと見えてくる', ['診断-迷い']],
+  ['trainer-job-posting', '求人票の読み方｜給料・歩合・休日の落とし穴', ['診断-給料','診断-休み','診断-営業・ノルマ','診断-働き方']],
+  ['trainer-large-vs-small', '大手と中小、どっち？違いを正直に比較', ['診断-大手中小','診断-安定']],
+  ['trainer-workplace-types', 'トレーナーの就職先7種類｜仕事内容と向いている人', ['診断-裏方','診断-インストラクター']],
+  ['trainer-client-artist', 'お客様の呼び方で、トレーナーの未来が見える', ['診断-成長環境','診断-将来の選択肢','診断-人間関係']],
+  ['trainer-interview', '面接でよく聞かれる質問10｜逆質問の例つき', ['診断-全員']],
+  ['trainer-job-search', '求人の探し方5つ｜求人サイトだけに頼らない', ['診断-全員']],
+  ['trainer-certification', '資格は就活に必要？学校別に正直に答える', ['診断-全員']]
+].map(([slug, title, tags]) => ({ link: ARTICLE_BASE + slug + '/', title, tags }));
+const TAG_WHY = {
+  '診断-迷い':'点差がわずかな道がありました。迷ったときに読んでほしい記事です。',
+  '診断-スポーツ':'スポーツの道を選んだあなたへ。', '診断-裏方':'裏方の道を選んだあなたへ。',
+  '診断-インストラクター':'インストラクターの道を選んだあなたへ。', '診断-国家資格':'国家資格を生かしたいあなたへ。',
+  '診断-他学部':'トレーナー系の学校でなくても、道はあります。',
+  '診断-大手中小':'相性メーターの中身を、もっとくわしく知りたい人へ。', '診断-全員':'就活を進めるなら、読んでおきたい記事です。'
+};
+// 結果から、探すタグを大事な順に並べる
+function wantedTags(r){
+  return [ r.close.length && '診断-迷い', r.backSide && '診断-裏方', r.inst && '診断-インストラクター', r.sport && '診断-スポーツ',
+    r.s.flags.national && '診断-国家資格', r.s.school === 'other' && '診断-他学部',
+    ...r.s.picked.map(k => '診断-' + CONDS.find(c => c.k === k).t), r.leaned && '診断-大手中小', '診断-全員' ].filter(Boolean);
+}
+// タグ1つにつき1本ずつ、3本になるまで選ぶ（同じ記事は2回出さない）
+function pickArticles(posts, want){
+  const out = [];
+  for(let grew = true; grew && out.length < 3;){
+    grew = false;
+    for(const t of want){
+      const p = posts.find(p => p.tags.includes(t) && !out.some(o => o.link === p.link));
+      if(!p) continue;
+      out.push({ ...p, why: TAG_WHY[t] || `あなたが選んだ「${t.slice(3)}」について、くわしく書いた記事です。` }); grew = true;
+      if(out.length === 3) break;
+    }
+  }
+  return out;
+}
+// shortcut: 記事もタグも新しい順に100件まで。100本を超えたらページ送りを足す
+async function loadPosts(){
+  const api = ARTICLE_BASE + 'wp-json/wp/v2/', get = u => fetch(api + u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const [tags, posts] = await Promise.all([get('tags?per_page=100&_fields=id,name'), get('posts?per_page=100&_fields=link,title,tags')]);
+  const name = Object.fromEntries(tags.map(t => [t.id, t.name]));
+  return posts.map(p => ({ link: p.link, title: p.title.rendered, tags: p.tags.map(i => name[i]).filter(Boolean) }));
+}
+const articlesHtml = list => list.map(x => `<div class="sub">
+  <h3><a href="${x.link}" target="_blank" rel="noopener">${x.title}</a></h3>
+  <p class="r-text muted">${x.why}</p></div>`).join('');
+
 function pills(opts, on){ return `<div class="route-row">${opts.map(o => `<span class="pill${o === on ? ' on' : ''}">${o}</span>`).join('')}</div>`; }
 
 function renderResult(){
@@ -421,6 +473,7 @@ function renderResult(){
   const leanText = !(big + small) ? 'あなたの条件は、大手か中小かでは決まりません。会社ごとに確かめるのがいちばん大事です。'
     : pos > 0.5 ? '大事にしたい条件は、中小の会社に多い特徴と合っています。' : pos < 0.5 ? '大事にしたい条件は、大手の会社に多い特徴と合っています。' : '大事にしたい条件は、大手と中小の両方の特徴にまたがっています。';
 
+  const want = wantedTags({ s, close, sport, backSide, inst, leaned: big + small > 0 });
   app.innerHTML = `
     <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職先診断 — 結果</h1></div>
 
@@ -482,6 +535,12 @@ function renderResult(){
       </table>
     </div>
 
+    <div class="card">
+      <div class="r-kicker">あなたへのおすすめ記事</div>
+      <p class="r-text">結果に合わせて、次に読むとよい記事を3本選びました。</p>
+      <div id="recs">${articlesHtml(pickArticles(FALLBACK, want))}</div>
+    </div>
+
     ${SETSUMEIKAI_URL ? `<div class="card cta">
       <div class="r-kicker">比べる1社として</div>
       <h2 class="r-title">ASKのオンライン説明会</h2>
@@ -493,6 +552,8 @@ function renderResult(){
     <p class="note">この診断は、あなたの「傾向」を見るものです。同じタイプの会社でも、中身は大きく違います。最後は、自分の目で見て決めましょう。</p>
     <button class="btn ghost" id="again">もう一度診断する</button>`;
   document.getElementById('again').onclick = hero;
+  // サイトの記事を読み込めたら差し替える。失敗したら予備のまま
+  loadPosts().then(ps => { const el = document.getElementById('recs'); if(el) el.innerHTML = articlesHtml(pickArticles([...ps, ...FALLBACK], want)); }).catch(() => {});
   window.scrollTo(0, 0);
 }
 
