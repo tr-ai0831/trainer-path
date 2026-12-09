@@ -3,10 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>就職先診断｜トレーナーキャリア道場</title>
+<title>就職・転職先診断｜トレーナーキャリア道場</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
+  .share{ margin:26px 0 8px; text-align:center; }
+  .share-title{ font-size:12px; color:var(--gold); letter-spacing:.12em; margin-bottom:10px; }
+  .share-btns{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .share-btns a, .share-btns button{ flex:1 1 40%; max-width:180px; border:1px solid var(--gold); background:transparent; color:var(--gold-soft); font-size:12.5px; padding:11px 8px; text-decoration:none; font-family:inherit; cursor:pointer; border-radius:2px; }
+  .share-btns a:hover, .share-btns button:hover{ background:var(--gold); color:#1A1410; }
   :root{
     --bg:#211C17; --surface:#2A241D; --surface-alt:#2E2820;
     --gold:#C6A651; --gold-soft:#E4D7AE; --ivory:#EAE0CB; --muted:#A79C87;
@@ -289,7 +294,7 @@ function hero(){
     <div class="hero-frame">
       <div class="hanko">道</div>
       <span class="hkicker">トレーナーキャリア道場</span>
-      <h1>どこで働くか、<br>迷ったら。<br><span class="accent">就職先診断</span></h1>
+      <h1>どこで働くか、<br>迷ったら。<br><span class="accent">就職・転職先診断</span></h1>
       <p class="hsub">スポーツか、フィットネスか。トレーナーか、インストラクターか。15ほどの問いで、あなたに合う道と、面接先の選び方が分かります。</p>
       <div class="learn"><b>この診断でわかること</b>
         ・あなたに合う道（スポーツ／フィットネス、現場／裏方、トレーナー／インストラクター）<br>
@@ -308,7 +313,7 @@ function frame(st, inner){
   let left = 0; for(let i = cur, s = compute(); i !== -1; i = nextIndexFrom(i, s)) left++;
   const done = hist.length;
   app.innerHTML = `
-    <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職先診断</h1></div>
+    <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職・転職先診断</h1></div>
     <div class="phase-label">${st.ch}</div>
     <div class="progress-track"><div class="progress-fill" style="width:${done / (done + left) * 100}%"></div></div>
     <div class="card">${inner}${hist.length > 1 ? '<button class="back" id="back">← ひとつ戻る</button>' : ''}</div>`;
@@ -475,7 +480,7 @@ function renderResult(){
 
   const want = wantedTags({ s, close, sport, backSide, inst, leaned: big + small > 0 });
   app.innerHTML = `
-    <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職先診断 — 結果</h1></div>
+    <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職・転職先診断 — 結果</h1></div>
 
     <div class="card">
       <div class="r-kicker">あなたのルート</div>
@@ -550,12 +555,35 @@ function renderResult(){
     </div>` : ''}
 
     <p class="note">この診断は、あなたの「傾向」を見るものです。同じタイプの会社でも、中身は大きく違います。最後は、自分の目で見て決めましょう。</p>
+    ${shareHtml('友だちにも送る', FIRSTJOB_TEXT, FIRSTJOB_URL)}
     <button class="btn ghost" id="again">もう一度診断する</button>`;
+  bindShare(app, FIRSTJOB_TEXT, FIRSTJOB_URL);
   document.getElementById('again').onclick = hero;
   // サイトの記事を読み込めたら差し替える。失敗したら予備のまま
   loadPosts().then(ps => { const el = document.getElementById('recs'); if(el) el.innerHTML = articlesHtml(pickArticles([...ps, ...FALLBACK], want)); }).catch(() => {});
   window.scrollTo(0, 0);
 }
+
+// 友だちに送るボタン。LINEとXはそれぞれの共有ページを開くだけで、こちらからは何も送らない
+function shareHtml(title, text, url){
+  const t = encodeURIComponent(text), u = encodeURIComponent(url);
+  return `<div class="share">
+    <div class="share-title">${title}</div>
+    <div class="share-btns">
+      <a href="https://line.me/R/share?text=${encodeURIComponent(text + '\n' + url)}" target="_blank" rel="noopener">LINEで送る</a>
+      <a href="https://twitter.com/intent/tweet?text=${t}&url=${u}" target="_blank" rel="noopener">Xでポスト</a>
+      <button type="button" data-copy="${url}">リンクをコピー</button>
+      ${navigator.share ? `<button type="button" data-share>ほかのアプリで送る</button>` : ''}
+    </div></div>`;
+}
+function bindShare(root, text, url){
+  const c = root.querySelector('.share [data-copy]');
+  if(c) c.onclick = () => navigator.clipboard.writeText(url).then(() => { c.textContent = 'コピーしました'; }).catch(() => { prompt('このリンクをコピーしてください', url); });
+  const s = root.querySelector('.share [data-share]');
+  if(s) s.onclick = () => navigator.share({ text: text, url: url }).catch(() => {});
+}
+const FIRSTJOB_URL = 'https://shindan.trainer-dojo.com/first-job.html';
+const FIRSTJOB_TEXT = 'トレーナーの就職・転職先診断をやってみた。スポーツかフィットネスか、自分に合う道が分かるよ。';
 
 hero();
 </script>
