@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>本質発見診断｜トレーナーキャリア道場</title>
+<title>キャリアアップ診断｜トレーナーキャリア道場</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -257,6 +257,7 @@
     margin:0 0 6px; color:var(--ivory); letter-spacing:.02em;
   }
   .hero h1 .accent{ color:var(--gold); }
+  .hero .hlead{ font-family:'Shippori Mincho', serif; font-size:14px; color:var(--gold-soft); letter-spacing:.08em; margin:-6px 0 14px; }
   .hero .hsub{ font-size:13.5px; line-height:2; color:var(--muted); max-width:340px; margin:22px auto 0; }
   .hero-features{ display:flex; justify-content:center; gap:0; margin:36px auto 40px; max-width:420px; }
   .hero-feature{ flex:1; padding:0 10px; border-left:1px solid var(--line); }
@@ -284,13 +285,14 @@
       <div class="hanko">道</div>
       <span class="hkicker">トレーナーキャリア道場</span>
       <div class="hero-divider"><span class="hd-line"></span><span class="hd-diamond"></span><span class="hd-line"></span></div>
-      <h1>あなたの迷いに、<br>白黒をつける。<br><span class="accent">本質発見診断</span></h1>
-      <p class="hsub">「知識が足りない」「環境が合わない」——そう思い込んでいるだけかもしれません。46の問いと現在地の棚卸しから、あなたが目指す方向にとって、いま一番の伸びしろを見つけます。</p>
+      <h1>あなたの迷いに、<br>白黒をつける。<br><span class="accent">キャリアアップ診断</span></h1>
+      <p class="hlead">あなたの強みと本質、そして弱点を探る</p>
+      <p class="hsub">「知識が足りない」「環境が合わない」——そう思い込んでいるだけかもしれません。53の問いと現在地の棚卸しから、あなたが目指す方向にとって、いま一番の伸びしろを見つけます。</p>
 
       <div class="hero-features">
         <div class="hero-feature">
           <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#C6A651" stroke-width="1"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="#C6A651" stroke-width="1"/><circle cx="11" cy="11" r="1.6" fill="#C6A651"/></svg>
-          <span class="hf-num">46</span><span class="hf-label">項目の<br>本質診断</span>
+          <span class="hf-num">53</span><span class="hf-label">項目の<br>本質診断</span>
         </div>
         <div class="hero-feature">
           <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#C6A651" stroke-width="1"/><line x1="11" y1="11" x2="11" y2="5.5" stroke="#C6A651" stroke-width="1"/><line x1="11" y1="11" x2="15" y2="13.5" stroke="#C6A651" stroke-width="1"/></svg>
@@ -310,7 +312,7 @@
   <div id="quizView" style="display:none;">
     <div class="brand">
       <span class="kicker">トレーナーキャリア道場</span>
-      <h1>本質発見診断</h1>
+      <h1>キャリアアップ診断</h1>
       <div class="rule"></div>
     </div>
 
@@ -1390,7 +1392,7 @@ function renderStep(){
     phaseLabel.textContent = '第三章 — 課題発見';
     subLabel.textContent = '';
     card.innerHTML = `
-      <div class="time-badge">所要時間の目安 — 約5分</div>
+      <div class="time-badge">所要時間の目安 — 残り約8分</div>
       <div class="question">本当のボトルネックはどこか</div>
       <p class="info-text">多くの人は、キャリアの悩みを「知識や経験が足りないから」「環境が合わないから」と考えがちです。でも実際は、地頭・対人力・専門性・価値観・環境適応力など、もっと多くの要素が絡み合っています。<br><br>ここから${leafQuestions.length}の質問で、あなたの本質的な伸びしろと、すでにある強みを両方明らかにしていきます。</p>
       <p class="intuition-hint">難しく考えず、パッと浮かんだ直感で選んでみてください。考えすぎると、かえって"素の自分"から遠ざかってしまいます。</p>
