@@ -31,6 +31,14 @@
   .phase-label{ text-align:center; font-size:10px; color:var(--muted); margin-bottom:14px; letter-spacing:.18em; }
   .progress-track{ height:1px; background:var(--line); margin:0 0 28px; }
   .progress-fill{ height:1px; background:var(--gold); transition:width .3s ease; }
+  .dlg-title{ font-family:'Shippori Mincho', serif; font-size:17px; color:var(--gold-soft); text-align:center; margin-bottom:16px; }
+  .dlg-row{ display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; }
+  .dlg-row.me{ flex-direction:row-reverse; }
+  .dlg-icon{ flex:0 0 52px; text-align:center; }
+  .dlg-icon img{ display:block; width:52px; height:52px; border-radius:50%; }
+  .dlg-icon span{ display:block; font-size:10px; color:var(--muted); margin-top:3px; }
+  .dlg-bubble{ margin:4px 0 0; padding:11px 14px; font-size:13.5px; line-height:1.85; color:var(--ivory); background:#2E251E; border:1px solid var(--line); border-radius:8px; max-width:calc(100% - 70px); }
+  .dlg-row.me .dlg-bubble{ background:rgba(198,166,81,.12); border-color:rgba(198,166,81,.4); }
   .card{ background:var(--surface); border:1px solid var(--line); border-radius:2px; padding:30px 22px 26px; margin-bottom:16px; }
   .qnum{ text-align:center; font-family:'Shippori Mincho', serif; font-size:30px; color:var(--line); font-weight:600; margin-bottom:6px; }
   .question{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:18px; text-align:center; margin:0 0 10px; line-height:1.7; }
@@ -484,6 +492,7 @@ function renderResult(){
     : pos > 0.5 ? '大事にしたい条件は、中小の会社に多い特徴と合っています。' : pos < 0.5 ? '大事にしたい条件は、大手の会社に多い特徴と合っています。' : '大事にしたい条件は、大手と中小の両方の特徴にまたがっています。';
 
   const want = wantedTags({ s, close, sport, backSide, inst, leaned: big + small > 0 });
+  const dialogue = buildDialogue({ sport, backSide, inst, leaf, close, big, small, pos });
   app.innerHTML = `
     <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職・転職先診断 — 結果</h1></div>
 
@@ -496,6 +505,8 @@ function renderResult(){
       </div>
       ${close.length ? `<p class="r-text muted" style="margin-top:12px">「${close.join('」「')}」とも点差がわずかでした。そちらの道も、候補に入れて見比べてみましょう。</p>` : ''}
     </div>
+
+    <div class="card">${dialogue}</div>
 
     ${sport ? `<div class="card">
       <div class="r-kicker">スポーツの現場に関わるには</div>
@@ -589,6 +600,34 @@ function bindShare(root, text, url){
 }
 const FIRSTJOB_URL = 'https://shindan.trainer-dojo.com/first-job.html';
 const FIRSTJOB_TEXT = 'トレーナーの就職・転職先診断をやってみた。スポーツかフィットネスか、自分に合う道が分かるよ。';
+
+// 師匠と弟子が結果を読む会話(定型文。AIは使わない)
+function buildDialogue(r){
+  const girl = Math.random() < 0.5;
+  const D = girl ? { img:'img/fukidashi-deshi-josei.png', name:'弟子', q1:'師匠…わたしに合う道って、どれでしたか？', q2:'あの…会社は、どうやって選べば…？', q3:'でも…ほかの道も、ちょっと気になって…', end:'は、はい…見てみます！' }
+                 : { img:'img/fukidashi-deshi.png', name:'弟子', q1:'師匠、ぼくに合う道って、どれでした？', q2:'じゃあ、会社はどうやって選べば…？', q3:'でも、ほかの道も気になるんですけど…', end:'はい！ さっそく見てみます！' };
+  const S = { img:'img/fukidashi-shisho.png', name:'師匠' };
+  const route = [r.sport ? 'スポーツ' : 'フィットネス', r.backSide ? '裏方' : '現場'].concat(r.backSide ? [] : [r.inst ? 'インストラクター' : 'トレーナー', r.leaf]).join('、');
+  const field = r.backSide ? '裏方も、立派な道じゃ。現場を知っておる裏方は、強いぞ。'
+    : r.sport ? 'スポーツの現場は、待っておっても声はかからん。自分から行くのじゃ。'
+    : 'フィットネスの現場は、目の前の一人と長く向き合う仕事じゃ。続けてもらえる人になるのじゃぞ。';
+  const comp = !(r.big + r.small) ? 'おぬしの条件は、大手か中小かでは決まらん。会社ごとに、自分の目で確かめるのじゃ。'
+    : r.pos > 0.5 ? 'おぬしが大事にしたい条件は、中小の会社に多い特徴と合っておる。'
+    : r.pos < 0.5 ? 'おぬしが大事にしたい条件は、大手の会社に多い特徴と合っておる。'
+    : 'おぬしは、大手と中小の両方の良さを求めておるな。';
+  const lines = [
+    [D, D.q1],
+    [S, `ふむ。おぬしの道は「${route}」じゃな。`],
+    [S, field]
+  ];
+  if(r.close.length) lines.push([D, D.q3], [S, `「${r.close.join('」「')}」とも、差はわずかじゃった。迷うなら、両方見てから決めればよい。`]);
+  lines.push([D, D.q2], [S, comp], [S, '面接で聞くとよい質問も、この下にまとめておいた。会社は、聞いて、見て、確かめて選ぶのじゃ。'], [D, D.end], [S, '技を磨くは一日、道を成すは一生。焦らず行くのじゃ。']);
+  return `<div class="dlg"><div class="dlg-title">師匠の講評</div>` + lines.map(([who, text]) => `
+    <div class="dlg-row${who === S ? '' : ' me'}">
+      <div class="dlg-icon"><img src="${who.img}" alt="${who.name}" width="52" height="52"><span>${who.name}</span></div>
+      <p class="dlg-bubble">${text}</p>
+    </div>`).join('') + `</div>`;
+}
 
 hero();
 </script>
