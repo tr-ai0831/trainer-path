@@ -93,6 +93,15 @@
   .chara-name{ font-family:'Shippori Mincho', serif; font-size:13px; color:var(--muted); margin-top:4px; }
   .chara-name b{ color:var(--gold-soft); font-size:17px; margin-left:2px; }
   .chara-line{ font-family:'Shippori Mincho', serif; font-size:13.5px; color:var(--ivory); margin:6px 0 14px; }
+  .dlg{ margin:0 0 28px; }
+  .dlg-title{ font-family:'Shippori Mincho', serif; font-size:17px; color:var(--gold-soft); text-align:center; margin-bottom:16px; }
+  .dlg-row{ display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; }
+  .dlg-row.me{ flex-direction:row-reverse; }
+  .dlg-icon{ flex:0 0 52px; text-align:center; }
+  .dlg-icon img{ display:block; width:52px; height:52px; border-radius:50%; }
+  .dlg-icon span{ display:block; font-size:10px; color:var(--muted); margin-top:3px; }
+  .result .dlg-bubble{ position:relative; margin:4px 0 0; padding:11px 14px; font-size:13.5px; line-height:1.85; color:var(--ivory); background:#2E251E; border:1px solid var(--line); border-radius:8px; max-width:calc(100% - 70px); }
+  .dlg-row.me .dlg-bubble{ background:rgba(198,166,81,.12); border-color:rgba(198,166,81,.4); }
   .type-pair{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0 6px; text-align:left; }
   .tp-head{ font-family:'Shippori Mincho', serif; font-size:13.5px; font-weight:600; color:var(--gold-soft); margin-bottom:8px; text-align:center; }
   .tp-head span{ display:block; font-size:10px; color:var(--muted); font-family:'Noto Sans JP', sans-serif; font-weight:400; }
@@ -1657,6 +1666,38 @@ function pdcStuck(scores){
   ps.forEach(x => { if(x.avg < 3 && (!low || x.avg < low.avg)) low = x; });
   return low ? low.part : null;
 }
+// 師匠と弟子が結果を読む会話(定型文。AIは使わない)
+const SHISHO_STYLE = { hayate:'決めたら迷わず進む、行動の者じゃ', taiyo:'明るさと熱で、まわりを巻き込む者じゃ',
+  hidamari:'人の気持ちに寄りそい、安心をつくる者じゃ', meikyo:'静かに、正確に、物事を見通す者じゃ' };
+const SHISHO_ROLE = { joshu:'仕組みを築き、人を導く道が向いておる', shihan:'現場の先頭に立ち、人を育てる道が向いておる',
+  gunshi:'リーダーの横で、戦略を形にする道が向いておる', tatsujin:'技を極め、目の前の一人を変える道が向いておる' };
+const SHISHO_PDC = { C:'それと、おぬしは振り返りで止まりやすい。日誌に「次に変えること」を1行だけ書いてみい。',
+  P:'それと、おぬしは計画で止まりやすい。目標を「今月・今週・今日」に分けて書き出してみい。',
+  D:'それと、おぬしは動き出しで止まりやすい。最初の一歩を、5分でできる大きさにしてみい。' };
+function buildDialogue(coreKey, topKey){
+  const tp = decideTypes(answersStore.typeAns || []);
+  const girl = Math.random() < 0.5;
+  const D = girl ? { img:'img/fukidashi-deshi-josei.png', name:'弟子', q1:'師匠…わたしの結果、どうでしたか？', q2:'あの…わたしの弱点は…？', end:'は、はい…やってみます！' }
+                 : { img:'img/fukidashi-deshi.png', name:'弟子', q1:'師匠、ぼくの結果、どうでした？', q2:'じゃあ、ぼくの弱点は…？', end:'はい！ やってみます！' };
+  const S = { img:'img/fukidashi-shisho.png', name:'師匠' };
+  const stuck = pdcStuck(leafScores);
+  const lines = [
+    [D, D.q1],
+    [S, `ふむ。おぬしは「${STYLE_TYPES[tp.style].name} × ${ROLE_TYPES[tp.role].name}」じゃな。${SHISHO_STYLE[tp.style]}。そして、${SHISHO_ROLE[tp.role]}。`],
+    [S, leafScores[topKey] >= 3 ? `強みは「${leafLabel(topKey)}」じゃ。これは、もう武器になっておる。` : `いちばん育っておるのは「${leafLabel(topKey)}」じゃ。ここは自信を持ってよい。`],
+    [D, D.q2],
+    [S, answersStore.noGap ? `弱点らしい弱点は見当たらん。次に磨くなら「${leafLabel(coreKey)}」じゃな。` : `いま一番の伸びしろは「${leafLabel(coreKey)}」じゃ。弱点とは、伸びしろの別の名前じゃよ。`],
+    [S, stuck ? SHISHO_PDC[stuck.k] : '計画・実行・振り返りは、よう回っておる。その調子で回し続けるのじゃ。'],
+    [D, D.end],
+    [S, '技を磨くは一日、道を成すは一生。焦らず行くのじゃ。']
+  ];
+  return `<div class="dlg"><div class="dlg-title">師匠の講評</div>` + lines.map(([who, text]) => `
+    <div class="dlg-row${who === S ? '' : ' me'}">
+      <div class="dlg-icon"><img src="${who.img}" alt="${who.name}" width="52" height="52"><span>${who.name}</span></div>
+      <p class="dlg-bubble">${text}</p>
+    </div>`).join('') + `</div>`;
+}
+
 function buildMvvPdc(coreKey, topKey){
   const mvvKeys = ['mission_sense','vision_clarity','value_clarity'];
   const mvvLow = mvvKeys.filter(k => leafScores[k] < 3);
@@ -2100,6 +2141,8 @@ function finishResultRender(coreKey, topKey, coreCluster, coreAxis, aiText, aiFa
       <div class="start-point">最初の入口 — <b>${answersStore.concernLabel}</b> ／ 立場 — <b>${answersStore.stageLabel}</b> ／ 理想 — <b>${answersStore.idealLabel}</b></div>
 
       ${buildTypeReveal()}
+
+      ${buildDialogue(coreKey, topKey)}
 
       ${buildMvvPdc(coreKey, topKey)}
       <h2>${r.title}</h2>
