@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ホネさん診断 - プレミアム版</title>
+<title>本質発見診断｜トレーナーキャリア道場</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -84,6 +84,18 @@
   .type-kicker{ font-size:10px; letter-spacing:.28em; color:var(--gold); font-weight:500; margin-bottom:12px; }
   .type-name{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:24px; color:var(--ivory); margin-bottom:4px; }
   .type-sub{ font-size:11px; color:var(--gold); letter-spacing:.1em; font-family:'Noto Sans JP', sans-serif; }
+  .type-pair{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0 6px; text-align:left; }
+  .tp-head{ font-family:'Shippori Mincho', serif; font-size:13.5px; font-weight:600; color:var(--gold-soft); margin-bottom:8px; text-align:center; }
+  .tp-head span{ display:block; font-size:10px; color:var(--muted); font-family:'Noto Sans JP', sans-serif; font-weight:400; }
+  .tg{ display:grid; grid-template-columns:1fr 1fr; gap:3px; }
+  .tg-cell{ border:1px solid var(--line); font-size:11px; white-space:nowrap; color:var(--muted); text-align:center; padding:7px 2px; font-family:'Shippori Mincho', serif; }
+  .tg-cell.on{ border-color:var(--gold); color:var(--bg); background:var(--gold); font-weight:600; }
+  @media (max-width:440px){ .type-pair{ grid-template-columns:1fr; gap:22px; } }
+  .type-name .nw{ white-space:nowrap; }
+  .tp-axes{ font-size:10px; color:var(--gold); text-align:center; margin-top:6px; letter-spacing:.04em; }
+  .result .type-pair .type-desc{ font-size:11.5px; margin-top:8px; }
+  .type-desc b{ color:var(--ivory); font-weight:500; }
+  .result .type-note{ font-size:10.5px; line-height:1.7; color:#6B6355; margin:14px auto 0; max-width:340px; }
   .type-desc{ font-size:12.5px; line-height:1.95; color:var(--muted); max-width:340px; margin:14px auto 0; }
   .start-point b{ color:var(--gold-soft); font-weight:500; }
 
@@ -139,6 +151,12 @@
   .leaf-fill.top{ background:var(--gold); opacity:1; }
   .leaf-row.core .leaf-name{ color:var(--brick); }
   .leaf-row.top .leaf-name{ color:var(--gold); }
+  .mp-box{ border:1px solid var(--gold); border-radius:2px; padding:22px 20px; margin:6px 0 26px; }
+  .mp-box .mp-title{ font-family:'Shippori Mincho', serif; font-size:16px; font-weight:600; color:var(--gold-soft); margin:0 0 10px; }
+  .mp-box .mp-title + .mp-title, .mp-box p + .mp-title{ margin-top:22px; }
+  .mp-box p{ font-size:13px; line-height:1.9; color:var(--muted); margin:10px 0 0; }
+  .mp-box p b{ color:var(--ivory); font-weight:500; }
+  .mp-box .leaf-name{ width:110px; }
   .leaf-score{ font-size:9.5px; font-weight:400; color:var(--muted); width:28px; text-align:right; flex-shrink:0; }
 
   .next-step{ border-top:1px solid var(--line); padding:22px 0; }
@@ -267,16 +285,16 @@
       <span class="hkicker">トレーナーキャリア道場</span>
       <div class="hero-divider"><span class="hd-line"></span><span class="hd-diamond"></span><span class="hd-line"></span></div>
       <h1>あなたの迷いに、<br>白黒をつける。<br><span class="accent">本質発見診断</span></h1>
-      <p class="hsub">「知識が足りない」「環境が合わない」——そう思い込んでいるだけかもしれません。31の問いと現在地の棚卸しから、あなたの本当のボトルネックを、逃げ場なく特定します。</p>
+      <p class="hsub">「知識が足りない」「環境が合わない」——そう思い込んでいるだけかもしれません。46の問いと現在地の棚卸しから、あなたが目指す方向にとって、いま一番の伸びしろを見つけます。</p>
 
       <div class="hero-features">
         <div class="hero-feature">
           <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#C6A651" stroke-width="1"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="#C6A651" stroke-width="1"/><circle cx="11" cy="11" r="1.6" fill="#C6A651"/></svg>
-          <span class="hf-num">31</span><span class="hf-label">項目の<br>本質診断</span>
+          <span class="hf-num">46</span><span class="hf-label">項目の<br>本質診断</span>
         </div>
         <div class="hero-feature">
           <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#C6A651" stroke-width="1"/><line x1="11" y1="11" x2="11" y2="5.5" stroke="#C6A651" stroke-width="1"/><line x1="11" y1="11" x2="15" y2="13.5" stroke="#C6A651" stroke-width="1"/></svg>
-          <span class="hf-num">05</span><span class="hf-label">分ほどで<br>完了</span>
+          <span class="hf-num">12</span><span class="hf-label">分ほどで<br>完了</span>
         </div>
         <div class="hero-feature">
           <svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2 L13 9 L20 11 L13 13 L11 20 L9 13 L2 11 L9 9 Z" fill="none" stroke="#C6A651" stroke-width="1"/></svg>
@@ -302,7 +320,6 @@
 
     <div class="card" id="card"></div>
 
-    <div class="note">Rough Prototype — Premium Edition</div>
   </div>
 
 </div>
@@ -317,11 +334,59 @@ const concernQ = {
     { text: "独立・開業したい", value: "independence", label: "独立したい" },
     { text: "転職・環境を変えたい", value: "job_change", label: "環境を変えたい" },
     { text: "スキルアップ・専門性を高めたい", value: "skill_up", label: "スキルを上げたい" },
+    { text: "店長・リーダーなど、任される役割を大きくしたい", value: "promotion", label: "役割を大きくしたい" },
     { text: "人間関係(職場・お客様)に悩んでいる", value: "relationship", label: "人間関係の悩み" },
     { text: "給与・待遇に不満がある", value: "compensation", label: "待遇への不満" },
     { text: "将来に対して、漠然とした不安がある", value: "vague", label: "漠然とした不安" }
   ]
 };
+const stageQ = {
+  q: "今の立場に、一番近いのは?",
+  answers: [
+    { text: "新人(1〜2年目)", value: "rookie", label: "新人" },
+    { text: "ひと通り任されている(後輩はまだ見ていない)", value: "solo", label: "一人前" },
+    { text: "後輩を教える立場にある", value: "mentor", label: "後輩を教える立場" },
+    { text: "店長・管理職として、チームを見ている", value: "manager", label: "店長・管理職" },
+    { text: "独立・フリーランスとして働いている", value: "owner", label: "独立・フリーランス" }
+  ]
+};
+
+// ============================
+// 弱点の決め方: 上がりたい先(悩み)と今の立場で、とくに大事な力
+// 並びは大事な順。同点のときは前にある力を選ぶ。中身は師匠が確認して決める
+// ============================
+const CONCERN_FOCUS = {
+  independence: ['skill_business','planning','persistence','self_esteem','numeric','toughness'],
+  job_change:   ['personality','experience','skill_expert','affinity','mission_sense','vision_clarity'],
+  skill_up:     ['problem_finding','hypothesis','knowledge_expert','skill_expert','logical','curiosity_knowledge'],
+  promotion:    ['leadership','collaboration','emotion_control','numeric','planning','value_clarity'],
+  relationship: ['affinity','collaboration','emotion_control','verbal','self_importance'],
+  compensation: ['skill_business','skill_service','numeric','planning','self_efficacy'],
+  vague:        ['mission_sense','vision_clarity','experience','planning','growth_feeling','self_efficacy']
+};
+const STAGE_FOCUS = {
+  rookie:  ['skill_expert','skill_service','persistence','toughness'],
+  solo:    ['hypothesis','problem_finding','knowledge_expert','creative'],
+  mentor:  ['verbal','leadership','collaboration'],
+  manager: ['leadership','numeric','planning','value_clarity'],
+  owner:   ['skill_business','planning','self_esteem']
+};
+// 弱点 = 「足りなさ(3-点数) × 大事さ」がいちばん大きい力。大事さ = 1 + 悩みに関係(1) + 立場に関係(0.5)
+// 悩みに関係する力が少し低いほうが、関係ない力が少し低いより優先される。関係なくても0点の力は見逃さない
+function pickCoreAndTop(scores, keys, concern, stage){
+  const cf = CONCERN_FOCUS[concern] || [], sf = STAGE_FOCUS[stage] || [];
+  const order = cf.concat(sf.filter(k => cf.indexOf(k) === -1), keys.filter(k => cf.indexOf(k) === -1 && sf.indexOf(k) === -1));
+  const weight = k => 1 + (cf.indexOf(k) !== -1 ? 1 : 0) + (sf.indexOf(k) !== -1 ? 0.5 : 0);
+  let core = null, coreP = 0, top = order[0], topS = -1;
+  order.forEach(k => {
+    const p = (3 - scores[k]) * weight(k);
+    if(p > coreP){ coreP = p; core = k; }
+    if(scores[k] > topS){ topS = scores[k]; top = k; }
+  });
+  // 全部満点なら弱点なし。強み(いちばん大事な力)の次に大事な力を「次に磨く力」として返す
+  return { coreKey: core || order[1], topKey: top, noGap: core === null, focus: cf.concat(sf.filter(k => cf.indexOf(k) === -1)) };
+}
+
 const idealQ = {
   q: "本当は、どうしたい?",
   answers: [
@@ -375,13 +440,13 @@ const effortVolumeQ = {
 };
 
 // ============================
-// PHASE 3: 課題発見(31項目診断)
+// PHASE 3: 課題発見
 // ============================
 const leafQuestions = [
   { key:'verbal', cluster:'jiatama', label:'言語力',
     q:"言葉で情報を扱う時", answers:[
-      {text:"話や文章の要点を、瞬時に掴んで整理できる", score:3},
-      {text:"時間をかければ、要点を整理できる", score:2},
+      {text:"話や文章の要点を掴み、自分の言葉でわかりやすく書いたり話したりできる", score:3},
+      {text:"時間をかければ、要点を整理して伝えられる", score:2},
       {text:"話が長いと、要点を見失いやすい", score:1},
       {text:"言葉で説明されると、理解に時間がかかる", score:0}
     ]},
@@ -421,10 +486,10 @@ const leafQuestions = [
       {text:"チームで動くこと自体が苦手", score:0}
     ]},
   { key:'leadership', cluster:'competency', label:'統率力',
-    q:"人を引っ張る場面での自分は", answers:[
-      {text:"周りを鼓舞しながら、自然にチームを引っ張れる", score:3},
-      {text:"任されれば、なんとかチームをまとめられる", score:2},
-      {text:"人を引っ張ることに、抵抗を感じる", score:1},
+    q:"チームをまとめる場面での自分は", answers:[
+      {text:"前に立つ、支えて任せるなど、場面に合ったやり方でチームを動かせる", score:3},
+      {text:"任されれば、自分なりのやり方でチームをまとめられる", score:2},
+      {text:"人をまとめる役割に、抵抗を感じる", score:1},
       {text:"リーダー的な役割は、できれば避けたい", score:0}
     ]},
   { key:'emotion_control', cluster:'competency', label:'感情制御力',
@@ -435,11 +500,11 @@ const leafQuestions = [
       {text:"感情のコントロールに、強い苦手意識がある", score:0}
     ]},
   { key:'self_esteem', cluster:'competency', label:'自信創出力',
-    q:"自分に自信を持てているか", answers:[
-      {text:"根拠のある自信を持ち、それを行動につなげられる", score:3},
-      {text:"ある程度は自信を持てている", score:2},
-      {text:"自信を持つこと自体に、苦手意識がある", score:1},
-      {text:"自分に自信が持てず、行動が止まりがち", score:0}
+    q:"自信の育て方について", answers:[
+      {text:"小さな成功を自分で認めて、意識的に自信を積み上げている", score:3},
+      {text:"うまくいった時は、自信につなげられている", score:2},
+      {text:"うまくいっても、たまたまだと思ってしまう", score:1},
+      {text:"自信は、人から認められないと持てない", score:0}
     ]},
   { key:'persistence', cluster:'competency', label:'行動持続力',
     q:"行動を続ける力について", answers:[
@@ -447,6 +512,13 @@ const leafQuestions = [
       {text:"波はあるが、なんとか続けられる", score:2},
       {text:"最初は頑張れるが、途中で失速しやすい", score:1},
       {text:"行動を継続すること自体が苦手", score:0}
+    ]},
+  { key:'toughness', cluster:'competency', label:'ストレス耐性',
+    q:"忙しい時期や、うまくいかない時期の自分は", answers:[
+      {text:"負荷がかかっても、仕事も学びも崩さずに続けられる", score:3},
+      {text:"一時的に崩れても、自分で立て直せる", score:2},
+      {text:"負荷がかかると、学びや生活のリズムが崩れやすい", score:1},
+      {text:"負荷がかかる状況は、できるだけ避けたい", score:0}
     ]},
   { key:'problem_finding', cluster:'competency', label:'課題発見力',
     q:"課題を見つける力について", answers:[
@@ -464,10 +536,24 @@ const leafQuestions = [
     ]},
   { key:'execution', cluster:'competency', label:'実践力',
     q:"計画を実行に移す力について", answers:[
-      {text:"決めたことを、最後までやり切れる", score:3},
-      {text:"概ね実行できるが、途中で止まることもある", score:2},
+      {text:"決めたら、すぐに最初の一歩を踏み出せる", score:3},
+      {text:"少し時間はかかるが、実行に移せる", score:2},
       {text:"計画倒れになることが多い", score:1},
       {text:"実行に移すこと自体に、時間がかかる", score:0}
+    ]},
+  { key:'reflection', cluster:'competency', label:'振り返り力',
+    q:"やったことを振り返る習慣について", answers:[
+      {text:"やったことを定期的に振り返り、次の計画を直している", score:3},
+      {text:"振り返りはするが、次の計画にまでは生かせていない", score:2},
+      {text:"うまくいかなかった時だけ、振り返ることが多い", score:1},
+      {text:"やりっぱなしになることが多い", score:0}
+    ]},
+  { key:'hypothesis', cluster:'competency', label:'仮説検証力',
+    q:"答えが決まっていない問題に向き合う時", answers:[
+      {text:"よく観察して仮説を立て、試した結果から次の手を考えられる", score:3},
+      {text:"調べたり人に聞いたりしながら、なんとか答えを探せる", score:2},
+      {text:"正解の方法を探し、見つからないと止まってしまう", score:1},
+      {text:"答えのない問題は、できれば避けたい", score:0}
     ]},
   { key:'knowledge_expert', cluster:'expertise', label:'専門知識',
     q:"トレーニング指導における専門知識について", answers:[
@@ -511,40 +597,61 @@ const leafQuestions = [
       {text:"ビジネス面の実践は、まだ手探り状態", score:1},
       {text:"ビジネス面の実践に、強い苦手意識がある", score:0}
     ]},
+  { key:'mission_sense', cluster:'mvv', label:'ミッション(使命)',
+    q:"自分は何のために、この仕事をしているのか", answers:[
+      {text:"自分がこの仕事をする意味を、はっきり言葉にできる", score:3},
+      {text:"なんとなく、意味は感じている", score:2},
+      {text:"使命と言われても、あまりピンとこない", score:1},
+      {text:"正直、目の前の業務をこなすだけになっている", score:0}
+    ]},
+  { key:'vision_clarity', cluster:'mvv', label:'ビジョン(将来像)',
+    q:"何年後に、どうなっていたいか", answers:[
+      {text:"何年後にどうなっていたいかを、具体的な姿と期限で言葉にできる", score:3},
+      {text:"ぼんやりとした将来像はある", score:2},
+      {text:"将来のことは、あまり考えられていない", score:1},
+      {text:"将来像を描くこと自体が、むずかしい", score:0}
+    ]},
+  { key:'value_clarity', cluster:'mvv', label:'バリュー(価値観)',
+    q:"仕事で大事にしている考え方や、行動の決まりについて", answers:[
+      {text:"大事にしている考え方を言葉にでき、迷った時の判断の軸になっている", score:3},
+      {text:"大事にしていることはあるが、言葉にはできていない", score:2},
+      {text:"その場その場で判断していることが多い", score:1},
+      {text:"自分が何を大事にしているのか、よくわからない", score:0}
+    ]},
   { key:'experience', cluster:'belief', label:'原体験',
-    q:"自分を突き動かす原体験について", answers:[
-      {text:"今の自分を形作った原体験を、はっきり語れる", score:3},
+    q:"幼いころから今までに、実際に体験した出来事について", answers:[
+      {text:"今の自分の価値観を形作った体験を、はっきり語れる", score:3},
       {text:"なんとなく、影響を受けた出来事は思い当たる", score:2},
       {text:"特に意識したことがない", score:1},
       {text:"自分でもよくわからない", score:0}
     ]},
   { key:'fiction', cluster:'belief', label:'フィクションの影響',
-    q:"影響を受けた物語・作品や人物について", answers:[
-      {text:"自分に影響を与えた作品や人物を、はっきり語れる", score:3},
+    q:"物語や映画などで、自分が体験したように感じた作品(疑似体験)について", answers:[
+      {text:"自分の価値観に影響を与えた作品や人物を、はっきり語れる", score:3},
       {text:"好きな作品はあるが、自分への影響は考えたことがない", score:2},
       {text:"特に思い当たるものがない", score:1},
       {text:"あまり物語や作品に触れてこなかった", score:0}
     ]},
   { key:'era', cluster:'belief', label:'時代の影響',
-    q:"自分が育った時代・環境の影響について", answers:[
-      {text:"自分の価値観に時代がどう影響したか、説明できる", score:3},
+    q:"自分が育った時代や国柄の影響について", answers:[
+      {text:"自分の価値観に、時代や国柄がどう影響したか説明できる", score:3},
       {text:"なんとなく、時代の影響は感じている", score:2},
       {text:"考えたことがない", score:1},
       {text:"時代の影響については、あまり関心がない", score:0}
     ]},
   { key:'instinct', cluster:'belief', label:'生物的資質',
-    q:"自分の本能的な感覚について", answers:[
-      {text:"直感や本能的な感覚を、うまく活かせている", score:3},
-      {text:"直感は働くが、活かしきれていない", score:2},
-      {text:"直感より、頭で考えることの方が多い", score:1},
-      {text:"自分の本能的な感覚が、よくわからない", score:0}
+    q:"生まれ持った体(体の強さ・体格・見た目・健康)について", answers:[
+      {text:"生まれ持った体の強みと弱みを自覚し、仕事や人生に活かせている", score:3},
+      {text:"自覚はしているが、まだ活かしきれていない", score:2},
+      {text:"あまり意識したことがない", score:1},
+      {text:"自分の体の特徴を、受け入れられていない", score:0}
     ]},
   { key:'personality', cluster:'belief', label:'個性',
-    q:"自分の個性について", answers:[
-      {text:"自分ならではの個性を、はっきり自覚し活かせている", score:3},
+    q:"生まれ持った性格や考え方のくせ(個性)について", answers:[
+      {text:"自分ならではの性格や考え方を、はっきり自覚し活かせている", score:3},
       {text:"個性はあると思うが、うまく活かせていない", score:2},
       {text:"自分の個性が何なのか、あまりわかっていない", score:1},
-      {text:"周りに合わせることの方が多い", score:0}
+      {text:"自分らしさを出すことに、怖さがある", score:0}
     ]},
   { key:'self_esteem_env', cluster:'adaptation', label:'自己肯定感',
     q:"ありのままの自分を受け入れられているか", answers:[
@@ -587,13 +694,6 @@ const leafQuestions = [
       {text:"時々、危機感を感じることがある", score:2},
       {text:"危機感を持つこと自体が、あまりない", score:1},
       {text:"現状維持で構わないと思ってしまう", score:0}
-    ]},
-  { key:'mission_sense', cluster:'adaptation', label:'使命感',
-    q:"自分の仕事の意味・使命について", answers:[
-      {text:"自分がこの仕事をする意味を、はっきり言葉にできる", score:3},
-      {text:"なんとなく、意味は感じている", score:2},
-      {text:"使命感と言われても、あまりピンとこない", score:1},
-      {text:"正直、目の前の業務をこなすだけになっている", score:0}
     ]}
 ];
 
@@ -638,6 +738,10 @@ const leafInfo = {
     growText:"一度決めたことを、モチベーションに関わらずやり切る力(行動持続力)が、今の伸びしろの中心にありそうです。",
     strengthText:"やり続ける力(行動持続力)はすでに強みです。長期プロジェクトの推進役や、継続的な取り組みの旗振り役を担えます。",
     approach:"「絶対に休まない小さな習慣」を1つだけ決めて、続ける感覚を体に覚えさせるのがおすすめです。 よくある間違いは、『気合い』だけで継続しようとして、仕組み化していないことです。続けたい行動を、カレンダーに『予定』として今すぐ入れてください。" },
+  toughness: { title:"負荷に耐え、立て直す力",
+    growText:"忙しい時期やうまくいかない時期でも、崩れずに続ける力(ストレス耐性)が、今の伸びしろの中心にありそうです。",
+    strengthText:"負荷に耐える力(ストレス耐性)はすでに強みです。繁忙期や立ち上げなど、負荷のかかる場面でチームの支えになれます。",
+    approach:"しんどい時期でも「これだけは続ける」という最低ラインを、あらかじめ1つ決めておくのが効果的です。 よくある間違いは、調子のいい時の計画のまま走り続け、崩れた途端にすべてをやめてしまうことです。今日、忙しい日でも続けられる最小の習慣を1つ決めて、ルーティンとして記録してください。" },
   problem_finding: { title:"課題に気づく力",
     growText:"表面化する前の課題に気づく力(課題発見力)が、今の伸びしろの中心にありそうです。",
     strengthText:"課題に気づく力(課題発見力)はすでに強みです。店舗やチームの改善提案役として、その気づきを積極的に発信していきましょう。",
@@ -650,6 +754,14 @@ const leafInfo = {
     growText:"決めたことを最後までやり切る力(実践力)が、今の伸びしろの中心にありそうです。",
     strengthText:"やり切る力(実践力)はすでに強みです。新しい施策の実行担当として、周りより先に動く役割を担えます。",
     approach:"計画の最初の一歩を、5分以内でできる小さな行動に分解しておくと、実践に移しやすくなります。 よくある間違いは、計画が完璧になるまで動き出さず、結局何も始まらないことです。計画の一番小さな最初の一歩を、今日中に1つだけ実行してください。" },
+  reflection: { title:"振り返って、次に生かす力",
+    growText:"やったことを振り返り、次の計画を直す力(振り返り力)が、今の伸びしろの中心にありそうです。計画・実行・チェックのうち、チェックで止まっている状態です。",
+    strengthText:"振り返って次に生かす力はすでに強みです。計画・実行・チェックを回し続けられる人は、時間がたつほど伸びていきます。振り返りのやり方を、後輩にも教えてあげてください。",
+    approach:"日誌に「やったこと・うまくいったこと・次に変えること」の3行を書く習慣が効果的です。 よくある間違いは、振り返って反省するだけで、次の計画を何も変えないことです。今日の振り返りで、明日の計画を1つだけ変えてみてください。" },
+  hypothesis: { title:"答えのない問題を解く力",
+    growText:"観察して仮説を立て、試して、結果から次の手を考える力(仮説検証力)が、今の伸びしろの中心にありそうです。",
+    strengthText:"答えのない問題を解く力(仮説検証力)はすでに強みです。一人ひとり体が違うトレーナーの現場でも、正解のない経営の場でも、いちばん頼りにされる力です。難しいケースの相談役を担うと、さらに磨かれます。",
+    approach:"1つのケースについて「観察したこと・立てた仮説・試したこと・結果・次の一手」を5行で記録する習慣が効果的です。 よくある間違いは、本や研究に書いてある正解をそのまま当てはめ、目の前の相手を観察しないことです。今日、担当した一人について、仮説と結果を1行ずつ書いてみてください。" },
   knowledge_expert: { title:"専門知識を深める力",
     growText:"トレーニング指導における体系的な専門知識が、今の伸びしろの中心にありそうです。",
     strengthText:"専門知識はすでに強みです。勉強会の講師役や、後輩育成のカリキュラム作りに関わると、その知識がチーム全体の資産になります。",
@@ -686,10 +798,10 @@ const leafInfo = {
     growText:"自分が育った時代背景と、今の価値観のつながりへの理解が、今の伸びしろの中心にありそうです。",
     strengthText:"時代背景と自分の価値観を結びつける力はすでに強みです。世代を超えたコミュニケーションの橋渡し役としても活きます。",
     approach:"自分が10代・20代の頃に流行っていたものと、今の自分の考え方のつながりを振り返ってみましょう。 よくある間違いは、自分の価値観を『当たり前』だと思い込み、時代背景による偏りに気づいていないことです。自分が育った時代の出来事を3つ挙げ、今の考え方への影響を書き出してください。" },
-  instinct: { title:"本能的な感覚を活かす力",
-    growText:"直感や本能的な感覚(生物的資質)を自覚し、活かす力が、今の伸びしろの中心にありそうです。",
-    strengthText:"直感を活かす力(生物的資質)はすでに強みです。とっさの判断が求められる現場対応で、その感覚を積極的に発揮していきましょう。",
-    approach:"迷った時にまず直感で判断し、その後で理由を言語化する練習が、感覚を磨きます。 よくある間違いは、直感を『根拠がない』と切り捨て、論理だけで判断しようとすることです。次に迷った時、まず直感で答えを出してから、理由を後付けで書いてみてください。" },
+  instinct: { title:"生まれ持った体を活かす力",
+    growText:"体の強さ・体格・見た目・健康など、生まれ持った体(生物的資質)を自覚し、活かす力が、今の伸びしろの中心にありそうです。",
+    strengthText:"生まれ持った体を自覚し活かす力(生物的資質)はすでに強みです。トレーナーにとって体は、そのまま説得力になります。自分の体の特徴を、指導や発信にも生かしていきましょう。",
+    approach:"自分の体の「強み」と「弱み」を3つずつ書き出し、それぞれが仕事にどう影響しているかを考えてみるのがおすすめです。 よくある間違いは、体の特徴を変えられないものとしてあきらめるか、逆に気づかないまま無理を重ねることです。今日、自分の体の強みと弱みを1つずつ書き出してください。" },
   personality: { title:"自分の個性を自覚し活かす力",
     growText:"自分ならではの個性の自覚と活用が、今の伸びしろの中心にありそうです。",
     strengthText:"個性を自覚し活かす力はすでに強みです。その個性を前面に出したブランディングや発信をしていくと、さらに強みが際立ちます。",
@@ -718,8 +830,16 @@ const leafInfo = {
     growText:"今のままではいけない、という健全な危機感が、今の伸びしろの中心にありそうです。",
     strengthText:"健全な危機感はすでに強みです。チームや店舗の変化を先取りする「気づき役」として、周りを動かす存在になれます。",
     approach:"業界や市場の変化について、定期的に情報収集する時間を意図的に作るのがおすすめです。 よくある間違いは、『今のままで大丈夫』と根拠なく思い込み、業界の変化から目を背けていることです。今週、業界や競合の最新情報を1つ調べて、自分への影響を考えてください。" },
-  mission_sense: { title:"使命感を育てる力",
-    growText:"自分がこの仕事をする意味・使命感が、今の伸びしろの中心にありそうです。",
+  vision_clarity: { title:"自分のビジョン(将来像)を描く力",
+    growText:"何年後にどうなっていたいか、というビジョン(将来像)を具体的に描く力が、今の伸びしろの中心にありそうです。",
+    strengthText:"ビジョンを描く力はすでに強みです。将来像を語れる人のまわりには、人が集まります。後輩やチームにも、自分の将来像を語ってみてください。",
+    approach:"3年後・5年後・10年後の自分を、肩書き・働き方・一緒にいる人まで具体的に書き出してみるのがおすすめです。 よくある間違いは、「いつか」「そのうち」と期限のない夢のままにしてしまうことです。今日、3年後の自分を3行で書き、期限の日付を入れてください。" },
+  value_clarity: { title:"自分のバリュー(価値観)を言葉にする力",
+    growText:"仕事で大事にしている考え方や行動の決まり、つまりバリュー(価値観)を言葉にする力が、今の伸びしろの中心にありそうです。",
+    strengthText:"自分のバリューを言葉にできる力はすでに強みです。迷ったときの判断がぶれない人は、チームから信頼されます。その考え方を、後輩にも伝えていきましょう。",
+    approach:"最近迷った場面を3つ思い出し、そのとき何を基準に決めたかを書き出すと、自分のバリューが見えてきます。 よくある間違いは、立派な言葉を借りてきて、実際の行動とずれたバリューを掲げてしまうことです。今日、自分が仕事でゆずれないことを1つ、短い言葉で書いてください。" },
+  mission_sense: { title:"自分のミッション(使命)を語る力",
+    growText:"自分は何のためにこの仕事をしているのか、というミッション(使命)を言葉にする力が、今の伸びしろの中心にありそうです。",
     strengthText:"使命感はすでに強みです。その想いを言葉にして発信することで、チームやお客様を巻き込む力に変わります。",
     approach:"「なぜこの仕事をしているのか」を、人に説明するつもりで書き出してみる人生計画ワークが効果的です。 よくある間違いは、『とりあえず仕事だから』で済ませ、なぜこの仕事を選んだかを忘れてしまっていることです。『なぜこの仕事をしているのか』を、100字で書き出してみてください。" }
 };
@@ -765,6 +885,10 @@ const leafActions = {
     strengthActions: ['長期プロジェクトの推進役や、継続的な取り組みの旗振り役を担う','継続の仕組み(チェックリストや習慣化アプリ)をチームに共有する','途中で挫折しそうなメンバーの伴走役になる'],
     weaknessActions: ['続けるのが苦手な取り組みは、進捗確認を頼める相手を見つける','一緒に取り組む仲間(アカウンタビリティパートナー)を作る','習慣化・継続に関する研修や書籍を活用する']
   },
+  toughness: {
+    strengthActions: ['繁忙期や新しい取り組みの立ち上げで、自分から負荷の大きい役を引き受ける','崩れずに続けられている工夫を、後輩に言葉で伝える','負荷の高い時期ほど、休む予定も先に入れて、長く走れる形を保つ'],
+    weaknessActions: ['忙しい日でも続けられる「最低ラインの習慣」を1つだけ決める','崩れたときに立て直す手順(睡眠・食事・振り返り)を、紙に書いておく','しんどい時期は、ひとりで抱えずに、信頼できる人に早めに話す']
+  },
   problem_finding: {
     strengthActions: ['店舗やチームの改善提案役として、気づきを積極的に発信する','「小さな違和感」をメモする文化を、チームに広める','定期的な現場チェックの担当を買って出る'],
     weaknessActions: ['課題の洗い出しは、気づきの鋭い同僚と一緒に行う','外部の視点(覆面調査や第三者評価)を取り入れる','課題発見力を鍛える研修やワークショップに参加する']
@@ -772,6 +896,14 @@ const leafActions = {
   planning: {
     strengthActions: ['四半期計画やプロジェクトの設計役を担う','チームの目標設定を、逆算思考でサポートする','計画のテンプレートを作り、チームで使い回せるようにする'],
     weaknessActions: ['計画を立てるのが苦手なら、得意な同僚と一緒に作る','上司やメンターに、計画のレビューをお願いする','プロジェクトマネジメント研修を受講する']
+  },
+  reflection: {
+    strengthActions: ['振り返りのやり方を、後輩やチームに教える','月に1回、チームで計画と結果を振り返る場を作る','振り返りから生まれた改善を、記録して共有する'],
+    weaknessActions: ['毎日、日誌に「やったこと・うまくいったこと・次に変えること」を3行で書く','週末に、その週の計画と結果を見比べる時間を予定に入れる','振り返りが上手な先輩に、やり方を見せてもらう']
+  },
+  hypothesis: {
+    strengthActions: ['難しいケースについて、仮説と結果をまとめて勉強会で共有する','後輩の相談に、答えではなく「何を観察した?」と問いで返す','うまくいかなかった仮説も記録し、次に生かす仕組みをチームに広める'],
+    weaknessActions: ['担当した一人について、観察・仮説・結果を毎日1行ずつ記録する','答えを探す前に、まず「自分ならこうする」という仮説を1つ書く','仮説を立てるのが上手な先輩に、考え方の順番を聞いてみる']
   },
   execution: {
     strengthActions: ['新しい施策の実行担当として、周りより先に動く','「まず自分がやってみる」役割を買って出る','実行のスピード感を、チームのお手本として見せる'],
@@ -814,9 +946,10 @@ const leafActions = {
     weaknessActions: ['自分が育った時代の出来事を、定期的に振り返る時間を持つ','異なる世代の人と対話し、価値観の違いを言語化する','自分史や年表を書き、時代との接点を可視化する']
   },
   instinct: {
-    strengthActions: ['とっさの判断が求められる現場対応で、直感を積極的に発揮する','直感的な気づきを、その場でメモして言語化する習慣を持つ','感覚的な強みを、独自の指導スタイルとして確立する'],
-    weaknessActions: ['迷った時、まず直感で答えを出してから理由を考える練習をする','直感が働いた瞬間を、日誌に記録して振り返る','感覚を信じる小さな意思決定を、日常的に増やす']
+    strengthActions: ['自分の体の特徴(体格・体の強さ)を、指導の説得力として生かす','自分の体で試したことを、お客様への説明に使う','体の強みを生かせる役割(実技指導・発信など)を、自分から引き受ける'],
+    weaknessActions: ['自分の体の強みと弱みを3つずつ書き出す','健康診断や体力測定の結果を、仕事の計画と一緒に見直す','体の特徴が似ている先輩に、どう生かしているかを聞いてみる']
   },
+
   personality: {
     strengthActions: ['自分の個性を前面に出したブランディングや発信をする','「自分らしさ」を武器に、他との差別化を図る','個性を活かした指導スタイルを、確立して発信する'],
     weaknessActions: ['信頼できる人に「自分らしいと思う瞬間」を聞いてみる','自分の個性を書き出し、言語化する時間を作る','周りに合わせすぎていないか、定期的に自分に問いかける']
@@ -845,32 +978,76 @@ const leafActions = {
     strengthActions: ['チームや店舗の変化を先取りする「気づき役」として発信する','業界の変化を、チームの学びの機会に変える','健全な危機感を、行動の推進力として活かす'],
     weaknessActions: ['業界や競合の最新情報を、定期的に調べる時間を作る','「今のままで大丈夫か」を、定期的に自分に問いかける','変化を先取りしている人の発信を、意識的にフォローする']
   },
+  vision_clarity: {
+    strengthActions: ['自分の将来像を、後輩やチームに語ってみる','半年ごとに将来像を見直し、近づいているかを確かめる','将来像に近い先輩に会いに行き、道のりを聞く'],
+    weaknessActions: ['3年後の自分を、期限の日付つきで3行書く','将来像に近い人を1人決めて、その人の道のりを調べる','長期目的・目標設定用紙に、将来像を1枚にまとめる']
+  },
+  value_clarity: {
+    strengthActions: ['自分のバリューを、チームの判断の場面で言葉にして伝える','後輩が迷ったとき、答えではなく大事にしたい考え方を伝える','バリューに沿った行動ができたかを、日誌で振り返る'],
+    weaknessActions: ['最近迷った場面を3つ書き出し、何を基準に決めたかを見つける','ゆずれないことを1つ、短い言葉にする','尊敬する人が大事にしている考え方を聞いてみる']
+  },
   mission_sense: {
     strengthActions: ['自分の想いを言葉にして発信し、チームやお客様を巻き込む','使命感を、後輩育成やチームの目標設定に反映させる','「なぜこの仕事をしているか」を、採用やブランディングに活かす'],
     weaknessActions: ['「なぜこの仕事をしているのか」を、100字で書き出してみる','人生計画ワークで、自分の使命を言語化する時間を作る','尊敬する人に、仕事への想いを聞いてみる']
   }
 };
 
-const clusterLabels = { jiatama:'地頭', competency:'対人・対自己・対課題', expertise:'専門力', belief:'価値観信念', adaptation:'環境適応' };
-
-const typeArchetypes = {
-  jiatama: { name:'ストラテジスト型', sub:'THE STRATEGIST',
-    desc:'複雑な情報を整理し、筋道を立てて考える力に長けたタイプです。感覚や勢いより、論理と設計図を重視し、判断の一貫性で周囲から信頼を得ます。' },
-  competency: { name:'コネクター型', sub:'THE CONNECTOR',
-    desc:'人と人、人と課題をつなぎ、チームを前に動かす力に長けたタイプです。一人の成果より、周りを巻き込んだ成果を得意とします。' },
-  expertise: { name:'クラフツマン型', sub:'THE CRAFTSMAN',
-    desc:'技術と知識を磨き込み、専門性で信頼を積み上げるタイプです。派手さより確かさを積み重ね、現場での実力がものを言います。' },
-  belief: { name:'ビジョナリー型', sub:'THE VISIONARY',
-    desc:'自分の価値観や原体験を軸に動く、内面の強さを持つタイプです。他人の基準ではなく、自分の物語で生きようとします。' },
-  adaptation: { name:'パイオニア型', sub:'THE PIONEER',
-    desc:'危機感と好奇心を燃料に、前へ前へと進み続けるタイプです。現状維持を嫌い、常に次の景色を求めます。' }
+// ============================
+// タイプ: 関わり方(主張×感情)と、役割(リーダー/フォロワー×仕組み/現場)の2つを掛け合わせる
+// 関わり方の2軸は、メリルとリードのソーシャルスタイル理論の考え方による
+// ============================
+const TYPE_QS = [
+  { axis:'assert', q:'話し合いのとき', a:'自分から意見を出し、早く結論を出したい', b:'まず周りの意見を聞いてから話したい' },
+  { axis:'assert', q:'何かを決めるとき', a:'早く決めて、動きながら直したい', b:'じっくり考えてから決めたい' },
+  { axis:'assert', q:'お客様に提案するとき', a:'「これがいいです」とはっきり勧める', b:'選択肢を並べて、相手に選んでもらう' },
+  { axis:'express', q:'うれしいことがあったとき', a:'表情や声に、すぐ出る', b:'表には、あまり出さない' },
+  { axis:'express', q:'人と話すとき', a:'気持ちや体験の話が多くなる', b:'事実やデータの話が多くなる' },
+  { axis:'express', q:'初対面の人と', a:'雑談から打ち解けるのが好き', b:'用件から入るほうが落ち着く' },
+  { axis:'lead', q:'チームの中で、いちばん力が出るのは', a:'先頭に立って、進む方向を示すとき', b:'リーダーを支えて、形にするとき' },
+  { axis:'lead', q:'言われて、いちばんうれしいのは', a:'「あなたについていきます」', b:'「あなたがいてくれて助かった」' },
+  { axis:'system', q:'力を注ぎたいのは', a:'人や店がうまく回る、仕組みづくり', b:'目の前の一人を変える、技' },
+  { axis:'system', q:'10年後になっていたいのは', a:'経営や運営で、組織を動かす立場', b:'「この分野ならこの人」と頼られる専門家' }
+];
+const TYPE_CHOICES = [ { t:'Aにとても近い', v:3 }, { t:'Aに近い', v:2 }, { t:'Bに近い', v:1 }, { t:'Bにとても近い', v:0 } ];
+const STYLE_TYPES = {
+  hayate:   { name:'ストライカー', en:'STRIKER', axes:'主張する × 感情は控えめ',
+    desc:'決めたら迷わず進む、行動の人。結論が速く、まわりを前へ前へと連れていく力があります。',
+    lead:'先頭を走り、道を切り開いて、チームを引っぱるリーダー' },
+  taiyo:    { name:'ムードメーカー', en:'MOOD MAKER', axes:'主張する × 感情を出す',
+    desc:'明るさと熱で、まわりを巻き込む人。アイデアが豊かで、その場の空気を一気に変えられます。',
+    lead:'夢を語り、みんなをその気にさせて、チームを動かすリーダー' },
+  hidamari: { name:'ヒーラー', en:'HEALER', axes:'主張は控えめ × 感情を出す',
+    desc:'人の気持ちに寄りそい、安心をつくる人。相手の話をよく聞き、チームのつながりを守ります。',
+    lead:'支えて任せ、一人ひとりの力を引き出して、チームを動かすリーダー' },
+  meikyo:   { name:'アナリスト', en:'ANALYST', axes:'主張は控えめ × 感情も控えめ',
+    desc:'静かに、正確に、物事を見通す人。データや根拠を大切にし、ミスなく形にしていきます。',
+    lead:'筋道と仕組みで、チームを迷わせないリーダー' }
 };
-function getDominantCluster(clusterAvg){
-  let dominant = 'jiatama';
-  let max = -Infinity;
-  Object.keys(clusterAvg).forEach(function(k){ if(clusterAvg[k] > max){ max = clusterAvg[k]; dominant = k; } });
-  return dominant;
+const ROLE_TYPES = {
+  joshu:    { name:'プロデューサー', en:'PRODUCER', axes:'リーダー × 仕組み',
+    desc:'先頭に立ち、仕組みを築いて、人と組織を導く人。店や会社をつくる、経営者の道です。' },
+  shihan:   { name:'ヘッドコーチ', en:'HEAD COACH', axes:'リーダー × 現場',
+    desc:'現場の先頭に立ち、技と背中で人を育てる人。チームを率いる、現場のリーダーの道です。' },
+  gunshi:   { name:'ストラテジスト', en:'STRATEGIST', axes:'フォロワー × 仕組み',
+    desc:'リーダーの横で、戦略と仕組みを形にする人。運営や企画で組織を動かす、参謀の道です。' },
+  tatsujin: { name:'スペシャリスト', en:'SPECIALIST', axes:'フォロワー × 現場',
+    desc:'現場で技を極め、目の前の一人を変えていく人。「この分野ならこの人」と頼られる、スペシャリストの道です。' }
+};
+// 軸ごとの合計で、AとBのどちらに寄るかを決める。ちょうど半分なら、その軸の最初の問いで決める
+function decideTypes(ans){
+  const side = axis => {
+    const vs = TYPE_QS.map((q,i) => q.axis === axis ? ans[i] : null).filter(v => v !== null && v !== undefined);
+    if(!vs.length) return true;
+    const sum = vs.reduce((a,b)=>a+b,0), half = vs.length * 1.5;
+    return sum === half ? vs[0] >= 2 : sum > half;
+  };
+  const as = side('assert'), ex = side('express'), ld = side('lead'), sy = side('system');
+  const style = as ? (ex ? 'taiyo' : 'hayate') : (ex ? 'hidamari' : 'meikyo');
+  const role = ld ? (sy ? 'joshu' : 'shihan') : (sy ? 'gunshi' : 'tatsujin');
+  return { style: style, role: role };
 }
+
+const clusterLabels = { mvv:'MVV', jiatama:'地頭', competency:'対人・対自己・対課題', expertise:'専門力', belief:'MVVの源泉', adaptation:'心の土台' };
 
 const clusterTools = {
   jiatama: [
@@ -882,6 +1059,8 @@ const clusterTools = {
       checks:['月1回、実際に人前で発表する機会を作れているか','質問への回答を、その場で論理的に組み立てられているか','発表後、フィードバックを求めて改善しているか'] }
   ],
   competency: [
+    { ownerOnly:true, name:'自分との目標面談', howto:'四半期ごとに数値目標を決め、月末に一人で(または信頼できる仲間と)達成度を振り返る時間を、予定として入れましょう。',
+      checks:['四半期ごとに、具体的な数値目標を書き出しているか','月末の振り返りを、予定として確保できているか','目標未達の時、言い訳より改善策を先に書けているか'] },
     { name:'報連相', howto:'「事実→解釈→次の一手」の順番で、1日1回は上司や同僚に共有する習慣をつけましょう。',
       checks:['トラブルが起きた時、24時間以内に自分から共有できているか','「事実」と「自分の解釈」を分けて伝えられているか','良い報告だけでなく、悪い報告も同じスピードでできているか'] },
     { name:'フィードバック', howto:'週1回、自分から「率直に感じたことを教えてください」と誰かに聞きに行きましょう。もらった言葉はその場でメモしておくと定着します。',
@@ -890,22 +1069,30 @@ const clusterTools = {
       checks:['3ヶ月ごとに、数値目標を紙またはデータで残しているか','月末に、計画と実績のズレを振り返っているか','ズレていた場合、翌月の計画を修正できているか'] },
     { name:'スタッツ', howto:'稼働率・売上・顧客満足度など自分に関わる数字を週1回記録し、グラフ化して変化を追ってみましょう。',
       checks:['自分に関わる数字を、週1回以上記録できているか','数字の変化に対して「なぜ変わったか」を言語化できているか','数字が悪化した時、感情ではなく事実で受け止められているか'] },
-    { name:'MBO(目標管理)', howto:'上司と一緒に、四半期ごとに具体的な数値目標を設定し、達成度を定期的にすり合わせる面談を行いましょう。',
+    { employedOnly:true, name:'MBO(目標管理)', howto:'上司と一緒に、四半期ごとに具体的な数値目標を設定し、達成度を定期的にすり合わせる面談を行いましょう。',
       checks:['上司と、四半期ごとに具体的な数値目標をすり合わせられているか','目標未達の時、言い訳より改善策を先に提示できているか','自分から進捗を報告する頻度は、月1回以上あるか'] }
   ],
   expertise: [
+    { ownerOnly:true, name:'自主練習会', howto:'月1回、同業の仲間やモニターのお客様に協力してもらい、新しい技術やプログラムを試す場を作りましょう。',
+      checks:['月1回、実際に練習の場を作れているか','練習を録画・記録して、後から振り返っているか','練習の成果を、実際のお客様対応で使えているか'] },
     { name:'マニュアルテスト', howto:'月1回、既存のマニュアルを見ずに手順を書き出し、抜け漏れがないか自己テストしてみましょう。',
       checks:['月1回、マニュアルを見ずに手順を書き出せるか','抜け漏れがあった箇所を、その場で覚え直しているか','後輩に教えられるレベルまで、手順を体に入れているか'] },
-    { name:'課題図書', howto:'会社や上司から指定された本を期限を決めて読み、感想文か要約を提出しましょう。',
+    { employedOnly:true, name:'課題図書', howto:'会社や上司から指定された本を期限を決めて読み、感想文か要約を提出しましょう。',
       checks:['期限内に、指定された本を読み切れているか','感想文や要約を、自分の言葉で書けているか','読んだ内容を、実際の現場で1つでも試しているか'] },
     { name:'資格取得サポート', howto:'半年〜1年単位で取得したい資格を1つ決め、逆算した学習計画を立てて申し込みまで済ませましょう。',
       checks:['取得したい資格を、期限付きで具体的に決めているか','逆算した学習計画を立て、実際に進捗を追えているか','「そのうち取ろう」で1年以上止まっていないか'] },
     { name:'所属店舗外体験', howto:'他店舗やイベントに月1回以上足を運び、自分の店との違いをメモして持ち帰りましょう。',
       checks:['月1回以上、実際に他店舗やイベントに足を運べているか','気づいた違いを、その場でメモに残せているか','持ち帰った気づきを、自分の現場で1つでも試したか'] },
-    { name:'店舗研修', howto:'新しい技術やプログラムを、お客様役を立てて反復練習する場を定期的に設けましょう。',
+    { employedOnly:true, name:'店舗研修', howto:'新しい技術やプログラムを、お客様役を立てて反復練習する場を定期的に設けましょう。',
       checks:['お客様役を立てた反復練習を、定期的に行えているか','練習を録画・記録して、後から振り返っているか','練習の成果を、実際のお客様対応で使えているか'] },
     { name:'勉強会・練習会', howto:'週1回30分でもいいので、テーマを決めてチームで技術や知識を教え合う時間を作りましょう。',
       checks:['週1回30分、実際に時間を確保できているか','教える側にも回り、人に説明する経験を積んでいるか','学んだことを、その週のうちに現場で試しているか'] }
+  ],
+  mvv: [
+    { name:'MVVを書き出す', howto:'ミッション(何のために)・ビジョン(何年後にどうなりたいか)・バリュー(大事にする考え方)を、それぞれ1文で書き、半年に1回見直しましょう。',
+      checks:['M・V・Vを、それぞれ1文で書けているか','ビジョンに、期限が入っているか','半年に1回、書いたものを見直しているか'] },
+    { name:'MVVを人に話す', howto:'書き出したMVVを、信頼できる人に3分で話してみましょう。うまく話せないところが、まだ言葉になっていないところです。',
+      checks:['実際に、誰かに話してみたか','話したあと、言葉を直したか','日々の判断で、バリューを思い出せているか'] }
   ],
   belief: [
     { name:'人生計画', howto:'半年に1回、これまでの人生の転機を年表にし、これからの5年・10年を逆算して書き出してみましょう。',
@@ -918,13 +1105,19 @@ const clusterTools = {
       checks:['3ヶ月に1回以上、実際に参加できているか','得た気づきを、その場で言語化してメモしているか','気づきを、自分の仕事に1つでも活かせたか'] },
     { name:'プロジェクト', howto:'新しい企画やチームプロジェクトに、年に1回以上は手を挙げて関わってみましょう。',
       checks:['年1回以上、自分から手を挙げて関わっているか','与えられた役割以上の貢献をしようとしているか','プロジェクトの成果を、自分の言葉で語れるか'] },
-    { name:'役職制度', howto:'今の役割より一歩上のポジションを目標にし、そのために必要な経験を上司と一緒にリストアップしましょう。',
+    { employedOnly:true, name:'役職制度', howto:'今の役割より一歩上のポジションを目標にし、そのために必要な経験を上司と一緒にリストアップしましょう。',
       checks:['一歩上のポジションに必要な経験を、具体的にリストアップしているか','そのリストに沿って、実際に行動できているか','上司と、キャリアの話を定期的にしているか'] },
     { name:'経営勉強会', howto:'月1回、売上・利益・コストなど経営に関わる数字をチームで一緒に読み解く時間を作りましょう。',
       checks:['月1回、経営に関わる数字を実際に読み解けているか','売上・利益・コストの関係を、自分の言葉で説明できるか','学んだ視点を、自分の現場の判断に活かせているか'] }
   ]
 };
 const universalTools = [
+  { name:'長期目的・目標設定用紙', howto:'「何のために、誰のために」という目的を先に書き、そのうえで期限つきの目標と、そこまでの道のりを1枚にまとめましょう(原田メソッド)。',
+    checks:['目標だけでなく、「何のため・誰のため」の目的まで書けているか','目標に、期限と数字が入っているか','書いた用紙を、目につく場所に置いて読み返しているか'] },
+  { name:'オープンウィンドウ64', howto:'9×9のマスの中心に目標を書き、それを支える8つの要素と、要素ごとの具体的な行動8つずつを書き出しましょう。大谷翔平選手が高校時代に使ったことでも知られています(原田メソッド)。',
+    checks:['81マスを、最後まで埋め切れているか','技術だけでなく、心・体・生活の要素も入っているか','書いた行動のうち、今週やるものを1つ決めているか'] },
+  { name:'ルーティンチェック表', howto:'毎日続けたい小さな習慣を5〜10個決め、できた日に印をつけて記録しましょう(原田メソッド)。',
+    checks:['毎日の習慣を、具体的な行動として決めているか','できた日・できなかった日を、毎日記録できているか','1ヶ月続けて、できなかった理由を振り返っているか'] },
   { name:'日誌', howto:'毎日5分、「今日やったこと・気づき・明日への一言」を3行で書きましょう。',
     checks:['毎日、実際に書けているか(週に1日も欠かさず)','「やったこと」だけでなく「気づき」まで書けているか','3日坊主で終わらせず、1ヶ月以上続けられているか'] },
   { name:'週誌', howto:'週末に日誌を読み返し、その週の学びを1つにまとめましょう。',
@@ -964,7 +1157,7 @@ function evaluateSelfCheck(){
   } else if(pct >= 50){
     verdict = '半分程度は実行できていますが、「知っている」と「本当にやっている」の間には、まだ差があります。チェックが付かなかった項目の中から、今週中に1つだけ着手してください。全部を一度にやろうとしないことが、続けるコツです。';
   } else {
-    verdict = '正直に言います。ここまで読んで「いいこと言うな」と思っただけで、実際の行動にはほとんど移せていないようです。知識と行動の差、それがあなたの停滞の正体です。今日、チェックが付かなかった項目から1つだけ選んで、今すぐ着手してください。';
+    verdict = '「知っている」ことと「やっている」ことの間に、まだ大きな差があるようです。でも、それに気づけたこと自体が最初の一歩です。今日、チェックが付かなかった項目から1つだけ選んで、今すぐ着手してください。';
   }
 
   const otherEl = document.getElementById('selfCheckOther');
@@ -984,16 +1177,23 @@ function evaluateSelfCheck(){
 
 
 const treeStructure = [
-  { label:'Value', axisClass:'value', children: [
+  { label:'軸 — ありたい姿', axisClass:'vision', children: [
+      { label:'MVV', leaves:['mission_sense','vision_clarity','value_clarity'] },
+      { label:'MVVの源泉', children: [
+          { label:'後天的', leaves:['experience','fiction','era'] },
+          { label:'先天的', leaves:['instinct','personality'] }
+      ]}
+  ]},
+  { label:'力 — できること', axisClass:'value', children: [
       { label:'基礎力', children: [
           { label:'地頭', children: [
               { label:'処理力', leaves:['verbal','numeric'] },
               { label:'思考力', leaves:['logical','creative'] }
           ]},
-          { label:'competency', children: [
+          { label:'対人・対自己・対課題', children: [
               { label:'対人能力', leaves:['affinity','collaboration','leadership'] },
-              { label:'対自己能力', leaves:['emotion_control','self_esteem','persistence'] },
-              { label:'対課題能力', leaves:['problem_finding','planning','execution'] }
+              { label:'対自己能力', leaves:['emotion_control','self_esteem','persistence','toughness'] },
+              { label:'対課題能力', leaves:['problem_finding','planning','execution','reflection','hypothesis'] }
           ]}
       ]},
       { label:'専門力', children: [
@@ -1001,16 +1201,10 @@ const treeStructure = [
           { label:'技術', leaves:['skill_expert','skill_service','skill_business'] }
       ]}
   ]},
-  { label:'Vision', axisClass:'vision', children: [
-      { label:'価値観信念', children: [
-          { label:'後天的', leaves:['experience','fiction','era'] },
-          { label:'先天的', leaves:['instinct','personality'] }
-      ]},
-      { label:'環境適応', children: [
-          { label:'自信', leaves:['self_esteem_env','self_efficacy','self_importance'] },
-          { label:'好奇心', leaves:['curiosity_knowledge','growth_feeling'] },
-          { label:'当事者意識', leaves:['crisis_sense','mission_sense'] }
-      ]}
+  { label:'心の土台 — 環境適応', axisClass:'vision', children: [
+      { label:'自信', leaves:['self_esteem_env','self_efficacy','self_importance'] },
+      { label:'好奇心', leaves:['curiosity_knowledge','growth_feeling'] },
+      { label:'当事者意識', leaves:['crisis_sense'] }
   ]}
 ];
 
@@ -1019,6 +1213,7 @@ const treeStructure = [
 // ============================
 const flow = [];
 flow.push({ type:'question', phase:'p1', field:'concern', data: concernQ });
+flow.push({ type:'question', phase:'p1', field:'stage', data: stageQ });
 flow.push({ type:'question', phase:'p1', field:'ideal', data: idealQ });
 flow.push({ type:'question', phase:'p2', field:'work', data: workQ });
 flow.push({ type:'question', phase:'p2', field:'life', data: lifeQ });
@@ -1029,6 +1224,7 @@ flow.push({ type:'p3intro', phase:'p3' });
 leafQuestions.forEach((lq, i)=>{
   flow.push({ type:'leaf', phase:'p3', leaf: lq, headerIdx: i });
 });
+TYPE_QS.forEach((tq, i)=>{ flow.push({ type:'typeq', phase:'p4', idx:i }); });
 flow.push({ type:'freeform', phase:'p3' });
 
 const answersStore = {};
@@ -1043,6 +1239,8 @@ const subLabel = document.getElementById('subLabel');
 
 function clusterOf(key){ return leafQuestions.find(d=>d.key===key).cluster; }
 const VALUE_CLUSTERS = ['jiatama','competency','expertise'];
+// 対自己の力は、仲間に肩代わりしてもらえないので「自分で育てる」側で書く
+const SELF_GROWN = ['emotion_control','self_esteem','persistence','toughness'];
 function axisOfCluster(cluster){ return VALUE_CLUSTERS.indexOf(cluster) !== -1 ? 'value' : 'vision'; }
 function leafLabel(key){ return leafQuestions.find(d=>d.key===key).label; }
 function scoreOutOf5(key){ return ((leafScores[key] / 3) * 5).toFixed(1); }
@@ -1174,6 +1372,7 @@ function renderStep(){
     card.innerHTML = `
       <div class="question">理想と現状のギャップ</div>
       <div class="info-box">
+        <div class="row">今の立場 — <b>${answersStore.stageLabel}</b></div>
         <div class="row">理想 — <b>${answersStore.idealLabel}</b></div>
         <div class="row">今の仕事 — <b>${answersStore.workLabel}</b></div>
         <div class="row">プライベート — <b>${answersStore.lifeLabel}</b></div>
@@ -1193,9 +1392,9 @@ function renderStep(){
     card.innerHTML = `
       <div class="time-badge">所要時間の目安 — 約5分</div>
       <div class="question">本当のボトルネックはどこか</div>
-      <p class="info-text">多くの人は、キャリアの悩みを「知識や経験が足りないから」「環境が合わないから」と考えがちです。でも実際は、地頭・対人力・専門性・価値観・環境適応力など、もっと多くの要素が絡み合っています。<br><br>ここから31の質問で、あなたの本質的な伸びしろと、すでにある強みを両方明らかにしていきます。</p>
+      <p class="info-text">多くの人は、キャリアの悩みを「知識や経験が足りないから」「環境が合わないから」と考えがちです。でも実際は、地頭・対人力・専門性・価値観・環境適応力など、もっと多くの要素が絡み合っています。<br><br>ここから${leafQuestions.length}の質問で、あなたの本質的な伸びしろと、すでにある強みを両方明らかにしていきます。</p>
       <p class="intuition-hint">難しく考えず、パッと浮かんだ直感で選んでみてください。考えすぎると、かえって"素の自分"から遠ざかってしまいます。</p>
-      <button class="next-btn" id="nextBtn">診断をはじめる(全31問)</button>
+      <button class="next-btn" id="nextBtn">診断をはじめる(全${leafQuestions.length}問)</button>
     `;
     document.getElementById('nextBtn').addEventListener('click', goNext);
     return;
@@ -1210,15 +1409,6 @@ function renderStep(){
       <div class="freeform-field">
         <label>年齢</label>
         <input type="number" id="ffAge" placeholder="例: 24">
-      </div>
-      <div class="freeform-field">
-        <label>性別</label>
-        <select id="ffGender">
-          <option value="">選択しない</option>
-          <option value="男性">男性</option>
-          <option value="女性">女性</option>
-          <option value="回答しない">回答しない</option>
-        </select>
       </div>
       <div class="freeform-field">
         <label>年収(目安で構いません)</label>
@@ -1259,7 +1449,6 @@ function renderStep(){
     `;
     document.getElementById('nextBtn').addEventListener('click', ()=>{
       answersStore.age = document.getElementById('ffAge').value;
-      answersStore.gender = document.getElementById('ffGender').value;
 
       const incomeChecked = document.querySelector('input[name="ffIncomeRange"]:checked');
       answersStore.income = incomeChecked ? incomeChecked.getAttribute('data-label') : '';
@@ -1289,11 +1478,36 @@ function renderStep(){
     return;
   }
 
+  if(s.type === 'typeq'){
+    const tq = TYPE_QS[s.idx];
+    phaseLabel.textContent = '第四章 — あなたのタイプ';
+    subLabel.textContent = '';
+    card.innerHTML = `
+      <div class="qeyebrow">${String(s.idx+1).padStart(2,'0')}</div>
+      <div class="remaining-badge">残り ${TYPE_QS.length - s.idx} 問</div>
+      <div class="question">${tq.q}</div>
+      <div class="info-box">
+        <div class="row">A — <b>${tq.a}</b></div>
+        <div class="row">B — <b>${tq.b}</b></div>
+      </div>
+      <div class="answers">
+        ${TYPE_CHOICES.map((c,i)=>`<div class="answer" data-idx="${i}">${c.t}</div>`).join('')}
+      </div>
+    `;
+    card.querySelectorAll('.answer').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        answersStore.typeAns = answersStore.typeAns || [];
+        answersStore.typeAns[s.idx] = TYPE_CHOICES[el.getAttribute('data-idx')].v;
+        goNext();
+      });
+    });
+    return;
+  }
+
   if(s.type === 'leaf'){
     const lq = s.leaf;
-    const axis = axisOfCluster(lq.cluster);
     const remaining = leafQuestions.length - s.headerIdx;
-    phaseLabel.textContent = '第三章 — 課題発見 (' + (axis === 'value' ? 'Value' : 'Vision') + ')';
+    phaseLabel.textContent = '第三章 — 課題発見 (' + clusterLabels[lq.cluster] + ')';
     subLabel.textContent = lq.label;
     card.innerHTML = `
       <div class="qeyebrow">${String(s.headerIdx+1).padStart(2,'0')}</div>
@@ -1359,7 +1573,7 @@ function renderTree(coreKey, topKey){
 }
 
 function computeClusterAverages(){
-  const clusters = ['jiatama','competency','expertise','belief','adaptation'];
+  const clusters = ['mvv','jiatama','competency','expertise','belief','adaptation'];
   const avg = {};
   clusters.forEach(c=>{
     const leaves = leafQuestions.filter(d=>d.cluster===c);
@@ -1371,8 +1585,8 @@ function computeClusterAverages(){
 }
 
 function buildRadarSVG(avg){
-  const axes = ['jiatama','competency','expertise','belief','adaptation'];
-  const labels = { jiatama:'地頭', competency:'対人・自己・課題', expertise:'専門力', belief:'価値観信念', adaptation:'環境適応' };
+  const axes = ['mvv','jiatama','competency','expertise','belief','adaptation'];
+  const labels = { mvv:'MVV', jiatama:'地頭', competency:'対人・自己・課題', expertise:'専門力', belief:'MVVの源泉', adaptation:'心の土台' };
   const cx=150, cy=155, maxR=92;
   const angleStep = (2*Math.PI)/axes.length;
   function pt(i, val){
@@ -1387,11 +1601,10 @@ function buildRadarSVG(avg){
   }).join('');
   const axisDecor = axes.map((k,i)=>{
     const edge = pt(i, 5);
-    const labelPt = pt(i, 6.15);
-    const scorePt = pt(i, 6.9);
+    const labelPt = pt(i, 6.4);
     return `<line x1="${cx}" y1="${cy}" x2="${edge[0]}" y2="${edge[1]}" stroke="#332E27" stroke-width="1"/>
       <text x="${labelPt[0]}" y="${labelPt[1]}" font-size="9.5" text-anchor="middle" fill="#E4D7AE" font-weight="500" font-family="Shippori Mincho, serif">${labels[k]}</text>
-      <text x="${scorePt[0]}" y="${scorePt[1]}" font-size="9" text-anchor="middle" fill="#948C7A">${avg[k].toFixed(1)}/5</text>`;
+      <text x="${labelPt[0]}" y="${labelPt[1] + 11}" font-size="9" text-anchor="middle" fill="#948C7A">${avg[k].toFixed(1)}/5</text>`;
   }).join('');
   return `<svg viewBox="0 0 300 340" width="100%" style="max-width:300px;display:block;margin:0 auto;">
     ${rings}
@@ -1400,8 +1613,92 @@ function buildRadarSVG(avg){
   </svg>`;
 }
 
+// PDC: どこで止まっているか。C(チェック)、P、Dの順で、同点なら前を選ぶ
+const PDC_PARTS = [
+  { k:'C', name:'C — チェック', keys:['reflection','hypothesis'],
+    msg:'<b>C(チェック)で止まっています。</b>やったことを振り返り、次の計画を直すところが弱い状態です。日誌に「次に変えること」を1行だけ書く習慣から始めましょう。' },
+  { k:'P', name:'P — 計画', keys:['planning'],
+    msg:'<b>P(計画)で止まっています。</b>やりたいことはあっても、期限と手順に落とし込めていない状態です。目標を「今月・今週・今日」に分けて書き出しましょう。' },
+  { k:'D', name:'D — 実行', keys:['execution','persistence'],
+    msg:'<b>D(実行)で止まっています。</b>計画は立てられても、動き出す・続けるところで止まっています。計画の最初の一歩を、5分でできる大きさにしましょう。' }
+];
+function pdcScores(scores){
+  return PDC_PARTS.map(p => ({ part:p, avg: p.keys.reduce((a,k)=>a+scores[k],0) / p.keys.length }));
+}
+function pdcStuck(scores){
+  const ps = pdcScores(scores);
+  let low = null;
+  ps.forEach(x => { if(x.avg < 3 && (!low || x.avg < low.avg)) low = x; });
+  return low ? low.part : null;
+}
+function buildMvvPdc(coreKey, topKey){
+  const mvvKeys = ['mission_sense','vision_clarity','value_clarity'];
+  const mvvLow = mvvKeys.filter(k => leafScores[k] < 3);
+  const mvvMsg = mvvLow.length === 0
+    ? '<b>ミッション・ビジョン・バリューを、自分の言葉で語れる状態です。</b>この軸があるから、計画も迷わずに立てられます。'
+    : `<b>まだ言葉になりきっていないのは、${mvvLow.map(leafLabel).map(l=>'「'+l+'」').join('')}です。</b>MVVは、キャリアの羅針盤です。ここがはっきりすると、何を計画し、何を振り返ればいいかが決まります。`;
+  const stuck = pdcStuck(leafScores);
+  const pdcMsg = stuck ? stuck.msg : '<b>P・D・Cが回っています。</b>このサイクルを回し続けることが、MVVに近づくいちばんの道です。';
+  const pdcRows = pdcScores(leafScores).sort((a,b)=>'PDC'.indexOf(a.part.k)-'PDC'.indexOf(b.part.k)).map(x => `
+    <div class="leaf-row${stuck && stuck.k === x.part.k ? ' core' : ''}">
+      <span class="leaf-name">${x.part.name}</span>
+      <div class="leaf-track"><div class="leaf-fill ${stuck && stuck.k === x.part.k ? 'core' : 'value'}" style="width:${Math.round(x.avg/3*100)}%"></div></div>
+      <span class="leaf-score">${(x.avg/3*5).toFixed(1)}/5</span>
+    </div>`).join('');
+  return `
+    <div class="mp-box">
+      <div class="mp-title">MVV — 進む方向を語れるか</div>
+      ${mvvKeys.map(k => leafRowHtml(k, coreKey, topKey, 'vision')).join('')}
+      <p>${mvvMsg}</p>
+      <div class="mp-title">PDC — どこで止まっているか</div>
+      ${pdcRows}
+      <p>${pdcMsg}</p>
+    </div>`;
+}
+
+function typeGrid(table, pick, rows){
+  return '<div class="tg">' + rows.map(k => `<div class="tg-cell${k === pick ? ' on' : ''}">${table[k].name}</div>`).join('') + '</div>';
+}
+function buildTypeReveal(){
+  const tp = decideTypes(answersStore.typeAns || []);
+  const st = STYLE_TYPES[tp.style], rl = ROLE_TYPES[tp.role];
+  const isLeader = tp.role === 'joshu' || tp.role === 'shihan';
+  const leadNote = isLeader
+    ? `あなたのリーダーシップの形は、<b>${st.lead}</b>です。`
+    : `今は支える側に力が出るタイプです。でも、リーダーになれないわけではありません。もしリーダーを任されたら、あなたらしい形は<b>${st.lead}</b>です。`;
+  return `
+    <div class="type-reveal">
+      <div class="type-kicker">YOUR TYPE</div>
+      <div class="type-name"><span class="nw">${st.name}</span> × <span class="nw">${rl.name}</span></div>
+      <div class="type-sub">— ${st.en} × ${rl.en} —</div>
+      <div class="type-pair">
+        <div class="tp-col">
+          <div class="tp-head">関わり方<span>${st.en}</span></div>
+          ${typeGrid(STYLE_TYPES, tp.style, ['hayate','taiyo','meikyo','hidamari'])}
+          <div class="tp-axes">${st.axes}</div>
+          <p class="type-desc">${st.desc}</p>
+        </div>
+        <div class="tp-col">
+          <div class="tp-head">役割<span>${rl.en}</span></div>
+          ${typeGrid(ROLE_TYPES, tp.role, ['joshu','shihan','gunshi','tatsujin'])}
+          <div class="tp-axes">${rl.axes}</div>
+          <p class="type-desc">${rl.desc}</p>
+        </div>
+      </div>
+      <p class="type-desc">${leadNote}</p>
+      <p class="type-note">関わり方の4タイプは、心理学者メリルとリードの「ソーシャルスタイル」の考え方(自己主張と感情表出の2つの軸)をもとにしています。</p>
+    </div>`;
+}
+
 function buildBridge(coreKey, r){
   const concernLabel = answersStore.concernLabel;
+  const focus = answersStore.focus || [];
+  if(answersStore.noGap){
+    return `すべての問いで、いちばん上の答えを選んでいます。「${concernLabel}」「${answersStore.stageLabel}」のあなたにとくに大事なのは、${focus.slice(0,3).map(leafLabel).map(l=>'「'+l+'」').join('')}です。自己採点には限界があるので、まずは「${leafLabel(coreKey)}」を、まわりの人の目でも確かめてみてください。`;
+  }
+  if(focus.indexOf(coreKey) !== -1){
+    return `「${concernLabel}」と考える「${answersStore.stageLabel}」のあなたにとくに大事なのは、${focus.slice(0,3).map(leafLabel).map(l=>'「'+l+'」').join('')}などです。その中で、いちばん伸びしろがあるのが「${r.title}」でした。ここを伸ばすことが、望む方向へのいちばんの近道です。`;
+  }
   if(coreKey.indexOf('knowledge_') === 0 || coreKey.indexOf('skill_') === 0){
     return `最初は「${concernLabel}」という入り口だったけど、掘り下げてみると、確かに「${r.title}」という実力面に伸びしろがありそうです。ただしそれは、他の要素が土台にあってこそ活きてくる部分でもあります。`;
   }
@@ -1420,8 +1717,10 @@ function buildStrengthProse(topKey){
   const actions = leafActions[topKey] ? leafActions[topKey].strengthActions : [];
   return `
     <div class="prep">
-      <p>はっきり言います。「${label}」は、あなたが誇っていい、本物の武器です。ここを軽く見てはいけません。多くの人が一生かけても手に入れられないものを、あなたはすでに持っています。</p>
-      <p>ギャラップ社が45か国・120万人以上を対象に行った大規模な調査では、マネジャーが強みに注目したチームは、弱みばかりに注目したチームに比べて、やる気のある人とない人の比率が60対1にもなったのに対し、弱み重視のチームでは2対1にとどまったと報告されています。弱点の克服にエネルギーを使うより、強みを伸ばし切る方が、圧倒的に成果と充実感につながります。</p>
+      <p>${leafScores[topKey] === 3
+        ? `「${label}」は、あなたが誇っていい、本物の武器です。いちばん上の答えを選べるほど、自分でも手応えを感じている力です。ここを軽く見ないでください。`
+        : `今回の答えの中で、いちばん手応えがあるのが「${label}」です。まだ「武器」と呼べるほどではないかもしれませんが、伸ばせば強みに育つ、いちばんの候補です。`}</p>
+      <p>アメリカの調査会社ギャラップ社の研究でも、上司が強みに注目するチームほど、仕事に前向きな人が多いと報告されています(トム・ラス『ストレングス・ファインダー2.0』)。弱点を埋めることだけにエネルギーを使うより、強みを伸ばす方が、成果にも充実感にもつながりやすいのです。</p>
       <p>具体的には、${info.strengthText}</p>
       ${renderActionList(actions, 'gold')}
       <p>そしてこれは、あなた一人のためだけの力ではありません。この強みを、目の前のお客様、後輩、チーム、そして地域や社会にまで惜しみなく還元してください。強みを出し惜しみする人生と、使い切る人生とでは、周りに与えられる価値も、自分自身の充実感もまったく違います。「${label}」を武器に、堂々と、自分の人生を謳歌してください。</p>
@@ -1435,8 +1734,8 @@ function buildWeaknessProseValue(coreKey, coreCluster){
   const actions = leafActions[coreKey] ? leafActions[coreKey].weaknessActions : [];
   return `
     <div class="prep">
-      <p>今回の診断で見えてきたあなたの弱点は、「${label}」です。厳しいことを言いますが、この弱点を放置したまま「なんとなく頑張っている」つもりになっている限り、あなたが望む未来には届きません。まずこの事実を、正面から受け止めてください。</p>
-      <p>イギリスの研究者メレディス・ベルビンによるチーム研究では、どんな優秀な人にも「強みとセットになった、仕方のない弱さ」があり、それを一人でゼロにしようとするより、チーム全体で補い合う方がうまくいくことがわかっています。ただし、これは「何もしなくていい」という意味ではありません。放置していい弱点と、放置していい言い訳にしている弱点は別物です。</p>
+      <p>今回の診断で見えてきたあなたの弱点は、「${label}」です。目指す方向に進むうえで、ここが今いちばん足を引っぱりやすいところです。まずは、そのことを知っておいてください。</p>
+      <p>イギリスの研究者メレディス・ベルビンによるチーム研究では、どんな優秀な人にも「強みとセットになった、仕方のない弱さ」があり、それを一人でゼロにしようとするより、チーム全体で補い合う方がうまくいく、という考え方があります。ただし、これは「何もしなくていい」という意味ではありません。仲間に頼りながら、自分でも少しずつ育てていきましょう。</p>
       <p>${info.approach} また、日頃から「${clusterLabels[coreCluster]}」が得意なスタッフに、率直に頼ったり教えてもらったりする関係を、今週中に1つ作ってください。</p>
       ${renderActionList(actions, 'brick')}
       <p>「${label}」は、あなた一人の課題ではなく、チームで補強すればどうにでもなるものです。ただし、それは「今日、最初の一歩を動かした人」だけに与えられる結果です。</p>
@@ -1450,8 +1749,8 @@ function buildWeaknessProseVision(coreKey){
   const actions = leafActions[coreKey] ? leafActions[coreKey].weaknessActions : [];
   return `
     <div class="prep">
-      <p>今回の診断で見えてきたあなたの弱点は、「${label}」です。厳しいことを言いますが、ここは他の誰かに肩代わりしてもらうことができない領域です。「環境が変われば」「誰かに背中を押してもらえたら」という発想自体が、この弱点を放置する言い訳になっている可能性があります。</p>
-      <p>心理学者エドワード・デシとリチャード・ライアンの自己決定理論という研究によると、人が心から前向きに動ける「内発的な動機づけ」は、自分の内側にある自律性・有能感・つながりの感覚から生まれるとされています。他人から押しつけられた目標や価値観では、本当の意味でのやる気にはつながりません。だからこそ、これはあなた自身が今、向き合う以外に方法がないのです。</p>
+      <p>今回の診断で見えてきたあなたの弱点は、「${label}」です。ここは、他の誰かに肩代わりしてもらうことができない領域です。環境が変わるのを待つより、自分の手で少しずつ育てていくほうが、ずっと早く変わります。</p>
+      <p>心理学者エドワード・デシとリチャード・ライアンの自己決定理論という研究によると、人が心から前向きに動ける「内発的な動機づけ」は、自分の内側にある自律性・有能感・つながりの感覚から生まれるとされています。他人から押しつけられた目標や価値観では、本当の意味でのやる気にはつながりません。だからこそ、自分のペースで、自分の手で育てていく価値があるのです。</p>
       <p>${info.approach}</p>
       ${renderActionList(actions, 'brick')}
       <p>「${label}」は、今はまだ小さくても、自分のペースで育てていく領域です。ただし「いつか」ではなく「今日」から始めてください。先延ばしにした分だけ、望む未来は遠ざかります。</p>
@@ -1482,7 +1781,7 @@ function buildRealityCheck(coreKey){
   if(effortScore >= threshold){
     return `
       <div class="reality-box">
-        <div class="rtitle">現実を直視してください — その上で、あなたへ</div>
+        <div class="rtitle">理想と、今の取り組みの距離</div>
         <p>あなたは「${future}」という未来に対して、すでに正しい姿勢で取り組めています。「${mindsetLabel}」「${volumeLabel}」という状態は、実は多くの人ができていないことです。${deadlineNote}ここは素直に評価すべきところです。</p>
         <p>ただし、油断は禁物です。今回見えた伸びしろ(「${label}」)に、今の努力と同じ本気度で向き合ってください。それができれば、あなたの未来は確実に近づきます。</p>
       </div>
@@ -1491,10 +1790,10 @@ function buildRealityCheck(coreKey){
 
   return `
     <div class="reality-box">
-      <div class="rtitle">現実を直視してください</div>
-      <p>あなたは「${future}」という未来を望んでいます。しかし今の取り組みは、「${mindsetLabel}」「${volumeLabel}」という状態です。${deadlineNote}正直に言えば、この意識とこの量では、その未来には届きません。</p>
-      <p>悩んでいる本当の理由は、環境でも才能でもなく、目標に見合った行動量に達していない、ただそれだけの場合がほとんどです。「頑張っているつもり」と「目標から逆算して本来必要な努力量」の間には、大きな差があります。その差を埋めない限り、悩みは形を変えて何度でも戻ってきます。</p>
-      <p>言い訳を並べる前に、まず今日から変えられることが必ずあります。この後に示す「${label}」への取り組みを、今日中に1つだけ具体的に始めてください。動き出した人にだけ、景色は変わります。</p>
+      <div class="rtitle">理想と、今の取り組みの距離</div>
+      <p>あなたは「${future}」という未来を望んでいます。しかし今の取り組みは、「${mindsetLabel}」「${volumeLabel}」という状態です。${deadlineNote}今の意識と量のままだと、その未来までは、まだ距離がありそうです。</p>
+      <p>悩んでいる本当の理由は、環境でも才能でもなく、目標に見合った行動量に達していない、ただそれだけの場合がほとんどです。「頑張っているつもり」と「目標から逆算して本来必要な努力量」の間には、大きな差があります。その差を少しずつ埋めていくことが、悩みを根本から軽くしていきます。</p>
+      <p>今日から変えられることが、必ずあります。この後に示す「${label}」への取り組みを、今日中に1つだけ具体的に始めてください。動き出した人にだけ、景色は変わります。</p>
     </div>
   `;
 }
@@ -1525,21 +1824,17 @@ async function renderResult(){
   subLabel.textContent = '';
   renderProgress();
 
-  let coreKey = leafQuestions[0].key;
-  let minScore = Infinity;
-  let topKey = leafQuestions[0].key;
-  let maxScore = -Infinity;
-  leafQuestions.forEach(d=>{
-    if(leafScores[d.key] < minScore){ minScore = leafScores[d.key]; coreKey = d.key; }
-    if(leafScores[d.key] > maxScore){ maxScore = leafScores[d.key]; topKey = d.key; }
-  });
+  const pick = pickCoreAndTop(leafScores, leafQuestions.map(d=>d.key), answersStore.concern, answersStore.stage);
+  const coreKey = pick.coreKey, topKey = pick.topKey;
+  answersStore.noGap = pick.noGap;
+  answersStore.focus = pick.focus;
 
   const coreCluster = clusterOf(coreKey);
-  const coreAxis = axisOfCluster(coreCluster);
+  const coreAxis = SELF_GROWN.indexOf(coreKey) !== -1 ? 'vision' : axisOfCluster(coreCluster);
   const hasProfileData = (answersStore.age && String(answersStore.age).trim().length > 0)
     || (answersStore.income && answersStore.income.trim().length > 0)
     || (answersStore.achievement && answersStore.achievement.trim().length > 0)
-    || (answersStore.qualification && answersStore.qualification.trim().length > 0)
+    || (answersStore.qualification && answersStore.qualification !== '特になし')
     || (answersStore.futureVision && answersStore.futureVision.trim().length > 0);
 
   let aiText = null;
@@ -1632,9 +1927,10 @@ async function fetchPersonalizedAdvice(topKey, coreKey, coreAxis){
 
   const tb = getTopBottomLeaves(3);
   const clusterAvg = computeClusterAverages();
-  const clusterSummary = 'jiatama(地頭)=' + clusterAvg.jiatama.toFixed(1) + '/5, competency(対人対自己対課題)=' + clusterAvg.competency.toFixed(1) + '/5, expertise(専門力)=' + clusterAvg.expertise.toFixed(1) + '/5, belief(価値観信念)=' + clusterAvg.belief.toFixed(1) + '/5, adaptation(環境適応)=' + clusterAvg.adaptation.toFixed(1) + '/5';
-  const dominantCluster = getDominantCluster(clusterAvg);
-  const typeName = typeArchetypes[dominantCluster].name + '(' + typeArchetypes[dominantCluster].sub + ')';
+  const clusterSummary = Object.keys(clusterAvg).map(k => clusterLabels[k] + '=' + clusterAvg[k].toFixed(1) + '/5').join(', ');
+  const tp = decideTypes(answersStore.typeAns || []);
+  const st = STYLE_TYPES[tp.style], rl = ROLE_TYPES[tp.role];
+  const typeName = st.name + ' × ' + rl.name + '(関わり方は「' + st.name + '」=' + st.axes + '、役割は「' + rl.name + '」=' + rl.axes + ')';
 
   const sharedFields = {
     topLabel: topLabel,
@@ -1645,13 +1941,16 @@ async function fetchPersonalizedAdvice(topKey, coreKey, coreAxis){
     bottomLeaves: tb.bottom.join('、'),
     clusterSummary: clusterSummary,
     concern: answersStore.concernLabel || '未回答',
+    stage: answersStore.stageLabel || '未回答',
+    focusLabels: (answersStore.focus || []).map(leafLabel).join('、') || '未回答',
+    mvvState: ['mission_sense','vision_clarity','value_clarity'].map(k => leafLabel(k) + '=' + scoreOutOf5(k) + '/5').join('、'),
+    pdcState: (pdcStuck(leafScores) || { name:'止まっているところはない' }).name,
     ideal: answersStore.idealLabel || '未回答',
     work: answersStore.workLabel || '未回答',
     life: answersStore.lifeLabel || '未回答',
     effortMindset: answersStore.effortMindsetLabel || '未回答',
     effortVolume: answersStore.effortVolumeLabel || '未回答',
     age: answersStore.age || '未回答',
-    gender: answersStore.gender || '未回答',
     income: answersStore.income || '未回答',
     achievement: answersStore.achievement || '未回答',
     qualification: answersStore.qualification || '未回答',
@@ -1661,80 +1960,28 @@ async function fetchPersonalizedAdvice(topKey, coreKey, coreAxis){
     deadline: answersStore.deadline || '未回答'
   };
 
-  try{
-    const response = await fetch('/api/personalize', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(sharedFields)
-    });
-    if(!response.ok){ throw new Error('proxy not available (status ' + response.status + ')'); }
-    const data = await response.json();
-    if(!data.message){ throw new Error('empty proxy response'); }
-    return data.message;
-  } catch(proxyError){
-    const prompt = buildComprehensivePrompt(sharedFields);
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-6",
-        max_tokens: 1200,
-        messages: [{ role: "user", content: prompt }]
-      })
-    });
-    if(!response.ok){
-      const errBody = await response.text().catch(function(){ return ''; });
-      throw new Error('direct API call failed (status ' + response.status + '): ' + errBody);
-    }
-    const data = await response.json();
-    if(!data.content || !Array.isArray(data.content)){
-      throw new Error('unexpected API response shape: ' + JSON.stringify(data).slice(0, 200));
-    }
-    const text = data.content.map(function(item){ return item.type === "text" ? item.text : ""; }).filter(Boolean).join("\n");
-    const trimmed = text.trim();
-    if(!trimmed){ throw new Error('empty response'); }
-    return trimmed;
-  }
-}
-
-function buildComprehensivePrompt(f){
-  return 'あなたは、パーソナルトレーナーのキャリアを本気で考える、鋭い洞察力を持つコーチです。以下の情報をもとに、日本語で3段落構成の診断コメントを書いてください。\n\n'
-    + '【1段落目】回答パターンから読み取れる、この人の性格・行動特性の核心を言い当ててください。この人は診断上「' + f.typeName + '」というタイプに分類されています。「あなたは〜というところがあります」という形で、読んだ本人が「確かに当たっている」と感じるような、具体的で的確な洞察にしてください。一般論ではなく、下記の「特に高いスコアの項目」「特に低いスコアの項目」を根拠に、なぜそう言えるのか、そしてなぜこのタイプに当てはまるのかが伝わるように書いてください。\n\n'
-    + '【2段落目】年齢・年収・実績・資格を、必ず1つずつ具体的に取り上げて評価してください。良い点は良いと明確に認め、物足りない点は物足りないとはっきり指摘してください。実績や資格が充実している場合は、その水準の高さを正当に評価した上で、それでもなお伸ばすべき点を指摘してください。逆に乏しい場合は、率直に指摘してください。全体として、この年齢・実績にふさわしいレベルにあるかを、辛口かつ公正に評価してください。「無理」「一生」など、可能性を完全に否定する断定表現は使わないでください。もし「その他の学位」が記入されている場合は、その専門性を今のキャリアにどう活かせるか、具体的なヒントを必ず1つ盛り込んでください。\n\n'
-    + '【3段落目】上記を踏まえ、本人が思い描く未来像に対して、強みがどう追い風になるか、弱点や現在地とどう向き合うべきかを、具体的な行動とともに述べてください。必要な努力量を評価する際は、未来像がどれだけ野心的か(大きな目標か、控えめな目標か)と、下記の期限までの残り時間の両方を考慮してください。同じ努力量でも、目標が控えめで期限に余裕があれば十分な場合があり、目標が大きい、または期限が近ければ全く足りない場合があります。この点を機械的にではなく、内容を読んで判断してください。\n\n'
-    + '【診断で分かった特に高いスコアの項目(上位3つ)】' + f.topLeaves + '\n'
-    + '【診断で分かった特に低いスコアの項目(下位3つ)】' + f.bottomLeaves + '\n'
-    + '【5領域の平均バランス(5点満点)】' + f.clusterSummary + '\n'
-    + '【最終的な本質的伸びしろ】' + f.coreLabel + '(' + f.strategyNote + ')\n'
-    + '【最初に選んだキャリアの悩み】' + f.concern + '\n'
-    + '【本当はどうしたいか】' + f.ideal + '\n'
-    + '【今の仕事の状態】' + f.work + '\n'
-    + '【プライベートとのバランス】' + f.life + '\n'
-    + '【目標への意識】' + f.effortMindset + '\n'
-    + '【投下している努力量】' + f.effortVolume + '\n'
-    + '【年齢】' + f.age + '\n'
-    + '【性別】' + f.gender + '\n'
-    + '【年収】' + f.income + '\n'
-    + '【実績】' + f.achievement + '\n'
-    + '【資格】' + f.qualification + '\n'
-    + '【国家資格の保有】' + f.hasNationalQualification + '(国家資格を持っている場合は、その専門性と信頼性を高く評価してください。民間資格のみ、または資格なしの場合は、その点も踏まえて評価してください)\n'
-    + '【その他の学位(選択肢にないもの)】' + (f.otherDegree || 'なし') + '\n'
-    + '【思い描く理想の未来像】' + f.futureVision + '\n'
-    + '【その未来像の実現期限】' + f.deadline + '\n\n'
-    + '前置きや見出しは不要で、本文のみを出力してください。専門用語は避け、自然な話し言葉にしてください。';
+  const response = await fetch('/api/personalize', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(sharedFields)
+  });
+  if(!response.ok){ throw new Error('proxy not available (status ' + response.status + ')'); }
+  const data = await response.json();
+  if(!data.message){ throw new Error('empty proxy response'); }
+  return data.message;
 }
 
 function finishResultRender(coreKey, topKey, coreCluster, coreAxis, aiText, aiFailed, hasProfileData){
   const r = leafInfo[coreKey];
   const bridge = buildBridge(coreKey, r);
   const realityCheck = buildRealityCheck(coreKey);
-  const weaknessHtml = (coreAxis === 'value')
+  const weaknessHtml = answersStore.noGap
+    ? `<div class="prep"><p>今回は、はっきりした弱点は見つかりませんでした。ただ、これは自分で自分を採点した結果です。満点の自己評価は、まだ気づいていない課題が隠れているサインでもあります。</p><p>${leafInfo[coreKey].approach}</p></div>`
+    : (coreAxis === 'value')
     ? buildWeaknessProseValue(coreKey, coreCluster)
     : buildWeaknessProseVision(coreKey);
   const clusterAvg = computeClusterAverages();
   const radarSVG = buildRadarSVG(clusterAvg);
-  const dominantCluster = getDominantCluster(clusterAvg);
-  const type = typeArchetypes[dominantCluster];
 
   let aiReportHtml = '';
   if(hasProfileData){
@@ -1754,15 +2001,11 @@ function finishResultRender(coreKey, topKey, coreCluster, coreAxis, aiText, aiFa
 
   card.innerHTML = `
     <div class="result">
-      <div class="start-point">最初の入口 — <b>${answersStore.concernLabel}</b> ／ 理想 — <b>${answersStore.idealLabel}</b></div>
+      <div class="start-point">最初の入口 — <b>${answersStore.concernLabel}</b> ／ 立場 — <b>${answersStore.stageLabel}</b> ／ 理想 — <b>${answersStore.idealLabel}</b></div>
 
-      <div class="type-reveal">
-        <div class="type-kicker">YOUR TYPE</div>
-        <div class="type-name">${type.name}</div>
-        <div class="type-sub">— ${type.sub} —</div>
-        <p class="type-desc">${type.desc}</p>
-      </div>
+      ${buildTypeReveal()}
 
+      ${buildMvvPdc(coreKey, topKey)}
       <h2>${r.title}</h2>
 
       <div class="radar-section">
@@ -1778,8 +2021,8 @@ function finishResultRender(coreKey, topKey, coreCluster, coreAxis, aiText, aiFa
 
       <div class="badge-block weak">
         <div class="badge-header">
-          <span class="badge-label weak">あなたの弱点</span>
-          <div class="badge-title">${leafLabel(coreKey)} <span class="badge-score">${scoreOutOf5(coreKey)}/5点</span></div>
+          <span class="badge-label weak">${answersStore.noGap ? '次に磨く力' : 'あなたの弱点'}</span>
+          <div class="badge-title">${leafLabel(coreKey)} ${answersStore.noGap ? '' : `<span class="badge-score">${scoreOutOf5(coreKey)}/5点</span>`}</div>
         </div>
         ${weaknessHtml}
       </div>
@@ -1793,13 +2036,13 @@ function finishResultRender(coreKey, topKey, coreCluster, coreAxis, aiText, aiFa
       </div>
 
       <div class="tree">
-        <div class="tree-title">詳細スコア — 全31項目・5点満点</div>
+        <div class="tree-title">詳細スコア — 全${leafQuestions.length}項目・5点満点</div>
         ${renderTree(coreKey, topKey)}
       </div>
 
       <div class="next-step">
         <span class="label">合わせて活用したい取り組み — ${clusterLabels[coreCluster]}全般</span>
-        ${renderToolList(clusterTools[coreCluster])}
+        ${renderToolList(clusterTools[coreCluster].filter(t => answersStore.stage === 'owner' ? !t.employedOnly : !t.ownerOnly))}
       </div>
 
       <div class="universal-box">
