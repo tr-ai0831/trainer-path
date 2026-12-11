@@ -130,15 +130,16 @@ const NO_CERT_GENRES = ['税金・保険', '法律・コンプライアンス'];
 const EXPERT_NOTE = '税金・保険と法律の問題は、法令の条文にもとづいて作っています。法律や制度は改正されることがあり、実際の判断は、税理士・社会保険労務士・弁護士などの専門家に確認してください。';
 // 解説の「根拠：条文」を、1行分けて見やすくする
 const exHtml = ex => esc(ex).replace(/\s*根拠：/, '<br><span class="basis">根拠：') + (/根拠：/.test(ex) ? '</span>' : '');   // 資格の勉強とは関係が薄いので、資格の案内では数えない
-// slug：サイトに書く予定の解説記事。公開されたら記事へ、まだなら公式サイト（url）へ飛ばす
+// 4資格の比較記事（CERT_SLUG）が公開されたら記事へ、まだなら公式サイト（url）へ飛ばす
+const CERT_SLUG = 'trainer-cert-compare';
 const CERTS = {
-  nsca: { name:'NSCA-CPT（NSCA認定パーソナルトレーナー）', slug:'trainer-cert-nsca', url:'https://nsca-japan.or.jp/certification/exam/nsca-cpt/',
+  nsca: { name:'NSCA-CPT（NSCA認定パーソナルトレーナー）', url:'https://nsca-japan.or.jp/certification/exam/nsca-cpt/',
     text:'パーソナルトレーナーのための資格です。生理学・解剖学・バイオメカニクス・栄養・トレーニング理論を、まとめて学べます。', fit:'トレーニング系' },
-  jati: { name:'JATI-ATI（JATI認定トレーニング指導者）', slug:'trainer-cert-jati', url:'https://jati.jp/license/',
+  jati: { name:'JATI-ATI（JATI認定トレーニング指導者）', url:'https://jati.jp/license/',
     text:'日本トレーニング指導者協会（JATI）の資格です。トレーニング指導の科学的な知識と、指導の技術を学べます。', fit:'トレーニング系' },
-  nesta: { name:'NESTA-PFT（NESTA認定パーソナルフィットネストレーナー）', slug:'trainer-cert-nesta', url:'https://www.nesta-gfj.com/',
+  nesta: { name:'NESTA-PFT（NESTA認定パーソナルフィットネストレーナー）', url:'https://www.nesta-gfj.com/',
     text:'NESTA JAPANのパーソナルトレーナー資格です。トレーニングの知識に加えて、お客さんへの指導やビジネスの視点も学べます。', fit:'トレーニング系' },
-  jissen: { name:'健康運動実践指導者', slug:'trainer-cert-kenko-jissen', url:'https://www.health-net.or.jp/trainee/',
+  jissen: { name:'健康運動実践指導者', url:'https://www.health-net.or.jp/trainee/',
     text:'健康・体力づくり事業財団が認定する資格です。健康管理や生活習慣病の知識と、安全な運動指導を学べます。養成校や養成講習会で学んでから、試験を受けます。', fit:'健康系' }
 };
 const KNOW_URL = 'https://shindan.trainer-dojo.com/knowledge.html';
@@ -336,11 +337,10 @@ function render(body, btns){
     <a class="btn ghost" href="index.html">ほかの診断を見る</a>`;
   btns.forEach(([id, , fn]) => document.getElementById(id).onclick = fn);
   bindShare($app, KNOW_TEXT, KNOW_URL);
-  // 資格の解説記事が公開されていれば、リンクを記事に差し替える
-  fetch(ARTICLE_BASE + 'wp-json/wp/v2/posts?_fields=slug,link&slug=' + Object.values(CERTS).map(c => c.slug).join(','))
-    .then(r => r.ok ? r.json() : []).then(ps => ps.forEach(p => {
-      const k = Object.keys(CERTS).find(k => CERTS[k].slug === p.slug), a = k && $app.querySelector(`[data-cert="${k}"]`);
-      if (a) { a.href = p.link; a.textContent = '資格のくわしい解説を読む →'; }
+  // 資格の比較記事が公開されていれば、資格のリンクをすべて記事に差し替える
+  fetch(ARTICLE_BASE + 'wp-json/wp/v2/posts?_fields=link&slug=' + CERT_SLUG)
+    .then(r => r.ok ? r.json() : []).then(ps => ps[0] && $app.querySelectorAll('[data-cert]').forEach(a => {
+      a.href = ps[0].link; a.textContent = '4つの資格をくらべた記事を読む →';
     })).catch(() => {});
   loadArticles().then(list => {
     if (!list.length) return;
