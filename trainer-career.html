@@ -254,6 +254,8 @@
   .result .share-note{ font-size:10.5px; line-height:1.7; color:#6B6355; margin:8px auto 0; max-width:360px; }
   .share-btns .sb-x{ background:#000; border-color:#000; color:#fff; font-weight:600; }
   .share-btns .sb-x:hover{ background:#2A2A2A; border-color:#2A2A2A; color:#fff; }
+  .share-btns .sb-ig{ background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF); border:0; color:#fff; font-weight:600; }
+  .share-btns .sb-ig:hover{ filter:brightness(1.08); background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF); color:#fff; }
   .restart{
     display:block; width:100%; padding:15px; border-radius:2px; border:1px solid var(--line);
     background:transparent; color:var(--muted); font-weight:500; font-size:12.5px; letter-spacing:.12em; cursor:pointer;
@@ -1775,6 +1777,7 @@ function shareHtml(title, text, url){
     <div class="share-btns">
       <a href="https://line.me/R/share?text=${encodeURIComponent(text + '\n' + url)}" target="_blank" rel="noopener" class="sb-line"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 6-3.5 8.2-6.1C21.6 13.9 22 12.5 22 11c0-4.4-4.5-8-10-8z" fill="#fff"/><text x="12" y="13.2" text-anchor="middle" font-size="5.6" font-weight="700" font-family="Arial, sans-serif" fill="#06C755">LINE</text></svg>LINEで送る</a>
       <a href="https://twitter.com/intent/tweet?text=${t}&url=${u}" target="_blank" rel="noopener" class="sb-x"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Xでポスト</a>
+      <button type="button" class="sb-ig" data-ig><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg>Instagramで送る</button>
       <button type="button" data-copy="${url}">リンクをコピー</button>
       ${navigator.share ? `<button type="button" data-share>ほかのアプリで送る</button>` : ''}
     </div></div>`;
@@ -1782,6 +1785,13 @@ function shareHtml(title, text, url){
 function bindShare(root, text, url){
   const c = root.querySelector('.share [data-copy]');
   if(c) c.onclick = () => navigator.clipboard.writeText(url).then(() => { c.textContent = 'コピーしました'; }).catch(() => { prompt('このリンクをコピーしてください', url); });
+  // Instagramには文を入れて開く共有ページがない。スマホは共有シートから選んでもらい、パソコンはコピーしてDM画面を開く
+  const ig = root.querySelector('.share [data-ig]');
+  if(ig) ig.onclick = () => {
+    if(navigator.share) return navigator.share({ text: text, url: url }).catch(() => {});
+    window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener');
+    navigator.clipboard.writeText(text + '\n' + url).then(() => { ig.textContent = 'コピーしました。DMに貼り付けてね'; }).catch(() => { prompt('この文をコピーして、Instagramに貼り付けてください', text + '\n' + url); });
+  };
   const s = root.querySelector('.share [data-share]');
   if(s) s.onclick = () => navigator.share({ text: text, url: url }).catch(() => {});
 }
@@ -1797,6 +1807,7 @@ const CAREER_URL = 'https://shindan.trainer-dojo.com/trainer-career.html';
 const ARTICLE_BASE = 'https://trainer-dojo.com/';
 const ANALYSIS_FALLBACK = [
   ['trainer-self-analysis-with-others', '「愚痴を聞くのは嫌い」という愚痴を漏らしてしまうのが人間／自己分析の限界を知る', ['分析-全員']],
+  ['trainer-confidence', 'トレーナーの自信の育て方｜伸びるかは自信で決まらない', ['分析-心の土台']],
   ['trainer-pdc-cycle', 'トレーナーのPDCの回し方｜計画が続かない人へ', ['分析-基礎力']],
   ['trainer-career-path', 'トレーナーのキャリアパス｜3つの道と成長の目安', ['分析-独立','分析-転職','分析-昇進','分析-迷い']],
   ['trainer-employee-vs-contractor', 'トレーナーの正社員と業務委託の違い｜新卒はどっち？', ['分析-独立']],
