@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知識・スキル診断｜トレーナーキャリア道場</title>
+<meta name="description" content="トレーナーに必要な知識を、4択クイズで確かめる無料診断。生理学・解剖学・バイオメカニクス・栄養学・スポーツ心理学・トレーニング理論の6ジャンル、初級と中級。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#211C17; --surface:#2A241D; --gold:#C6A651; --gold-soft:#E4D7AE; --ivory:#EAE0CB; --muted:#A79C87;
+    --line:#3D362C; --brick:#A85B4E; --sage:#7A8468;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ivory); font-family:'Noto Sans JP', sans-serif; display:flex; justify-content:center; padding:40px 16px 90px; }
+  .app{ width:100%; max-width:480px; }
+  .brand{ text-align:center; margin-bottom:20px; }
+  .brand .kicker{ font-size:10.5px; letter-spacing:.28em; color:var(--gold); }
+  .brand h1{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:21px; margin:8px 0 0; }
+  .phase-label{ text-align:center; font-size:11px; color:var(--muted); margin-bottom:12px; letter-spacing:.14em; }
+  .progress-track{ height:1px; background:var(--line); margin:0 0 24px; }
+  .progress-fill{ height:1px; background:var(--gold); transition:width .3s ease; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:2px; padding:28px 22px 24px; margin-bottom:16px; }
+  .qnum{ text-align:center; font-family:'Shippori Mincho', serif; font-size:30px; color:var(--line); font-weight:600; margin-bottom:4px; }
+  .question{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:18px; margin:0 0 20px; line-height:1.75; }
+  .answer{ display:block; width:100%; background:none; border:0; border-top:1px solid var(--line); padding:15px 4px; cursor:pointer; text-align:left; color:var(--muted); font-size:14px; line-height:1.6; font-family:inherit; transition:padding-left .2s, color .2s; }
+  .answer:last-of-type{ border-bottom:1px solid var(--line); }
+  .answer::before{ content:'―'; color:var(--line); margin-right:10px; }
+  .answer:not(:disabled):hover, .answer:focus-visible{ padding-left:14px; color:var(--ivory); outline:none; }
+  .answer.on{ color:var(--gold-soft); }
+  .answer.on::before{ content:'◆'; color:var(--gold); }
+  .answer:disabled{ cursor:default; }
+  .answer.ok{ color:var(--gold-soft); }
+  .answer.ok::before{ content:'○'; color:var(--gold); font-weight:700; }
+  .answer.ng{ color:var(--brick); text-decoration:line-through; }
+  .answer.ng::before{ content:'×'; color:var(--brick); font-weight:700; }
+  .judge{ margin-top:18px; border:1px solid var(--line); padding:14px 16px; font-size:13.5px; line-height:1.9; }
+  .judge b{ display:block; font-family:'Shippori Mincho', serif; font-size:17px; margin-bottom:4px; }
+  .judge.ok b{ color:var(--gold); }
+  .judge.ng b{ color:var(--brick); }
+  .btn{ display:block; width:100%; padding:16px; border-radius:2px; border:1px solid var(--gold); background:var(--gold); color:var(--bg); font-weight:600; font-size:14px; letter-spacing:.14em; cursor:pointer; font-family:inherit; margin-top:20px; text-align:center; text-decoration:none; }
+  .btn:disabled{ opacity:.35; cursor:default; }
+  .btn.ghost{ background:transparent; color:var(--muted); border-color:var(--line); font-size:12.5px; margin-top:12px; }
+  .note{ margin-top:24px; font-size:10.5px; color:#6A6253; text-align:center; line-height:1.9; }
+  a{ color:var(--gold-soft); }
+  .hero-frame{ position:relative; border:1px solid var(--line); padding:40px 22px 30px; text-align:center; }
+  .hero-frame::before{ content:''; position:absolute; inset:7px; border:1px solid rgba(198,166,81,.32); pointer-events:none; }
+  .hanko{ width:26px; height:26px; background:#A8503E; color:#F4EFE4; display:flex; align-items:center; justify-content:center; font-family:'Shippori Mincho', serif; font-weight:700; font-size:14px; margin:0 auto 14px; border-radius:3px; transform:rotate(-3deg); }
+  .hkicker{ font-size:13px; letter-spacing:.26em; color:var(--gold); }
+  .hero-frame h1{ font-family:'Shippori Mincho', serif; font-weight:600; font-size:27px; line-height:1.55; margin:16px 0 0; }
+  .hero-frame h1 .accent{ color:var(--gold); }
+  .hsub{ font-size:13.5px; line-height:2; color:var(--muted); margin:18px auto 0; max-width:360px; }
+  .pick-title{ font-size:11px; letter-spacing:.16em; color:var(--gold); margin:26px 0 8px; text-align:left; }
+  .r-kicker{ font-size:10.5px; letter-spacing:.2em; color:var(--gold); margin-bottom:8px; text-align:center; }
+  .score{ text-align:center; font-family:'Shippori Mincho', serif; font-size:52px; font-weight:800; color:var(--gold); line-height:1.2; }
+  .score small{ font-size:20px; color:var(--muted); }
+  .r-title{ font-family:'Shippori Mincho', serif; font-size:19px; font-weight:600; margin:10px 0 10px; line-height:1.6; text-align:center; }
+  .r-text{ font-size:13.5px; line-height:2; margin:0; }
+  .bar-row{ margin-top:12px; font-size:13px; }
+  .bar-row .top{ display:flex; justify-content:space-between; margin-bottom:4px; }
+  .bar{ height:8px; background:var(--line); }
+  .bar i{ display:block; height:8px; background:var(--gold); }
+  .bar-row.weak .top span:first-child{ color:var(--brick); }
+  .bar-row.weak .bar i{ background:var(--brick); }
+  .miss{ border-top:1px solid var(--line); padding-top:12px; margin-top:12px; font-size:13px; line-height:1.85; }
+  .miss .mq{ color:var(--ivory); }
+  .miss .ma{ color:var(--gold-soft); }
+  .miss .mx{ color:var(--muted); }
+  .sec-title{ font-family:'Shippori Mincho', serif; font-size:16px; color:var(--gold-soft); margin:0 0 4px; }
+</style>
+</head>
+<body>
+<main class="app" id="app"></main>
+
+<script>
+// 問題データ（正本：知識スキル診断_問題案.md から変換）
+const QUIZ = [{"id": "1-1", "g": "生理学", "lv": 1, "q": "10秒ほどの全力ダッシュで、主に使われるエネルギー供給のしくみは？", "c": ["有酸素系", "ATP-PCr系（ホスファゲン系）", "解糖系", "脂肪の酸化"], "a": 1, "ex": "短い時間の最大の力は、筋肉にたくわえたATPとクレアチンリン酸でまかなう。"}, {"id": "1-2", "g": "生理学", "lv": 1, "q": "筋肉が縮むときに、直接のエネルギー源になる物質は？", "c": ["グリコーゲン", "ATP", "乳酸", "ブドウ糖"], "a": 1, "ex": "ほかの物質は、最終的にATPをつくるための材料。"}, {"id": "1-3", "g": "生理学", "lv": 1, "q": "遅筋線維（タイプI線維）の特徴として正しいのは？", "c": ["疲れやすいが、大きな力を出せる", "疲れにくく、持久力にすぐれる", "縮む速さが最も速い", "ミトコンドリアが少ない"], "a": 1, "ex": "ミトコンドリアや毛細血管が多く、酸素を使って長く働ける。"}, {"id": "1-4", "g": "生理学", "lv": 1, "q": "最大心拍数を簡単に推定する式として、広く使われているのは？", "c": ["220 − 年齢", "200 − 年齢", "180 + 年齢", "安静時心拍数 × 2"], "a": 0, "ex": "個人差は大きいが、もっとも一般的な推定式。"}, {"id": "1-5", "g": "生理学", "lv": 1, "q": "筋力トレーニングを始めて最初の数週間、筋力が伸びる主な理由は？", "c": ["筋肉が太くなるから", "神経系の働きがよくなるから", "骨が強くなるから", "体脂肪が減るから"], "a": 1, "ex": "はじめは、筋肉をうまく動員できるようになる神経の適応が中心。筋肥大はそのあと。"}, {"id": "1-6", "g": "生理学", "lv": 2, "q": "解糖系でつくられ、今は「疲労物質」ではなく、エネルギー源としても再利用されると考えられている物質は？", "c": ["乳酸", "クレアチン", "尿素", "アンモニア"], "a": 0, "ex": "乳酸は心臓や遅筋などで燃料として使われる。"}, {"id": "1-7", "g": "生理学", "lv": 2, "q": "運動が終わったあとも、しばらく酸素の消費量が安静時より高い状態が続く現象は？", "c": ["最大酸素摂取量", "EPOC（運動後過剰酸素消費）", "換気閾値", "酸素借"], "a": 1, "ex": "体を元の状態に戻すために、運動後もエネルギーが使われる。"}, {"id": "1-8", "g": "生理学", "lv": 2, "q": "1つの運動ニューロンと、それが支配する筋線維のまとまりを何という？", "c": ["サルコメア", "運動単位", "筋紡錘", "腱紡錘（ゴルジ腱器官）"], "a": 1, "ex": ""}, {"id": "1-9", "g": "生理学", "lv": 2, "q": "出す力を少しずつ大きくするとき、小さい運動単位から順に使われていく原則は？", "c": ["サイズの原理", "全か無かの法則", "相反抑制", "伸張反射"], "a": 0, "ex": "軽い負荷では小さい運動単位、重い負荷になるほど大きい運動単位まで動員される。"}, {"id": "1-10", "g": "生理学", "lv": 2, "q": "持久系のトレーニングを続けたときに起こる適応として、正しいのは？", "c": ["安静時心拍数が上がる", "1回拍出量が増える", "ミトコンドリアが減る", "毛細血管が減る"], "a": 1, "ex": "心臓が1回で送り出す血液の量が増え、安静時心拍数はむしろ下がる。"}, {"id": "2-1", "g": "解剖学", "lv": 1, "q": "大腿四頭筋に含まれない筋肉は？", "c": ["大腿直筋", "外側広筋", "半腱様筋", "中間広筋"], "a": 2, "ex": "半腱様筋はハムストリングス。"}, {"id": "2-2", "g": "解剖学", "lv": 1, "q": "肩関節（肩甲上腕関節）の種類は？", "c": ["蝶番関節", "球関節", "車軸関節", "鞍関節"], "a": 1, "ex": "いろいろな方向に大きく動ける。"}, {"id": "2-3", "g": "解剖学", "lv": 1, "q": "膝を曲げる（膝関節の屈曲）主な筋群は？", "c": ["ハムストリングス", "大腿四頭筋", "前脛骨筋", "大殿筋"], "a": 0, "ex": ""}, {"id": "2-4", "g": "解剖学", "lv": 1, "q": "ローテーターカフ（回旋筋腱板）に含まれない筋肉は？", "c": ["棘上筋", "棘下筋", "小円筋", "大円筋"], "a": 3, "ex": "ローテーターカフは、棘上筋・棘下筋・小円筋・肩甲下筋の4つ。"}, {"id": "2-5", "g": "解剖学", "lv": 1, "q": "体を前と後ろに分ける面は？", "c": ["矢状面", "前額面（前頭面）", "水平面", "斜面"], "a": 1, "ex": "矢状面は左右、水平面は上下に分ける。"}, {"id": "2-6", "g": "解剖学", "lv": 2, "q": "大殿筋の主な働きは？", "c": ["股関節の伸展", "股関節の屈曲", "膝関節の伸展", "足関節の背屈"], "a": 0, "ex": ""}, {"id": "2-7", "g": "解剖学", "lv": 2, "q": "腸腰筋の主な働きは？", "c": ["股関節の屈曲", "股関節の伸展", "股関節の外転", "膝関節の屈曲"], "a": 0, "ex": ""}, {"id": "2-8", "g": "解剖学", "lv": 2, "q": "2つの関節をまたぐ「二関節筋」はどれ？", "c": ["ヒラメ筋", "腓腹筋", "外側広筋", "前脛骨筋"], "a": 1, "ex": "腓腹筋は膝関節と足関節をまたぐ。ヒラメ筋は足関節だけ。"}, {"id": "2-9", "g": "解剖学", "lv": 2, "q": "肩甲骨を背骨のほうへ寄せる（内転させる）主な筋肉は？", "c": ["前鋸筋", "菱形筋", "小胸筋", "三角筋前部"], "a": 1, "ex": "僧帽筋の中部も同じ働きをする。前鋸筋は反対に肩甲骨を外へ動かす。"}, {"id": "2-10", "g": "解剖学", "lv": 2, "q": "お腹の筋肉のうち、いちばん深い層にあるのは？", "c": ["腹直筋", "外腹斜筋", "内腹斜筋", "腹横筋"], "a": 3, "ex": ""}, {"id": "3-1", "g": "バイオメカニクス", "lv": 1, "q": "筋肉が縮みながら力を出す収縮は？", "c": ["求心性収縮（コンセントリック）", "遠心性収縮（エキセントリック）", "等尺性収縮（アイソメトリック）", "等速性収縮"], "a": 0, "ex": "スクワットで立ち上がるときの太ももの前など。"}, {"id": "3-2", "g": "バイオメカニクス", "lv": 1, "q": "壁を押し続けて、関節が動かないまま力を出している収縮は？", "c": ["求心性収縮", "遠心性収縮", "等尺性収縮", "等張性収縮"], "a": 2, "ex": "筋肉の長さが変わらない収縮。"}, {"id": "3-3", "g": "バイオメカニクス", "lv": 1, "q": "人の体の関節の動きで、最も多く見られる「てこ」は？", "c": ["第1種のてこ", "第2種のてこ", "第3種のてこ", "てこは使われていない"], "a": 2, "ex": "力点が支点と作用点の間にある。速く大きく動かすのに向いている。"}, {"id": "3-4", "g": "バイオメカニクス", "lv": 1, "q": "パワーを表す式は？", "c": ["力 × 速度", "力 × 時間", "質量 × 加速度", "距離 ÷ 時間"], "a": 0, "ex": "C は力、D は速さの式。"}, {"id": "3-5", "g": "バイオメカニクス", "lv": 1, "q": "立った姿勢で、体を安定させやすいのは？", "c": ["足を広げて、重心を低くする", "足を閉じて、重心を高くする", "足を広げて、重心を高くする", "足を閉じて、重心を低くする"], "a": 0, "ex": "支持基底面が広く、重心が低いほど安定する。"}, {"id": "3-6", "g": "バイオメカニクス", "lv": 2, "q": "同じ筋肉で、出せる力がいちばん大きい収縮は？", "c": ["遠心性収縮", "求心性収縮", "等尺性収縮", "どれも同じ"], "a": 0, "ex": "遠心性 ＞ 等尺性 ＞ 求心性 の順に大きい。"}, {"id": "3-7", "g": "バイオメカニクス", "lv": 2, "q": "反動をつけてジャンプすると高く跳べる、主な理由は？", "c": ["伸張-短縮サイクル（SSC）が使われるから", "筋肉が太くなるから", "重心が上がるから", "等尺性収縮になるから"], "a": 0, "ex": "筋肉が引き伸ばされた直後に縮むと、大きな力が出る。プライオメトリクスの土台。"}, {"id": "3-8", "g": "バイオメカニクス", "lv": 2, "q": "筋肉が縮む速さが上がると、出せる力はどうなる？（求心性収縮）", "c": ["大きくなる", "小さくなる", "変わらない", "いったん大きくなってから小さくなる"], "a": 1, "ex": "力-速度関係。重い物ほど速くは持ち上げられない。"}, {"id": "3-9", "g": "バイオメカニクス", "lv": 2, "q": "ダンベルを持ったアームカールで、肘を曲げる筋肉への負担（トルク）がいちばん大きくなるのは？", "c": ["腕を下に伸ばしきったとき", "前腕が床と水平になったとき", "肘を曲げきったとき", "どこでも同じ"], "a": 1, "ex": "肘からダンベルまでの水平距離（モーメントアーム）が最も長くなる。"}, {"id": "3-10", "g": "バイオメカニクス", "lv": 2, "q": "ジャンプで地面を強く押すと、体が上に跳び上がる。これを説明する法則は？", "c": ["慣性の法則", "作用・反作用の法則", "万有引力の法則", "エネルギー保存の法則"], "a": 1, "ex": "ニュートンの第3法則。地面を押した力と同じ大きさの力で、地面から押し返される。"}, {"id": "4-1", "g": "栄養学", "lv": 1, "q": "1gあたりのエネルギーが、いちばん多い栄養素は？", "c": ["炭水化物", "たんぱく質", "脂質", "ビタミン"], "a": 2, "ex": "脂質は約9kcal、炭水化物とたんぱく質は約4kcal。"}, {"id": "4-2", "g": "栄養学", "lv": 1, "q": "たんぱく質1gあたりのエネルギーは？", "c": ["約2kcal", "約4kcal", "約7kcal", "約9kcal"], "a": 1, "ex": ""}, {"id": "4-3", "g": "栄養学", "lv": 1, "q": "体の中でつくれないため、食事からとる必要がある「必須アミノ酸」は何種類？", "c": ["5種類", "9種類", "12種類", "20種類"], "a": 1, "ex": ""}, {"id": "4-4", "g": "栄養学", "lv": 1, "q": "カルシウムの吸収を助け、骨の健康に大切なビタミンは？", "c": ["ビタミンC", "ビタミンB1", "ビタミンD", "ビタミンB12"], "a": 2, "ex": ""}, {"id": "4-5", "g": "栄養学", "lv": 1, "q": "糖質は、体の中でどんな形でたくわえられる？", "c": ["グリコーゲン", "中性脂肪だけ", "アミノ酸", "乳酸"], "a": 0, "ex": "主に筋肉と肝臓にたくわえられる。"}, {"id": "4-6", "g": "栄養学", "lv": 2, "q": "運動をしている人が筋肉を増やしたいとき、1日のたんぱく質のとる量の目安（体重1kgあたり）は？", "c": ["約0.5g", "約0.8g", "約1.4〜2.0g", "約4.0g"], "a": 2, "ex": "国際スポーツ栄養学会（ISSN）の目安。0.8gは運動をしない一般成人の目安。"}, {"id": "4-7", "g": "栄養学", "lv": 2, "q": "不足すると貧血になりやすく、持久力が落ちる原因になるミネラルは？", "c": ["鉄", "ナトリウム", "カリウム", "リン"], "a": 0, "ex": ""}, {"id": "4-8", "g": "栄養学", "lv": 2, "q": "運動中の脱水で、パフォーマンスが落ちやすくなる目安とされる体重の減少は？", "c": ["0.5%", "2%", "10%", "20%"], "a": 1, "ex": "体重の2%をこえる水分が失われないよう、こまめに補給する。"}, {"id": "4-9", "g": "栄養学", "lv": 2, "q": "次のうち、脂溶性ビタミンはどれ？", "c": ["ビタミンA", "ビタミンB1", "ビタミンC", "ビタミンB12"], "a": 0, "ex": "脂溶性ビタミンは A・D・E・K。"}, {"id": "4-10", "g": "栄養学", "lv": 2, "q": "運動後に、筋肉のグリコーゲンを回復させるうえで最も大切なのは？", "c": ["糖質を十分にとる", "脂質だけをとる", "水だけを飲む", "何も食べずに休む"], "a": 0, "ex": ""}, {"id": "5-1", "g": "スポーツ心理学", "lv": 1, "q": "「自分ならできる」と思える感覚を、心理学で何という？", "c": ["自己効力感", "自己顕示欲", "同調圧力", "学習性無力感"], "a": 0, "ex": "バンデューラが提唱した考え方。"}, {"id": "5-2", "g": "スポーツ心理学", "lv": 1, "q": "ほうびや罰ではなく、「楽しい」「おもしろい」から生まれるやる気は？", "c": ["外発的動機づけ", "内発的動機づけ", "罰による動機づけ", "無動機"], "a": 1, "ex": ""}, {"id": "5-3", "g": "スポーツ心理学", "lv": 1, "q": "やる気と成果を高めやすい目標の立て方は？", "c": ["「がんばる」のような、ばくぜんとした目標", "具体的で、少しむずかしい目標", "絶対に達成できない目標", "すでに達成できている目標"], "a": 1, "ex": "ロックとレイサムの目標設定理論。"}, {"id": "5-4", "g": "スポーツ心理学", "lv": 1, "q": "「試合に勝つ」「体重を5kg減らす」などの結果よりも、自分でコントロールしやすい目標は？", "c": ["結果目標", "順位目標", "プロセス目標", "他者との比較目標"], "a": 2, "ex": "「毎日スクワットを30回する」のような、行動そのものの目標。"}, {"id": "5-5", "g": "スポーツ心理学", "lv": 1, "q": "緊張しすぎたときに、心と体を落ち着かせる方法として代表的なのは？", "c": ["ゆっくりした深い呼吸", "息を止める", "早く浅い呼吸", "大声で叫び続ける"], "a": 0, "ex": "呼吸法はリラクセーションの基本。"}, {"id": "5-6", "g": "スポーツ心理学", "lv": 2, "q": "緊張や興奮（覚醒）とパフォーマンスの関係を、「高すぎても低すぎてもダメで、ほどよいところが最高」と表した考え方は？", "c": ["逆U字仮説", "社会的手抜き", "ピグマリオン効果", "初頭効果"], "a": 0, "ex": ""}, {"id": "5-7", "g": "スポーツ心理学", "lv": 2, "q": "自己決定理論で、やる気を支える3つの基本的な欲求に含まれないものは？", "c": ["自律性", "有能感", "関係性", "競争心"], "a": 3, "ex": ""}, {"id": "5-8", "g": "スポーツ心理学", "lv": 2, "q": "行動変容のステージモデルで、「6か月以内に運動を始めようと考えている」段階は？", "c": ["無関心期", "関心期", "準備期", "維持期"], "a": 1, "ex": "準備期は「1か月以内に始めるつもり、または少し始めている」段階。"}, {"id": "5-9", "g": "スポーツ心理学", "lv": 2, "q": "体を動かさずに、頭の中で動きをくり返し思いえがく練習は？", "c": ["イメージトレーニング（メンタルリハーサル）", "ピリオダイゼーション", "漸進的筋弛緩法", "バイオフィードバック"], "a": 0, "ex": ""}, {"id": "5-10", "g": "スポーツ心理学", "lv": 2, "q": "失敗したあと、次のやる気を保ちやすい原因の考え方は？", "c": ["「才能がないからだ」", "「運が悪かったからだ」", "「やり方や努力が足りなかったからだ」", "「相手が強すぎたからだ」"], "a": 2, "ex": "自分で変えられる原因に目を向けると、次に向けて行動しやすい（原因帰属理論）。"}, {"id": "6-1", "g": "トレーニング理論", "lv": 1, "q": "体が今の負荷に慣れたとき、負荷を少しずつ上げていく原則は？", "c": ["漸進性の原則", "可逆性の原理", "全面性の原則", "意識性の原則"], "a": 0, "ex": ""}, {"id": "6-2", "g": "トレーニング理論", "lv": 1, "q": "最大筋力を高めたいときの、1セットの回数の目安は？", "c": ["1〜6回", "8〜12回", "15〜20回", "30回以上"], "a": 0, "ex": "NSCAの目安では、6回以下。"}, {"id": "6-3", "g": "トレーニング理論", "lv": 1, "q": "筋肥大を目指すときの、1セットの回数の目安は？", "c": ["1〜3回", "6〜12回", "20〜30回", "50回以上"], "a": 1, "ex": "NSCAの目安。"}, {"id": "6-4", "g": "トレーニング理論", "lv": 1, "q": "トレーニングをやめると、効果が少しずつ元に戻っていく。これを表す原理は？", "c": ["可逆性の原理", "特異性の原理", "過負荷の原理", "個別性の原則"], "a": 0, "ex": ""}, {"id": "6-5", "g": "トレーニング理論", "lv": 1, "q": "ウォームアップの主な目的として正しいのは？", "c": ["体温や筋温を上げ、動きやすくしてケガを防ぐ", "筋肉を疲れさせておく", "体重を減らす", "最大筋力を測る"], "a": 0, "ex": ""}, {"id": "6-6", "g": "トレーニング理論", "lv": 2, "q": "10回ちょうど持ち上げられる重さは、1RM（1回だけ持ち上げられる最大の重さ）のおよそ何%？", "c": ["約50%", "約65%", "約75%", "約90%"], "a": 2, "ex": "NSCAの換算表の目安。"}, {"id": "6-7", "g": "トレーニング理論", "lv": 2, "q": "最大筋力を高めるトレーニングでの、セット間の休息の目安は？", "c": ["30秒未満", "30〜90秒", "2〜5分", "10分以上"], "a": 2, "ex": "NSCAの目安。重い負荷では、回復に時間が必要。"}, {"id": "6-8", "g": "トレーニング理論", "lv": 2, "q": "筋肥大を目指すトレーニングでの、セット間の休息の目安は？", "c": ["10秒未満", "30〜90秒", "5〜10分", "休息は取らない"], "a": 1, "ex": "NSCAの目安。"}, {"id": "6-9", "g": "トレーニング理論", "lv": 2, "q": "トレーニングの内容や強さを、期間ごとに計画的に変えていく方法は？", "c": ["ピリオダイゼーション（期分け）", "サーキットトレーニング", "スーパーセット", "ディトレーニング"], "a": 0, "ex": ""}, {"id": "6-10", "g": "トレーニング理論", "lv": 2, "q": "1回のトレーニングで、種目を行う順番として一般的にすすめられるのは？", "c": ["パワー系の種目 → 多関節種目 → 単関節種目", "単関節種目 → 多関節種目 → パワー系の種目", "多関節種目 → パワー系の種目 → 単関節種目", "順番は関係ない"], "a": 0, "ex": "疲れていない最初に、技術と力が必要な種目を行う（NSCAの目安）。"}];
+const GENRES = [...new Set(QUIZ.map(q => q.g))];
+const LV = {1:'初級', 2:'中級'};
+const PER_GENRE_ALL = 2;   // 全ジャンルのとき、1ジャンルから出す問題数
+
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let st = { lv:1, genre:'all' };
+
+function build(){
+  const pool = QUIZ.filter(q => q.lv === st.lv);
+  const qs = st.genre === 'all'
+    ? GENRES.flatMap(g => shuffle(pool.filter(q => q.g === g)).slice(0, PER_GENRE_ALL))
+    : shuffle(pool.filter(q => q.g === st.genre));
+  // 選択肢の並びも毎回入れかえる（order[表示位置] = 元の番号）
+  st.qs = shuffle(qs).map(q => ({ ...q, order: shuffle([0,1,2,3]) }));
+  st.i = 0; st.picks = [];
+}
+
+function start(){
+  const lvBtns = [1,2].map(l => `<button class="answer${st.lv===l?' on':''}" data-lv="${l}">${LV[l]}${l===1?'｜基本の用語と仕組み':'｜仕組みを現場に当てはめる'}</button>`).join('');
+  const gBtns = [['all', `全ジャンル（${GENRES.length * PER_GENRE_ALL}問）`], ...GENRES.map(g => [g, `${g}だけ（5問）`])]
+    .map(([v, t]) => `<button class="answer${st.genre===v?' on':''}" data-g="${esc(v)}">${esc(t)}</button>`).join('');
+  $app.innerHTML = `
+    <div class="hero-frame">
+      <div class="hanko">道</div>
+      <span class="hkicker">トレーナーキャリア道場</span>
+      <h1>知識・スキル<span class="accent">診断</span></h1>
+      <p class="hsub">トレーナーに必要な知識を、4択クイズで確かめます。1問ごとに解説が出るので、解きながら学べます。</p>
+    </div>
+    <div class="pick-title">レベル</div>
+    <div>${lvBtns}</div>
+    <div class="pick-title">ジャンル</div>
+    <div>${gBtns}</div>
+    <button class="btn" id="go">はじめる</button>
+    <p class="note">資格試験の出題範囲を参考にした、オリジナルの問題です。公式の試験問題ではありません。<br>回答は保存されません。</p>`;
+  $app.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { st.lv = +b.dataset.lv; start(); });
+  $app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { st.genre = b.dataset.g; start(); });
+  document.getElementById('go').onclick = () => { build(); question(); };
+}
+
+function header(){
+  const n = st.qs.length, pct = (st.i / n) * 100;
+  return `<div class="brand"><span class="kicker">知識・スキル診断</span></div>
+    <div class="phase-label">${LV[st.lv]}｜${st.genre === 'all' ? '全ジャンル' : esc(st.genre)}｜${st.i + 1} / ${n}</div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+}
+
+function question(){
+  const q = st.qs[st.i];
+  $app.innerHTML = header() + `
+    <div class="card">
+      <div class="qnum">${String(st.i + 1).padStart(2, '0')}</div>
+      <div class="phase-label">${esc(q.g)}</div>
+      <p class="question">${esc(q.q)}</p>
+      <div id="choices">${q.order.map((o, k) => `<button class="answer" data-k="${k}">${esc(q.c[o])}</button>`).join('')}</div>
+      <div id="after"></div>
+    </div>`;
+  $app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => answer(+b.dataset.k));
+  window.scrollTo(0, 0);
+}
+
+function answer(k){
+  const q = st.qs[st.i], picked = q.order[k], ok = picked === q.a;
+  st.picks[st.i] = picked;
+  $app.querySelectorAll('[data-k]').forEach(b => {
+    const o = q.order[+b.dataset.k];
+    b.disabled = true;
+    if (o === q.a) b.classList.add('ok');
+    else if (o === picked) b.classList.add('ng');
+  });
+  const last = st.i === st.qs.length - 1;
+  document.getElementById('after').innerHTML = `
+    <div class="judge ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>正解：${esc(q.c[q.a])}${q.ex ? '<br>' + esc(q.ex) : ''}</div>
+    <button class="btn" id="next">${last ? '結果を見る' : '次の問題へ'}</button>`;
+  document.getElementById('next').onclick = () => { if (last) result(); else { st.i++; question(); } };
+}
+
+function result(){
+  const qs = st.qs, n = qs.length;
+  const right = qs.filter((q, i) => st.picks[i] === q.a).length;
+  const rate = right / n;
+  const msg = rate >= .8 ? (st.lv === 1 ? '初級は卒業です。中級に挑戦してみましょう。' : 'すばらしい。中級の知識も身についています。')
+    : rate >= .5 ? 'あと一歩です。まちがえた問題の解説を読んで、もう一度挑戦しましょう。'
+    : 'ここが伸びしろです。解説を読んで、もう一度挑戦しましょう。';
+  let bars = '', weakG = null;
+  if (st.genre === 'all') {
+    const by = GENRES.map(g => { const idx = qs.map((q, i) => i).filter(i => qs[i].g === g); return { g, n: idx.length, r: idx.filter(i => st.picks[i] === qs[i].a).length }; });
+    const min = Math.min(...by.map(x => x.r / x.n));
+    if (min < 1) weakG = by.find(x => x.r / x.n === min).g;
+    bars = `<div class="card"><p class="sec-title">ジャンル別</p>${by.map(x => `
+      <div class="bar-row${x.r / x.n === min && min < 1 ? ' weak' : ''}"><div class="top"><span>${esc(x.g)}</span><span>${x.r} / ${x.n}</span></div><div class="bar"><i style="width:${x.r / x.n * 100}%"></i></div></div>`).join('')}
+      ${min < 1 ? '<p class="r-text muted" style="margin-top:12px;font-size:12.5px">赤いジャンルが、いま一番の伸びしろです。下のボタンから、そのジャンルだけで挑戦できます。</p>' : ''}</div>`;
+  }
+  const missed = qs.map((q, i) => ({ q, p: st.picks[i] })).filter(x => x.p !== x.q.a);
+  const miss = missed.length ? `<div class="card"><p class="sec-title">まちがえた問題</p>${missed.map(({ q, p }) => `
+    <div class="miss"><div class="mq">${esc(q.q)}</div><div class="mx">あなたの答え：${esc(q.c[p])}</div><div class="ma">正解：${esc(q.c[q.a])}</div>${q.ex ? `<div class="mx">${esc(q.ex)}</div>` : ''}</div>`).join('')}</div>` : '';
+  $app.innerHTML = `
+    <div class="brand"><span class="kicker">知識・スキル診断｜${LV[st.lv]}｜${st.genre === 'all' ? '全ジャンル' : esc(st.genre)}</span></div>
+    <div class="card">
+      <div class="r-kicker">あなたの結果</div>
+      <div class="score">${right}<small> / ${n}問</small></div>
+      <p class="r-title">${msg}</p>
+    </div>
+    ${bars}${weakG ? `<button class="btn" id="weak">${esc(weakG)}だけで挑戦する</button>` : ''}${miss}
+    ${st.lv === 1 && rate >= .8 ? '<button class="btn" id="up">中級に挑戦する</button>' : ''}
+    <button class="btn${st.lv === 1 && rate >= .8 ? ' ghost' : ''}" id="again">問題を入れかえて、もう一度</button>
+    <button class="btn ghost" id="top">レベル・ジャンルを選び直す</button>
+    <a class="btn ghost" href="index.html">ほかの診断を見る</a>
+    <p class="note">資格試験の出題範囲を参考にした、オリジナルの問題です。公式の試験問題ではありません。<br><a href="https://trainer-dojo.com/">トレーナーキャリア道場へ戻る</a></p>`;
+  const wk = document.getElementById('weak');
+  if (wk) wk.onclick = () => { st.genre = weakG; build(); question(); };
+  const up = document.getElementById('up');
+  if (up) up.onclick = () => { st.lv = 2; build(); question(); };
+  document.getElementById('again').onclick = () => { build(); question(); };
+  document.getElementById('top').onclick = start;
+  window.scrollTo(0, 0);
+}
+
+start();
+</script>
+</body>
+</html>
