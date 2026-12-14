@@ -158,8 +158,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const n2 = g => QUIZ.filter(q => q.lv === 2 && q.g === g).length;
 
-// st：いま受けているテスト。last1：このページで最後に受けた初級のジャンル別結果（保存はしない）
+// st：いま受けているテスト。last1：このページで最後に受けた初級のジャンル別結果。tries：同じテストを、このページで何回受けたか
 let st, last1 = null;
+const tries = {};
 function build(mode, genre){
   // 初級＝全ジャンルから2問ずつ。中級＝選んだジャンルの問題をすべて。選択肢の並びも入れかえる
   const qs = mode === 1
@@ -170,6 +171,39 @@ function build(mode, genre){
 }
 const isRight = i => st.picks[i] === st.qs[i].a;
 const rightCount = () => st.qs.filter((q, i) => isRight(i)).length;
+
+const VISIT = (() => {
+  try {
+    const p = new URLSearchParams(location.search), v = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(k => { if(p.get(k)) v[k] = p.get(k); });
+    const r = document.referrer ? new URL(document.referrer) : null;
+    const inside = !r || r.origin === location.origin;
+    if(!inside) v.referrer = r.origin + r.pathname;
+    const saved = sessionStorage.getItem('visit');
+    if(saved && inside && !v.utm_source) return JSON.parse(saved);
+    sessionStorage.setItem('visit', JSON.stringify(v));
+    return v;
+  } catch(e){ return {}; }
+})();
+// 匿名の回答を裏で送るだけ。失敗しても結果画面には影響させない(makeDataの中のエラーもここで止める)
+function logAnswers(diagnosis, makeData){
+  try {
+    const device = /iPad|Tablet/i.test(navigator.userAgent) ? 'タブレット' : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'スマホ' : 'PC';
+    fetch('/api/log', { method:'POST', headers:{ 'Content-Type':'application/json' }, keepalive:true,
+      body: JSON.stringify({ diagnosis, data: { ...makeData(), ...VISIT, device } }) }).catch(() => {});
+  } catch(e){ /* 保存できなくても診断は続ける */ }
+}
+function knowledgeLogData(){
+  const key = st.mode + (st.genre || ''), n = st.qs.length, r = rightCount();
+  tries[key] = (tries[key] || 0) + 1;
+  const miss = st.qs.filter((q, i) => !isRight(i)).map(q => '問' + q.id);   // 「問」を付けないと、表計算が「1-2」を日付に変えてしまう
+  const rate = {};
+  for (const g of new Set(st.qs.map(q => q.g))) {
+    const idx = st.qs.map((q, i) => i).filter(i => st.qs[i].g === g);
+    rate['r_' + g] = Math.round(idx.filter(isRight).length / idx.length * 100);
+  }
+  return { level: LV[st.mode], genre: st.genre || '全ジャンル', attempt: tries[key], total: n, right: r, rate: Math.round(r / n * 100), missed: miss.join('、') || 'なし', ...rate };
+}
 
 function hero(){
   $app.innerHTML = `
@@ -185,7 +219,7 @@ function hero(){
         ・知識を固めるのにおすすめの資格</div>
       <button class="cta3d" id="start1"><span class="cta-main">初級を受ける</span><span class="cta-sub">全${GENRES.length}ジャンル・${N1}問・約${MIN(N1)}分</span></button>
       <button class="btn ghost" id="start2">中級をジャンルで選ぶ（初級を受けた人向け）</button>
-      <p class="note">${GENRES.join('・')}。<br>資格試験の出題範囲を参考にした、オリジナルの問題です。公式の試験問題ではありません。回答は保存されません。</p>
+      <p class="note">${GENRES.join('・')}。<br>資格試験の出題範囲を参考にした、オリジナルの問題です。公式の試験問題ではありません。回答は個人が特定されない形で統計にして、サービス改善や、記事・セミナーの企画に使います。</p>
     </div>`;
   document.getElementById('start1').onclick = () => build(1);
   document.getElementById('start2').onclick = pick2;
@@ -243,7 +277,7 @@ function answer(k){
   document.getElementById('after').innerHTML = `
     <div class="judge ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>正解：${esc(q.c[q.a])}${q.ex ? '<br>' + exHtml(q.ex) : ''}${NO_CERT_GENRES.includes(q.g) ? `<p class="expert">${EXPERT_NOTE}</p>` : ''}</div>
     <button class="btn" id="next">${last ? '結果を見る' : '次の問題へ'}</button>`;
-  document.getElementById('next').onclick = () => { if (!last) { st.i++; question(); } else if (st.mode === 1) result1(); else result2(); };
+  document.getElementById('next').onclick = () => { if (!last) { st.i++; question(); } else { logAnswers('knowledge', knowledgeLogData); if (st.mode === 1) result1(); else result2(); } };
 }
 
 const WHO = {

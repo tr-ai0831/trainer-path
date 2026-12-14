@@ -5,6 +5,9 @@
 
 const SOURCE = { device:'端末', utm_source:'utm_source', utm_medium:'utm_medium', utm_campaign:'utm_campaign', utm_content:'utm_content', referrer:'リファラー' };
 
+// 知識・スキル診断のジャンル（知識スキル診断_問題案.md の見出しと同じ名前にする）
+const GENRES = ['生理学', '解剖学', 'バイオメカニクス', '栄養学', 'スポーツ心理学', 'トレーニング理論', '健康管理・施策', '生活習慣病', '税金・保険', '法律・コンプライアンス'];
+
 // 左がブラウザから届く名前、右がスプレッドシートの見出し
 const FIELDS = {
   'trainer-career': {
@@ -32,6 +35,12 @@ const FIELDS = {
     q8:'力になりたい悩み', q9:'好きな授業', q10:'資格の状況', q11:'見たい変化', i8:'好きな動き', i9:'教えたい相手', values:'大事にしたい条件',
     c_pay:'条件_給料', c_holiday:'条件_休み', c_relation:'条件_人間関係', c_growth:'条件_成長環境', c_area:'条件_地域', c_stable:'条件_安定',
     c_work:'条件_仕事内容の割合', c_future:'条件_将来の選択肢', c_style:'条件_働き方', c_sales:'条件_営業・ノルマ',
+    ...SOURCE
+  },
+  'knowledge': {
+    level:'レベル', genre:'ジャンル', attempt:'何回目', total:'問題数', right:'正解数', rate:'正解率',
+    ...Object.fromEntries(GENRES.map((g) => ['r_' + g, '正解率_' + g])),
+    missed:'まちがえた問題',
     ...SOURCE
   }
 };
