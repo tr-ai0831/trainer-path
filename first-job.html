@@ -103,6 +103,17 @@
   table.cmp th, table.cmp td{ border:1px solid var(--line); padding:7px 6px; text-align:left; vertical-align:top; }
   table.cmp th{ color:var(--gold); font-weight:500; width:30%; }
   .cta{ border-color:var(--gold); }
+  .line-box{ border:1px solid var(--gold); background:rgba(198,166,81,.08); padding:26px 20px 18px; margin:26px 0 16px; text-align:center; }
+  .line-title{ font-family:'Shippori Mincho', serif; font-size:19px; font-weight:600; line-height:1.7; color:var(--gold-soft); }
+  .line-box .line-step{ font-size:13px; line-height:1.9; color:var(--ivory); margin:12px 0; }
+  .line-word{ display:block; width:100%; padding:13px 10px; border:1px dashed var(--gold); border-radius:4px; background:var(--bg); color:var(--ivory); font-family:inherit; cursor:pointer; }
+  .line-word b{ display:block; font-family:'Shippori Mincho', serif; font-size:22px; font-weight:600; letter-spacing:.08em; }
+  .line-word span{ display:block; font-size:11.5px; color:var(--gold-soft); margin-top:3px; }
+  .line-word:hover, .line-word:focus-visible{ border-style:solid; outline:none; }
+  .line-cta{ text-decoration:none; margin:16px 0 14px; }
+  .line-cta .cta-main{ font-size:17px; line-height:1.6; letter-spacing:.02em; padding-left:0; }
+  .line-box .line-from{ font-size:11px; color:var(--muted); margin:0; }
+  .data-note{ font-size:12px; line-height:1.9; color:var(--muted); margin:16px 0 14px; text-align:center; }
 </style>
 </head>
 <body>
@@ -326,7 +337,8 @@ function hero(){
         ・大事にしたい条件から見た、大手と中小の相性<br>
         ・面接で聞くべき質問と、面接先の探し方</div>
       <button class="cta3d" id="start"><span class="cta-main">診断する</span><span class="cta-sub">「なりたい自分」ではなく、「今の自分」で答えよう</span></button>
-      <p class="note">回答は保存されません。直感で答えてください。<br>
+      <p class="data-note">回答は個人が特定されない形で、サービス改善のための統計に使います。</p>
+      <p class="note">直感で答えてください。<br>
         自分の強みを知りたい方は <a href="${CAREER_DIAG_URL}">強み発掘の自己分析</a> へ</p>
     </div>`;
   document.getElementById('start').onclick = go;
@@ -400,6 +412,9 @@ const STRENGTH_TEXT = {
 // 結果ごとの職業イラスト(job/<名前>.png)
 const JOB_IMG = { phys_sport:'phys-sport', bodymake:'bodymake', function:'function', med:'medical', nut:'nutrition',
   calm:'yoga', music:'dance', fight:'fight', water:'aqua', kidsenior:'kids-senior' };
+// LINEで送ってもらう合言葉（結果の分野ごと）
+const LINE_WORD = { phys_sport:'フィジカル', bodymake:'ボディメイク', function:'機能改善', med:'メディカル', nut:'栄養',
+  calm:'ヨガ', music:'ダンス', fight:'格闘技', water:'スイミング', kidsenior:'キッズシニア', back:'裏方' };
 const STRENGTH_NAME = { med:'メディカルの知識', nut:'栄養の知識', mental:'メンタルサポート' };
 const INST_TEXT = {
   calm:{ name:'ヨガ・ピラティス', desc:'呼吸と姿勢を整えるレッスンです。ヨガは流派ごとに団体の資格があります。ピラティスには、マットで行うものと専用マシンを使うものがあります。', place:'ヨガ・ピラティスの専門スタジオ、総合フィットネスのスタジオ' },
@@ -469,6 +484,15 @@ const articlesHtml = list => list.map(x => `<div class="sub">
 
 function pills(opts, on){ return `<div class="route-row">${opts.map(o => `<span class="pill${o === on ? ' on' : ''}">${o}</span>`).join('')}</div>`; }
 
+// 統計に使う項目。送ってよい項目は api/log.js にも同じ名前で書いてある
+function jobLogData(s, word, route, lean){
+  const d = { type: word, route, lean, values: s.picked.map(k => CONDS.find(c => c.k === k).t).join('、') };
+  for(const k in s.sc) d['s_' + k] = s.sc[k];
+  // 戻って答えを変えたときに、通らなくなった質問の答えは入れない
+  STEPS.forEach(st => { if(st.opts && st.show(s) && ans[st.id] !== undefined) d[st.id] = st.opts[ans[st.id]].t; });
+  return d;
+}
+
 function renderResult(){
   const s = compute();
   const sport = isSport(s), backSide = isBack(s), inst = isInst(s);
@@ -478,14 +502,14 @@ function renderResult(){
   if(!backSide && Math.abs(g(s,'trainer') - g(s,'inst')) <= 1) close.push(inst ? 'トレーナー' : 'インストラクター');
 
   // 分野・ジャンル
-  let leaf = '', detail = '', job = '';
+  let leaf = '', detail = '', job = '', word = LINE_WORD.back;
   if(backSide){
     leaf = '裏方'; job = 'backoffice';
     detail = `<h2 class="r-title">裏方の仕事</h2><ul class="qs">${STEPS.find(x => x.id === 'ura').list.map(x => `<li>${x}</li>`).join('')}</ul>`;
   } else if(!inst){
     const tm = trainerMain(s);
     const key = tm.main === 'phys' ? (sport ? 'phys_sport' : s.q11) : tm.main;
-    job = JOB_IMG[key];
+    job = JOB_IMG[key]; word = LINE_WORD[key];
     const t = TRAINER_TEXT[key];
     leaf = t.name + (tm.strength ? ' ＋ ' + STRENGTH_NAME[tm.strength] : '');
     detail = `<h2 class="r-title">${t.name}</h2><p class="r-text">${t.desc}</p>
@@ -493,7 +517,7 @@ function renderResult(){
       ${tm.strength ? `<div class="sub"><h3>強みとして：${STRENGTH_NAME[tm.strength]}</h3><p class="r-text">${STRENGTH_TEXT[tm.strength]}</p></div>` : ''}`;
   } else {
     const t = INST_TEXT[instMain(s)];
-    job = JOB_IMG[instMain(s)];
+    job = JOB_IMG[instMain(s)]; word = LINE_WORD[instMain(s)];
     leaf = t.name;
     detail = `<h2 class="r-title">${t.name}</h2><p class="r-text">${t.desc.replace('TARGET', s.i9 === 'シニア' ? 'シニアの方' : '子どもたち')}</p>
       <p class="r-text"><span class="muted">主な職場：</span>${t.place}</p>
@@ -506,6 +530,10 @@ function renderResult(){
   const pos = big + small ? small / (big + small) : 0.5;
   const leanText = !(big + small) ? 'あなたの条件は、大手か中小かでは決まりません。会社ごとに確かめるのがいちばん大事です。'
     : pos > 0.5 ? '大事にしたい条件は、中小の会社に多い特徴と合っています。' : pos < 0.5 ? '大事にしたい条件は、大手の会社に多い特徴と合っています。' : '大事にしたい条件は、大手と中小の両方の特徴にまたがっています。';
+
+  logAnswers('first-job', () => jobLogData(s, word,
+    [sport ? 'スポーツ' : 'フィットネス', backSide ? '裏方' : '現場', ...(backSide ? [] : [inst ? 'インストラクター' : 'トレーナー'])].join(' → '),
+    !(big + small) ? 'どちらでもない' : pos > 0.5 ? '中小寄り' : pos < 0.5 ? '大手寄り' : '半々'));
 
   const want = wantedTags({ s, close, sport, backSide, inst, leaned: big + small > 0 });
   const dialogue = buildDialogue({ sport, backSide, inst, leaf, close, big, small, pos });
@@ -588,13 +616,59 @@ function renderResult(){
     </div>` : ''}
 
     <p class="note">この診断は、あなたの「傾向」を見るものです。同じタイプの会社でも、中身は大きく違います。最後は、自分の目で見て決めましょう。</p>
+    ${lineHtml(word)}
     ${shareHtml('友だちにも送る', FIRSTJOB_TEXT, FIRSTJOB_URL)}
     <button class="btn ghost" id="again">もう一度診断する</button>`;
   bindShare(app, FIRSTJOB_TEXT, FIRSTJOB_URL);
+  bindLine(app);
   document.getElementById('again').onclick = hero;
   // サイトの記事を読み込めたら差し替える。失敗したら予備のまま
   loadPosts().then(ps => { const el = document.getElementById('recs'); if(el) el.innerHTML = articlesHtml(pickArticles([...ps, ...FALLBACK], want)); }).catch(() => {});
   window.scrollTo(0, 0);
+}
+
+// 流入元(utmとリファラー)。トップページから診断に移っても、最初に来たときの値を引き継ぐ
+const VISIT = (() => {
+  try {
+    const p = new URLSearchParams(location.search), v = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(k => { if(p.get(k)) v[k] = p.get(k); });
+    const r = document.referrer ? new URL(document.referrer) : null;
+    const inside = !r || r.origin === location.origin;
+    if(!inside) v.referrer = r.origin + r.pathname;
+    const saved = sessionStorage.getItem('visit');
+    if(saved && inside && !v.utm_source) return JSON.parse(saved);
+    sessionStorage.setItem('visit', JSON.stringify(v));
+    return v;
+  } catch(e){ return {}; }
+})();
+
+// 匿名の回答を裏で送るだけ。失敗しても結果画面には影響させない(makeDataの中のエラーもここで止める)
+function logAnswers(diagnosis, makeData){
+  try {
+    const device = /iPad|Tablet/i.test(navigator.userAgent) ? 'タブレット' : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'スマホ' : 'PC';
+    fetch('/api/log', { method:'POST', headers:{ 'Content-Type':'application/json' }, keepalive:true,
+      body: JSON.stringify({ diagnosis, data: { ...makeData(), ...VISIT, device } }) }).catch(() => {});
+  } catch(e){ /* 保存できなくても診断は続ける */ }
+}
+
+// LINEへの案内。wordはLINE公式アカウントの自動応答のキーワードと、1文字も違わないようにする
+const LINE_URL = 'https://lin.ee/5XNJVr8';
+function lineHtml(word){
+  return `<div class="line-box">
+    <div class="line-title">結果の続きは、LINEで</div>
+    <p class="line-step">友だち追加のあと、この合言葉をトークに送ってください。</p>
+    <button type="button" class="line-word" data-word="${word}" aria-label="合言葉「${word}」をコピー"><b>${word}</b><span aria-live="polite">タップでコピー</span></button>
+    <a class="cta3d line-cta" href="${LINE_URL}" target="_blank" rel="noopener"><span class="cta-main">あなたのタイプの詳しい解説を<br>LINEで受け取る</span></a>
+    <p class="line-from">運営会社ASKの公式LINEにつながります</p>
+  </div>`;
+}
+function bindLine(root){
+  const b = root.querySelector('.line-word'), t = b.querySelector('span');
+  b.onclick = () => {
+    const manual = () => prompt('この合言葉をコピーしてください', b.dataset.word);
+    if(!navigator.clipboard) return manual();
+    navigator.clipboard.writeText(b.dataset.word).then(() => { t.textContent = 'コピーしました'; }).catch(manual);
+  };
 }
 
 // 友だちに送るボタン。LINEとXはそれぞれの共有ページを開くだけで、こちらからは何も送らない

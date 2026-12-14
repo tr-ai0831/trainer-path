@@ -319,6 +319,17 @@
   }
   .hero-start:hover{ opacity:.85; }
   .hero-note{ margin-top:20px; font-size:11px; color:#5A5347; line-height:1.8; }
+  .line-box{ border:1px solid var(--gold); background:rgba(198,166,81,.08); padding:26px 20px 18px; margin:26px 0 16px; text-align:center; }
+  .line-title{ font-family:'Shippori Mincho', serif; font-size:19px; font-weight:600; line-height:1.7; color:var(--gold-soft); }
+  .line-box .line-step{ font-size:13px; line-height:1.9; color:var(--ivory); margin:12px 0; }
+  .line-word{ display:block; width:100%; padding:13px 10px; border:1px dashed var(--gold); border-radius:4px; background:var(--bg); color:var(--ivory); font-family:inherit; cursor:pointer; }
+  .line-word b{ display:block; font-family:'Shippori Mincho', serif; font-size:22px; font-weight:600; letter-spacing:.08em; }
+  .line-word span{ display:block; font-size:11.5px; color:var(--gold-soft); margin-top:3px; }
+  .line-word:hover, .line-word:focus-visible{ border-style:solid; outline:none; }
+  .line-cta{ text-decoration:none; margin:16px 0 14px; }
+  .line-cta .cta-main{ font-size:17px; line-height:1.6; letter-spacing:.02em; padding-left:0; }
+  .line-box .line-from{ font-size:11px; color:var(--muted); margin:0; }
+  .data-note{ font-size:12px; line-height:1.9; color:var(--muted); margin:16px 0 14px; text-align:center; }
 </style>
 </head>
 <body>
@@ -352,7 +363,8 @@
       </div>
 
       <button class="cta3d" id="heroStart"><span class="cta-main">診断する</span><span class="cta-sub">「なりたい自分」ではなく、「今の自分」で答えよう</span></button>
-      <p class="hero-note">回答は保存されません。正直に、直感で答えてください。<br>就職先・転職先に迷っている方は <a href="first-job.html" style="color:var(--gold-soft)">就職・転職先診断</a> へ</p>
+      <p class="data-note">回答は個人が特定されない形で、サービス改善のための統計に使います。</p>
+      <p class="hero-note">正直に、直感で答えてください。<br>就職先・転職先に迷っている方は <a href="first-job.html" style="color:var(--gold-soft)">就職・転職先診断</a> へ</p>
     </div></div>
   </div>
 
@@ -1526,6 +1538,7 @@ function renderStep(){
           <option value="特に期限は決めていない">特に期限は決めていない</option>
         </select>
       </div>
+      <p class="data-note">ここに書いた文章と、年齢の数字そのものは、統計のデータに残しません。年齢は「20〜24歳」のような幅で、年収・実績・資格は選んだ項目だけを使います。</p>
       <button class="next-btn" id="nextBtn">診断結果を見る</button>
     `;
     document.getElementById('nextBtn').addEventListener('click', ()=>{
@@ -1537,6 +1550,7 @@ function renderStep(){
       const achievementChecked = Array.from(document.querySelectorAll('input[name="ffAchievementCheck"]:checked')).map(function(el){ return el.value; });
       const achievementSelected = achievementOptions.filter(function(a){ return achievementChecked.indexOf(a.key) !== -1 && a.key !== 'none'; });
       const achievementDetail = document.getElementById('ffAchievementDetail').value.trim();
+      answersStore.achievementPicked = achievementSelected.map(a => a.label).join('、');
       const achievementParts = achievementSelected.map(function(a){ return a.label; });
       if(achievementDetail.length > 0){ achievementParts.push(achievementDetail); }
       answersStore.achievement = achievementParts.length > 0 ? achievementParts.join('、') : '';
@@ -1547,6 +1561,7 @@ function renderStep(){
       const allItems = qualificationOptions.reduce(function(acc, g){ return acc.concat(g.items); }, []);
       const selected = allItems.filter(function(it){ return checked.indexOf(it.key) !== -1 && it.key !== 'none'; });
       const checklistLabels = selected.map(function(it){ return it.label; });
+      answersStore.qualificationPicked = checklistLabels.join('、');
       const otherDegreeText = answersStore.otherDegree && answersStore.otherDegree.trim().length > 0 ? [answersStore.otherDegree.trim()] : [];
       const allQualLabels = checklistLabels.concat(otherDegreeText);
       answersStore.qualification = allQualLabels.length > 0 ? allQualLabels.join('、') : '特になし';
@@ -1770,6 +1785,50 @@ function buildMvvPdc(coreKey, topKey){
 }
 
 // 友だちに送るボタン。LINEとXはそれぞれの共有ページを開くだけで、こちらからは何も送らない
+// 流入元(utmとリファラー)。トップページから診断に移っても、最初に来たときの値を引き継ぐ
+const VISIT = (() => {
+  try {
+    const p = new URLSearchParams(location.search), v = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(k => { if(p.get(k)) v[k] = p.get(k); });
+    const r = document.referrer ? new URL(document.referrer) : null;
+    const inside = !r || r.origin === location.origin;
+    if(!inside) v.referrer = r.origin + r.pathname;
+    const saved = sessionStorage.getItem('visit');
+    if(saved && inside && !v.utm_source) return JSON.parse(saved);
+    sessionStorage.setItem('visit', JSON.stringify(v));
+    return v;
+  } catch(e){ return {}; }
+})();
+
+// 匿名の回答を裏で送るだけ。失敗しても結果画面には影響させない(makeDataの中のエラーもここで止める)
+function logAnswers(diagnosis, makeData){
+  try {
+    const device = /iPad|Tablet/i.test(navigator.userAgent) ? 'タブレット' : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'スマホ' : 'PC';
+    fetch('/api/log', { method:'POST', headers:{ 'Content-Type':'application/json' }, keepalive:true,
+      body: JSON.stringify({ diagnosis, data: { ...makeData(), ...VISIT, device } }) }).catch(() => {});
+  } catch(e){ /* 保存できなくても診断は続ける */ }
+}
+
+// LINEへの案内。wordはLINE公式アカウントの自動応答のキーワードと、1文字も違わないようにする
+const LINE_URL = 'https://lin.ee/5XNJVr8';
+function lineHtml(word){
+  return `<div class="line-box">
+    <div class="line-title">結果の続きは、LINEで</div>
+    <p class="line-step">友だち追加のあと、この合言葉をトークに送ってください。</p>
+    <button type="button" class="line-word" data-word="${word}" aria-label="合言葉「${word}」をコピー"><b>${word}</b><span aria-live="polite">タップでコピー</span></button>
+    <a class="cta3d line-cta" href="${LINE_URL}" target="_blank" rel="noopener"><span class="cta-main">あなたのタイプの詳しい解説を<br>LINEで受け取る</span></a>
+    <p class="line-from">運営会社ASKの公式LINEにつながります</p>
+  </div>`;
+}
+function bindLine(root){
+  const b = root.querySelector('.line-word'), t = b.querySelector('span');
+  b.onclick = () => {
+    const manual = () => prompt('この合言葉をコピーしてください', b.dataset.word);
+    if(!navigator.clipboard) return manual();
+    navigator.clipboard.writeText(b.dataset.word).then(() => { t.textContent = 'コピーしました'; }).catch(manual);
+  };
+}
+
 function shareHtml(title, text, url){
   const t = encodeURIComponent(text), u = encodeURIComponent(url);
   return `<div class="share">
@@ -2069,6 +2128,28 @@ function buildProfileFallback(){
   `;
 }
 
+function ageBand(age){
+  const n = parseInt(age, 10);
+  if(!(n > 0)) return '';
+  if(n < 20) return '19歳以下';
+  if(n >= 40) return '40歳以上';
+  const from = Math.floor(n / 5) * 5;
+  return from + '〜' + (from + 4) + '歳';
+}
+// 統計に使う項目。自由に書いた文章は入れない。送ってよい項目は api/log.js にも同じ名前で書いてある
+function careerLogData(coreKey, topKey){
+  const a = answersStore, ta = a.typeAns || [], tp = decideTypes(ta), d = {
+    type: charaOf(tp).name, style: STYLE_TYPES[tp.style].name, role: ROLE_TYPES[tp.role].name, top: leafLabel(topKey), core: leafLabel(coreKey),
+    concern: a.concernLabel, stage: a.stageLabel, ideal: a.idealLabel, work: a.workLabel, life: a.lifeLabel,
+    effortMindset: a.effortMindsetLabel, effortVolume: a.effortVolumeLabel,
+    age: ageBand(a.age), income: a.income, achievement: a.achievementPicked, qualification: a.qualificationPicked, deadline: a.deadline
+  };
+  const avg = computeClusterAverages();
+  Object.keys(avg).forEach(k => { d['c_' + k] = +avg[k].toFixed(1); });
+  TYPE_QS.forEach((q, i) => { d['a_' + q.axis] = (d['a_' + q.axis] || 0) + ta[i]; d['t' + (i + 1)] = ta[i]; });
+  return Object.assign(d, leafScores);
+}
+
 async function renderResult(){
   phaseLabel.textContent = '結果 — 本質の落とし所';
   subLabel.textContent = '';
@@ -2078,6 +2159,7 @@ async function renderResult(){
   const coreKey = pick.coreKey, topKey = pick.topKey;
   answersStore.noGap = pick.noGap;
   answersStore.focus = pick.focus;
+  logAnswers('trainer-career', () => careerLogData(coreKey, topKey));
 
   const coreCluster = clusterOf(coreKey);
   const coreAxis = SELF_GROWN.indexOf(coreKey) !== -1 ? 'vision' : axisOfCluster(coreCluster);
@@ -2325,6 +2407,8 @@ function finishResultRender(coreKey, topKey, coreCluster, coreAxis, aiText, aiFa
         <div id="recs">${articlesHtml(pickArticles(ANALYSIS_FALLBACK, analysisTags(coreKey)))}</div>
       </div>
 
+      ${lineHtml(charaOf(decideTypes(answersStore.typeAns || [])).name)}
+
       <div class="share"><div class="share-title">あなたのキャラをシェア</div><div class="share-btns">
         <button type="button" class="sb-ig" data-img><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>Instagramに投稿</button>
         <button type="button" data-img>画像を保存</button>
@@ -2334,6 +2418,7 @@ function finishResultRender(coreKey, topKey, coreCluster, coreAxis, aiText, aiFa
     </div>
   `;
   bindShare(document, shareText(), CAREER_URL);
+  bindLine(card);
   // サイトの記事を読み込めたら差し替える。失敗したら予備のまま
   loadPosts().then(ps => { const el = document.getElementById('recs'); if(el) el.innerHTML = articlesHtml(pickArticles([...ps, ...ANALYSIS_FALLBACK], analysisTags(coreKey))); }).catch(() => {});
   document.querySelectorAll('[data-img]').forEach(b => b.onclick = e => shareImage(e.currentTarget));

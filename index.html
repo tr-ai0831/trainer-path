@@ -30,7 +30,7 @@
   <div class="hanko">道</div>
   <span class="kicker">トレーナーキャリア道場</span>
   <h1>あなたに合う診断を<br>選んでください</h1>
-  <p class="lead">どれも無料です。回答は保存されません。</p>
+  <p class="lead">どれも無料です。登録もいりません。</p>
 
   <a class="choice" href="first-job.html">
     <span class="who">就職先・転職先に迷っている方</span>
@@ -55,5 +55,21 @@
 
   <a class="back" href="https://trainer-dojo.com/">トレーナーキャリア道場へ戻る</a>
 </main>
+<script>
+// 流入元(utmとリファラー)。トップページから診断に移っても、最初に来たときの値を引き継ぐ
+const VISIT = (() => {
+  try {
+    const p = new URLSearchParams(location.search), v = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(k => { if(p.get(k)) v[k] = p.get(k); });
+    const r = document.referrer ? new URL(document.referrer) : null;
+    const inside = !r || r.origin === location.origin;
+    if(!inside) v.referrer = r.origin + r.pathname;
+    const saved = sessionStorage.getItem('visit');
+    if(saved && inside && !v.utm_source) return JSON.parse(saved);
+    sessionStorage.setItem('visit', JSON.stringify(v));
+    return v;
+  } catch(e){ return {}; }
+})();
+</script>
 </body>
 </html>
