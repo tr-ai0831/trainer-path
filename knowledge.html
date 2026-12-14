@@ -219,7 +219,8 @@ function hero(){
         ・知識を固めるのにおすすめの資格</div>
       <button class="cta3d" id="start1"><span class="cta-main">初級を受ける</span><span class="cta-sub">全${GENRES.length}ジャンル・${N1}問・約${MIN(N1)}分</span></button>
       <button class="btn ghost" id="start2">中級をジャンルで選ぶ（初級を受けた人向け）</button>
-      <p class="note">${GENRES.join('・')}。<br>資格試験の出題範囲を参考にした、オリジナルの問題です。公式の試験問題ではありません。回答は個人が特定されない形で統計にして、サービス改善や、記事・セミナーの企画に使います。</p>
+      <p class="note">${GENRES.join('・')}。<br>資格試験の出題範囲を参考にした、オリジナルの問題です。公式の試験問題ではありません。</p>
+      <p class="note" style="font-size:10px;margin-top:8px">回答は個人が特定されない形で統計にして、サービス改善や、記事・セミナーの企画に使います。</p>
     </div>`;
   document.getElementById('start1').onclick = () => build(1);
   document.getElementById('start2').onclick = pick2;
