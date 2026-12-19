@@ -114,6 +114,7 @@
   .line-cta .cta-main{ font-size:17px; line-height:1.6; letter-spacing:.02em; padding-left:0; }
   .line-box .line-from{ font-size:11px; color:var(--muted); margin:0; }
   .data-note{ font-size:12px; line-height:1.9; color:var(--muted); margin:16px 0 14px; text-align:center; }
+  a.home{ display:block; width:fit-content; margin:-8px auto; padding:8px 12px; color:inherit; text-decoration:none; }  /* ロゴを押すと診断トップへ。余白は押しやすさのため */
 </style>
 </head>
 <body>
@@ -327,8 +328,8 @@ function hero(){
   ans = {}; cur = -1; hist = [];
   app.innerHTML = `
     <div class="hero-frame">
-      <div class="hanko">道</div>
-      <span class="hkicker">トレーナーキャリア道場</span>
+      <a class="home" href="/"><div class="hanko">道</div>
+      <span class="hkicker">トレーナーキャリア道場</span></a>
       <h1>どこで働くか、<br>迷ったら。<br><span class="accent">就職・転職先診断</span></h1>
       <p class="hsub">スポーツか、フィットネスか。トレーナーか、インストラクターか。15ほどの問い（約4分）で、あなたに合う道と、面接先の選び方が分かります。</p>
       <div class="learn"><b>この診断でわかること</b>
@@ -349,7 +350,7 @@ function frame(st, inner){
   let left = 0; for(let i = cur, s = compute(); i !== -1; i = nextIndexFrom(i, s)) left++;
   const done = hist.length;
   app.innerHTML = `
-    <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職・転職先診断</h1></div>
+    <div class="brand"><a class="home" href="/"><span class="kicker">トレーナーキャリア道場</span></a><h1>就職・転職先診断</h1></div>
     <div class="phase-label">${st.ch}</div>
     <div class="progress-track"><div class="progress-fill" style="width:${done / (done + left) * 100}%"></div></div>
     <div class="card">${inner}${hist.length > 1 ? '<button class="back" id="back">← ひとつ戻る</button>' : ''}</div>`;
@@ -538,7 +539,7 @@ function renderResult(){
   const want = wantedTags({ s, close, sport, backSide, inst, leaned: big + small > 0 });
   const dialogue = buildDialogue({ sport, backSide, inst, leaf, close, big, small, pos });
   app.innerHTML = `
-    <div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>就職・転職先診断 — 結果</h1></div>
+    <div class="brand"><a class="home" href="/"><span class="kicker">トレーナーキャリア道場</span></a><h1>就職・転職先診断 — 結果</h1></div>
 
     <div class="card">
       ${job ? `<img class="job-img" src="job/${job}.png" alt="${leaf}の仕事のイメージ" width="220" height="220">` : ''}

@@ -111,6 +111,7 @@
   .sub h3{ font-family:'Shippori Mincho', serif; font-size:16px; margin:0 0 4px; color:var(--gold-soft); line-height:1.6; }
   .basis{ color:var(--gold-soft); font-size:12.5px; }
   .expert{ margin:10px 0 0; padding-top:8px; border-top:1px dashed var(--line); font-size:11.5px; color:var(--muted); line-height:1.8; }
+  a.home{ display:block; width:fit-content; margin:-8px auto; padding:8px 12px; color:inherit; text-decoration:none; }  /* ロゴを押すと診断トップへ。余白は押しやすさのため */
 </style>
 </head>
 <body>
@@ -208,8 +209,8 @@ function knowledgeLogData(){
 function hero(){
   $app.innerHTML = `
     <div class="hero-frame">
-      <div class="hanko">道</div>
-      <span class="hkicker">トレーナーキャリア道場</span>
+      <a class="home" href="/"><div class="hanko">道</div>
+      <span class="hkicker">トレーナーキャリア道場</span></a>
       <h1>あなたの知識は、<br>どのレベル？<br><span class="accent">知識・スキル診断</span></h1>
       <p class="hsub">トレーナーに必要な知識を、4択クイズで確かめます。初級で全ジャンルを受けて苦手を見つけ、中級でその苦手を補強しましょう。</p>
       <div class="learn"><b>この診断でわかること</b>
@@ -231,7 +232,7 @@ function hero(){
 function pick2(){
   const weak = last1 ? last1.filter(x => x.r < x.n).sort((a, b) => a.r / a.n - b.r / b.n).map(x => x.g) : [];
   const list = [...weak, ...GENRES.filter(g => !weak.includes(g))];
-  $app.innerHTML = `<div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>知識・スキル診断｜中級</h1></div>
+  $app.innerHTML = `<div class="brand"><a class="home" href="/"><span class="kicker">トレーナーキャリア道場</span></a><h1>知識・スキル診断｜中級</h1></div>
     <div class="card">
       <p class="question" style="text-align:center">どのジャンルを補強しますか？</p>
       <p class="qnote">${last1 ? (weak.length ? '初級でまちがえたジャンルを、上に並べています。' : '初級は全ジャンル満点でした。好きなジャンルから挑戦しましょう。') : 'まだ初級を受けていない人は、先に初級で苦手を見つけるのがおすすめです。'}</p>
@@ -246,7 +247,7 @@ function pick2(){
 }
 
 function header(){
-  return `<div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>知識・スキル診断</h1></div>
+  return `<div class="brand"><a class="home" href="/"><span class="kicker">トレーナーキャリア道場</span></a><h1>知識・スキル診断</h1></div>
     <div class="phase-label">${st.mode === 1 ? '初級｜全ジャンル' : '中級｜' + esc(st.genre)}｜${st.i + 1} / ${st.qs.length}</div>
     <div class="progress-track"><div class="progress-fill" style="width:${st.i / st.qs.length * 100}%"></div></div>`;
 }
@@ -360,7 +361,7 @@ function result2(){
 
 // 結果ページの共通部分：記事・シェア・ボタン
 function render(body, btns){
-  $app.innerHTML = `<div class="brand"><span class="kicker">トレーナーキャリア道場</span><h1>知識・スキル診断の結果</h1></div>
+  $app.innerHTML = `<div class="brand"><a class="home" href="/"><span class="kicker">トレーナーキャリア道場</span></a><h1>知識・スキル診断の結果</h1></div>
     ${body}
     <div class="card" id="arts" hidden>
       <div class="r-kicker">次に読むとよい記事</div>
