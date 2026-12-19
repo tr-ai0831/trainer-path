@@ -223,21 +223,21 @@ const STEPS = [
       { t:'試合や遠征に合わせて動く。土日や遠征があっても平気', a:{sport:2} },
       { t:'決まった施設で、お客さんを迎えて働く', a:{fit:2} }
     ]},
-  { id:'q4', ch:'第二章 — 現場 or 裏方', show:always,
+  { id:'q4', ch:'第二章 — 現場 or 裏方（縁の下の力持ち）', show:always,
     text:'人を支えるなら、どっちのやり方がいい？',
     opts:[
       { t:'自分の体を動かして、目の前の人に直接教えたい', a:{field:2} },
       { t:'企画や仕組みづくりで、たくさんの人を支えたい', a:{back:2} }
     ]},
-  { id:'q5', ch:'第二章 — 現場 or 裏方', show:always,
+  { id:'q5', ch:'第二章 — 現場 or 裏方（縁の下の力持ち）', show:always,
     text:'1日の過ごし方として、楽しそうなのは？',
     opts:[
       { t:'お客さんや選手と、向き合う時間が長い', a:{field:2} },
       { t:'パソコン・電話・打ち合わせが中心', a:{back:2} },
       { t:'どちらもやってみたい', a:{field:1, back:1} }
     ]},
-  { id:'ura', type:'info', ch:'第二章 — 現場 or 裏方', show:isBack,
-    title:'あなたは「裏方」の道にも向いています',
+  { id:'ura', type:'info', ch:'第二章 — 現場 or 裏方（縁の下の力持ち）', show:isBack,
+    title:'あなたは「裏方（縁の下の力持ち）」の道にも向いています',
     body:'現場で指導するだけが、スポーツ・フィットネスの仕事ではありません。たとえば、こんな仕事があります。',
     list:['施設運営・店長候補（ジムの運営や、スタッフのまとめ役）','営業・広報（会社やサービスを広める）','スポーツ用品・器具のメーカー','スポーツイベントの企画・運営','チームスタッフ（マネージャー、データ分析など）'],
     after:'このあとは、働くうえでの条件について聞いていきます。' },
@@ -333,7 +333,7 @@ function hero(){
       <h1>どこで働くか、<br>迷ったら。<br><span class="accent">就職・転職先診断</span></h1>
       <p class="hsub">スポーツか、フィットネスか。トレーナーか、インストラクターか。15ほどの問い（約4分）で、あなたに合う道と、面接先の選び方が分かります。</p>
       <div class="learn"><b>この診断でわかること</b>
-        ・あなたに合う道（スポーツ／フィットネス、現場／裏方、トレーナー／インストラクター）<br>
+        ・あなたに合う道（スポーツ／フィットネス、現場／裏方（縁の下の力持ち）、トレーナー／インストラクター）<br>
         ・向いていそうな専門分野・ジャンルと、資格の考え方<br>
         ・大事にしたい条件から見た、大手と中小の相性<br>
         ・面接で聞くべき質問と、面接先の探し方</div>
@@ -447,7 +447,7 @@ const FALLBACK = [
 ].map(([slug, title, tags]) => ({ link: ARTICLE_BASE + slug + '/', title, tags }));
 const TAG_WHY = {
   '診断-迷い':'点差がわずかな道がありました。迷ったときに読んでほしい記事です。',
-  '診断-スポーツ':'スポーツの道を選んだあなたへ。', '診断-裏方':'裏方の道を選んだあなたへ。',
+  '診断-スポーツ':'スポーツの道を選んだあなたへ。', '診断-裏方':'裏方（縁の下の力持ち）の道を選んだあなたへ。',
   '診断-インストラクター':'インストラクターの道を選んだあなたへ。', '診断-国家資格':'国家資格を生かしたいあなたへ。',
   '診断-他学部':'トレーナー系の学校でなくても、道はあります。',
   '診断-大手中小':'相性メーターの中身を、もっとくわしく知りたい人へ。', '診断-全員':'就活を進めるなら、読んでおきたい記事です。'
@@ -499,14 +499,14 @@ function renderResult(){
   const sport = isSport(s), backSide = isBack(s), inst = isInst(s);
   const close = [];
   if(Math.abs(g(s,'sport') - g(s,'fit')) <= 1) close.push(sport ? 'フィットネス' : 'スポーツ');
-  if(Math.abs(g(s,'field') - g(s,'back')) <= 1) close.push(backSide ? '現場' : '裏方');
+  if(Math.abs(g(s,'field') - g(s,'back')) <= 1) close.push(backSide ? '現場' : '裏方（縁の下の力持ち）');
   if(!backSide && Math.abs(g(s,'trainer') - g(s,'inst')) <= 1) close.push(inst ? 'トレーナー' : 'インストラクター');
 
   // 分野・ジャンル
   let leaf = '', detail = '', job = '', word = LINE_WORD.back;
   if(backSide){
     leaf = '裏方'; job = 'backoffice';
-    detail = `<h2 class="r-title">裏方の仕事</h2><ul class="qs">${STEPS.find(x => x.id === 'ura').list.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    detail = `<h2 class="r-title">裏方（縁の下の力持ち）の仕事</h2><ul class="qs">${STEPS.find(x => x.id === 'ura').list.map(x => `<li>${x}</li>`).join('')}</ul>`;
   } else if(!inst){
     const tm = trainerMain(s);
     const key = tm.main === 'phys' ? (sport ? 'phys_sport' : s.q11) : tm.main;
@@ -544,9 +544,9 @@ function renderResult(){
     <div class="card">
       ${job ? `<img class="job-img" src="job/${job}.png" alt="${leaf}の仕事のイメージ" width="220" height="220">` : ''}
       <div class="r-kicker">あなたのルート</div>
-      <div class="route" role="img" aria-label="あなたのルート：${sport ? 'スポーツ' : 'フィットネス'}、${backSide ? '裏方' : '現場、' + (inst ? 'インストラクター' : 'トレーナー')}、${leaf}">
+      <div class="route" role="img" aria-label="あなたのルート：${sport ? 'スポーツ' : 'フィットネス'}、${backSide ? '裏方（縁の下の力持ち）' : '現場、' + (inst ? 'インストラクター' : 'トレーナー')}、${leaf}">
         ${pills(['スポーツ','フィットネス'], sport ? 'スポーツ' : 'フィットネス')}<span class="arrow">▼</span>
-        ${pills(['現場','裏方'], backSide ? '裏方' : '現場')}
+        ${pills(['現場','裏方（縁の下の力持ち）'], backSide ? '裏方（縁の下の力持ち）' : '現場')}
         ${backSide ? '' : `<span class="arrow">▼</span>${pills(['トレーナー','インストラクター'], inst ? 'インストラクター' : 'トレーナー')}<span class="arrow">▼</span>${pills([leaf], leaf)}`}
       </div>
       ${close.length ? `<p class="r-text muted" style="margin-top:12px">「${close.join('」「')}」とも点差がわずかでした。そちらの道も、候補に入れて見比べてみましょう。</p>` : ''}
@@ -707,7 +707,7 @@ function buildDialogue(r){
   const D = girl ? { img:'img/fukidashi-deshi-josei.png', name:'弟子', q1:'師匠…わたしに合う道って、どれでしたか？', q2:'あの…会社は、どうやって選べば…？', q3:'でも…ほかの道も、ちょっと気になって…', end:'は、はい…見てみます！' }
                  : { img:'img/fukidashi-deshi.png', name:'弟子', q1:'師匠、ぼくに合う道って、どれでした？', q2:'じゃあ、会社はどうやって選べば…？', q3:'でも、ほかの道も気になるんですけど…', end:'はい！ さっそく見てみます！' };
   const S = { img:'img/fukidashi-shisho.png', name:'師匠' };
-  const route = [r.sport ? 'スポーツ' : 'フィットネス', r.backSide ? '裏方' : '現場'].concat(r.backSide ? [] : [r.inst ? 'インストラクター' : 'トレーナー', r.leaf]).join('、');
+  const route = [r.sport ? 'スポーツ' : 'フィットネス', r.backSide ? '裏方（縁の下の力持ち）' : '現場'].concat(r.backSide ? [] : [r.inst ? 'インストラクター' : 'トレーナー', r.leaf]).join('、');
   const field = r.backSide ? '裏方も、立派な道じゃ。現場を知っておる裏方は、強いぞ。'
     : r.sport ? 'スポーツの現場は、待っておっても声はかからん。自分から行くのじゃ。'
     : 'フィットネスの現場は、目の前の一人と長く向き合う仕事じゃ。続けてもらえる人になるのじゃぞ。';
